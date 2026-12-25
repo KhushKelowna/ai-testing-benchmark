@@ -1,0 +1,33 @@
+name: Check the Claude plan
+
+# A tiny call to each model on the owner's plan, to see that the token works before a long run.
+# Runs when this file changes, or when a pull request is labelled "plan-check".
+on:
+  push:
+    paths: [.github/workflows/plan-check.yml]
+    branches-ignore: [main]
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name == 'push' || (github.event.label.name == 'plan-check' && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: npm install -g @anthropic-ai/claude-code@2.1.358
+      - env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          CLAUDE_CODE_DISABLE_MODEL_ACCESS_FALLBACK: "1"
+        run: |
+          test -n "$CLAUDE_CODE_OAUTH_TOKEN" || { echo "The secret CLAUDE_CODE_OAUTH_TOKEN is missing."; exit 1; }
+          failed=0
+          for model in claude-haiku-5-5 claude-sonnet-5-6 claude-opus-5-6; do
+            echo "== $model"
+            claude -p "Answer with the word ready." --model "$model" --effort low --tools "" --setting-sources "" --output-format json --no-session-persistence > out.json || failed=1
+            node -e 'const r=JSON.parse(require("fs").readFileSync("out.json","utf8")); console.log(r.is_error?"ERROR":"ok", String(r.result).slice(0,200), Object.keys(r.modelUsage??{}).join(","))'
+          done
+          exit $failed
