@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 159,
+ "reports": [],
+ "app": "fairshare",
+ "model": "claude-opus-5-6",
+ "effort": "high",
+ "repeat": 1,
+ "build": "clean",
+ "mission": "expenses",
+ "startedAt": "2026-12-30T06:38:40.190Z",
+ "commit": "4e0975f61749a776247095ac8b89c273c65b8a49",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I filed no bugs: everything I tried followed the rules. That covered list order, filters and totals, adding, US dollar conversion, all three splits with leftover cents, editing, and delete with undo. It also covered limits on amounts, dates and shares, and saving after a reload. Balances, Settle up and Summary matched my own sums.\n\nI didn't get to recording or deleting payments, adding, renaming or removing people, negative exact amounts, \"Keep\" when deleting, or description length.",
+ "turns": 41,
+ "durationMs": 74626,
+ "tokens": {
+  "input": 21565,
+  "cached": 111843,
+  "output": 8488
+ },
+ "listPriceUsd": 0.36456060000000007,
+ "verdicts": []
+}

@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 138,
+ "reports": [],
+ "app": "fairshare",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "repeat": 1,
+ "build": "clean",
+ "mission": "expenses",
+ "startedAt": "2026-12-30T06:34:58.764Z",
+ "commit": "4e0975f61749a776247095ac8b89c273c65b8a49",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs in the areas I tested, so I filed none. I checked adding expenses (cents remainders, USD conversion with half-cent rounding, the 10000.00 limit, and the date and share-total rejections), all three split modes, the list order and person and category filters, editing, and delete with Undo and Keep. Everything matched the rules.\n\nNot tested: balances, settle up, people removal, summary, and reloading to confirm saved data. Also not tested: the 20-share upper boundary, and mixed-currency exact splits in edit.",
+ "turns": 41,
+ "durationMs": 91928,
+ "tokens": {
+  "input": 32921,
+  "cached": 639069,
+  "output": 15422
+ },
+ "listPriceUsd": 0.02067869,
+ "verdicts": []
+}

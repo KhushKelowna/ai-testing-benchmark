@@ -1,0 +1,25 @@
+{
+ "calls": 37,
+ "steps": 123,
+ "reports": [],
+ "app": "fairshare",
+ "model": "claude-sonnet-5-6",
+ "effort": "low",
+ "repeat": 1,
+ "build": "clean",
+ "mission": "expenses",
+ "startedAt": "2026-12-30T06:36:11.515Z",
+ "commit": "4e0975f61749a776247095ac8b89c273c65b8a49",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs, so I filed nothing. I tested list order and filtered totals, adding with all three splits, leftover cents, US conversion, amount, date and share limits, editing, delete and Undo (including after reload and navigation), and balances and summary totals.\n\nNot tried: amounts of exactly 0.01 or 10000.00 CAD, all shares zero, editing an expense's amount, date or split type, and People and settle-up rules.",
+ "turns": 38,
+ "durationMs": 62245,
+ "tokens": {
+  "input": 20826,
+  "cached": 259534,
+  "output": 6793
+ },
+ "listPriceUsd": 0.17709139999999995,
+ "verdicts": []
+}

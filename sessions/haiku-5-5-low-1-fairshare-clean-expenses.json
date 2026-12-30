@@ -1,0 +1,25 @@
+{
+ "calls": 39,
+ "steps": 146,
+ "reports": [],
+ "app": "fairshare",
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "repeat": 1,
+ "build": "clean",
+ "mission": "expenses",
+ "startedAt": "2026-12-30T06:34:58.760Z",
+ "commit": "4e0975f61749a776247095ac8b89c273c65b8a49",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs in the expense list, adding, splitting, editing, deleting or undo. I tested Canadian and US dollar amounts with rounding, the amount, date and share limits, and all three split types, including leftover cents. I also checked edits, the same-day list order, the Person and Category filters, and undo, including undo expiring after navigating away.\n\nNot tested: the balances, settle-up, summary and people pages, and the name rules. I also didn't check that a person who paid is excluded from the Person filter. I ran out of my 40-use budget.",
+ "turns": 40,
+ "durationMs": 69621,
+ "tokens": {
+  "input": 27104,
+  "cached": 483390,
+  "output": 11143
+ },
+ "listPriceUsd": 0.015819800000000005,
+ "verdicts": []
+}
