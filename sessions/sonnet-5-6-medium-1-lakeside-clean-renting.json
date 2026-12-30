@@ -1,0 +1,25 @@
+{
+ "calls": 38,
+ "steps": 133,
+ "reports": [],
+ "app": "lakeside",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "repeat": 1,
+ "build": "clean",
+ "mission": "renting",
+ "startedAt": "2026-12-30T06:27:30.101Z",
+ "commit": "ff661b661dca46f87923ddb913f3329fa077df66",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs, so I filed none.\n\n**Tested:** search, category, sorting, paging, three-line combined filtering, several item pages, rental date, length and stock limits, weekly discount, line merging, cart quantity and removal, both promo codes, delivery thresholds at $100 and $150, tax, checkout totals, one saved item, and reload with a promo applied.\n\n**Not tested:** every item page, cancellations, profile prefill, booking form validation, screen-reader labels, and whether saved items, bookings and profile survive reload.",
+ "turns": 39,
+ "durationMs": 76531,
+ "tokens": {
+  "input": 21236,
+  "cached": 369263,
+  "output": 8031
+ },
+ "listPriceUsd": 0.2020643,
+ "verdicts": []
+}

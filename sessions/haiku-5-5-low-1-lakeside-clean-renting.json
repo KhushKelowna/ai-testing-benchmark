@@ -1,0 +1,25 @@
+{
+ "calls": 35,
+ "steps": 116,
+ "reports": [],
+ "app": "lakeside",
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "repeat": 1,
+ "build": "clean",
+ "mission": "renting",
+ "startedAt": "2026-12-30T06:26:06.477Z",
+ "commit": "ff661b661dca46f87923ddb913f3329fa077df66",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs in the areas I covered, so I filed none. I checked search (case, spaces, description matches), category, sort and paging, including the counts and page resets. I checked item-page pricing at 6, 7 and 14 days, the day and quantity limits, and stock caps. I also checked cart totals with LAKE10, FIRST20, delivery, merged lines and tax.\n\nNot tested: the exact $150 delivery boundary, cart persistence after reload, saving items, profile, checkout, and cancelling bookings.",
+ "turns": 36,
+ "durationMs": 47329,
+ "tokens": {
+  "input": 22436,
+  "cached": 249505,
+  "output": 7918
+ },
+ "listPriceUsd": 0.01093705,
+ "verdicts": []
+}

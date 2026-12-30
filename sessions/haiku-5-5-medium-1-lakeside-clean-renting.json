@@ -1,0 +1,25 @@
+{
+ "calls": 38,
+ "steps": 116,
+ "reports": [],
+ "app": "lakeside",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "repeat": 1,
+ "build": "clean",
+ "mission": "renting",
+ "startedAt": "2026-12-30T06:26:06.478Z",
+ "commit": "ff661b661dca46f87923ddb913f3329fa077df66",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs in the areas I covered. Tested: sorting by name and price in both directions, paging across all three pages, search with capitals and spaces, category filters with search and sort, item pages, the weekly discount at 6, 7, 14 and 7-with-future-date, the stock limit per cart line, merging same-date lines, LAKE10 and FIRST20 including their minimums, the $150 delivery threshold, tax and totals, and persistence after reload.\n\nNot covered: checkout, booking, cancellation, saved items, profile, bookings, the \"How it works\" page, and the 40-use budget ran out before I could test them.",
+ "turns": 41,
+ "durationMs": 80124,
+ "tokens": {
+  "input": 31237,
+  "cached": 609174,
+  "output": 13263
+ },
+ "listPriceUsd": 0.018963640000000004,
+ "verdicts": []
+}

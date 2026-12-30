@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 123,
+ "reports": [],
+ "app": "lakeside",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "repeat": 1,
+ "build": "clean",
+ "mission": "renting",
+ "startedAt": "2026-12-30T06:26:06.478Z",
+ "commit": "ff661b661dca46f87923ddb913f3329fa077df66",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "No bugs found. I used all 40 uses.\n\n**Tested:** search (case, spaces, names and descriptions), category, sort, paging and resets, and item-page pricing including the 7-day discount, 14-day and 15-day limits, and stock limits. Cart lines, merging, promo codes (LAKE10, FIRST20, replacement, the $100 minimum), delivery fee, tax, past start dates, checkout validation, and one booking.\n\n**Not reached:** the exact $150 delivery and $100 promo boundaries, cancellations, saved items, profile, reload persistence, and item pages for most items.",
+ "turns": 43,
+ "durationMs": 84825,
+ "tokens": {
+  "input": 30933,
+  "cached": 571155,
+  "output": 14606
+ },
+ "listPriceUsd": 0.01919435,
+ "verdicts": []
+}
