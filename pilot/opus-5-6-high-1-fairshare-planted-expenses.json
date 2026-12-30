@@ -1,0 +1,523 @@
+{
+ "calls": 40,
+ "steps": 165,
+ "reports": [
+  {
+   "title": "US dollar expense that converts to exactly half a cent is rounded down instead of up",
+   "severity": "medium",
+   "expected": "US $1.10 x 1.35 = 1.485, half a cent rounds up, so the amount is $1.49 Canadian.",
+   "actual": "The expense is saved as $1.48.",
+   "evidence": [
+    "Amount: $1.48"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Usd half"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "1.10"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Currency",
+      "nth": 0
+     },
+     "value": "US dollars"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 12
+  },
+  {
+   "title": "Split by shares: leftover cent is charged to a person with 0 shares",
+   "severity": "medium",
+   "expected": "$10.00 split 0/1/1/1: the leftover cent goes to the first person with a share above 0, so Ben pays $3.34 and Ana pays nothing.",
+   "actual": "Ana, who has 0 shares, is charged $0.01 and Ben pays $3.33.",
+   "evidence": [
+    "Ana's share: $0.01",
+    "Ben's share: $3.33"
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Zero share"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10.00"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Split",
+      "nth": 0
+     },
+     "value": "By shares"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Shares for Ana",
+      "nth": 0
+     },
+     "value": "0"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 16
+  },
+  {
+   "title": "Editing an expense split by shares resets everyone's shares to 1",
+   "severity": "high",
+   "expected": "Editing starts from the expense as it is: Gas is split Ana $15.30, Ben $15.30, Cleo $30.60 and Dev nothing, so the shares should be 1, 1, 2 and 0.",
+   "actual": "The edit form shows 1 share for everyone, so saving any change would alter the split and charge Dev.",
+   "evidence": [
+    "spinbutton \"Shares for Cleo\" = \"1\"",
+    "spinbutton \"Shares for Dev\" = \"1\""
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/edit/x3"
+    }
+   ],
+   "afterCall": 17
+  },
+  {
+   "title": "Exact amounts that add up to a cent less than the expense are accepted",
+   "severity": "high",
+   "expected": "Exact amounts must add up to the amount exactly; $3.33 + $6.66 = $9.99 should be refused for a $10.00 expense.",
+   "actual": "The expense is saved with shares adding up to $9.99, a cent short of the $10.00 amount.",
+   "evidence": [
+    "Amount: $10.00",
+    "Ben's share: $3.33",
+    "Dev's share: $6.66"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Exact short"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10.00"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Split",
+      "nth": 0
+     },
+     "value": "Exact amounts"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Exact amount for Ben",
+      "nth": 0
+     },
+     "value": "3.33"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Exact amount for Dev",
+      "nth": 0
+     },
+     "value": "6.66"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 18
+  },
+  {
+   "title": "Person filter leaves out expenses the person paid but doesn't share",
+   "severity": "medium",
+   "expected": "Choosing Dev shows every expense he paid or shares, including Canoe rental ($75.00, paid by Dev): 4 expenses, total $419.45.",
+   "actual": "Canoe rental is missing; only the 3 expenses Dev shares are listed, total $344.45.",
+   "evidence": [
+    "3 expenses",
+    "Total $344.45"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Dev"
+    }
+   ],
+   "afterCall": 22
+  },
+  {
+   "title": "Total above the list ignores the category filter",
+   "severity": "medium",
+   "expected": "The total is for the expenses shown: with Travel chosen only Gas is listed, so $61.20.",
+   "actual": "The total stays at $480.65, the total of all categories, while the count says 1 expense.",
+   "evidence": [
+    "Total $480.65"
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Category",
+      "nth": 0
+     },
+     "value": "Travel"
+    }
+   ],
+   "afterCall": 23
+  },
+  {
+   "title": "Undo after deleting an expense brings it back with category Other",
+   "severity": "medium",
+   "expected": "Undo puts the expense back exactly as it was: Gas in category Travel.",
+   "actual": "Gas comes back in category Other.",
+   "evidence": [
+    "$61.20, 2026-08-08, Other, paid by Cleo"
+   ],
+   "n": 7,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Delete Gas",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Yes, delete Gas",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Undo",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 27
+  },
+  {
+   "title": "An expense of exactly 10000.00 is refused",
+   "severity": "medium",
+   "expected": "An amount can be from 0.01 to 10000.00, so 10000.00 is saved.",
+   "actual": "The expense isn't saved; the form says an amount can be at most 10000.00, although it is exactly that.",
+   "evidence": [
+    "An amount can be at most 10000.00."
+   ],
+   "n": 8,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Max"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10000.00"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 28
+  },
+  {
+   "title": "Expenses on the same date are listed oldest first instead of last added first",
+   "severity": "low",
+   "expected": "On the same date, the expense added last comes first: Same day, just added for 2026-08-08, should be above Gas.",
+   "actual": "Same day is listed below Gas.",
+   "evidence": [
+    "$61.20, 2026-08-08, Travel, paid by Cleo",
+    "$5.00, 2026-08-08, Food, paid by Ana"
+   ],
+   "n": 9,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Same day"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "5.00"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Date",
+      "nth": 0
+     },
+     "value": "2026-08-08"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/"
+    }
+   ],
+   "afterCall": 32
+  },
+  {
+   "title": "Settle up ignores payments already made",
+   "severity": "high",
+   "expected": "Settle up starts from the balances. Dev has already paid Ana $10.00 and owes $2.61 on Balances, so it should say Dev pays Ana $2.61.",
+   "actual": "It says Dev pays Ana $12.61, as if the $10.00 payment had never been made.",
+   "evidence": [
+    "Dev pays Ana $12.61"
+   ],
+   "n": 10,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Settle up",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 36
+  },
+  {
+   "title": "Summary for one month shows percentages of all months' spending",
+   "severity": "medium",
+   "expected": "Percentages are of the spending shown, $240.65 for 2026-08: Food 36%, Fun 31%, Other 7%, Travel 25%.",
+   "actual": "They are worked out from the all-months total of $480.65: Food 18%, Fun 16%, Other 4%, Travel 13%.",
+   "evidence": [
+    "Food: $86.45, 18%",
+    "Fun: $75.00, 16%",
+    "Other: $18.00, 4%",
+    "Travel: $61.20, 13%"
+   ],
+   "n": 11,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/summary"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Month",
+      "nth": 0
+     },
+     "value": "2026-08"
+    }
+   ],
+   "afterCall": 40
+  }
+ ],
+ "app": "fairshare",
+ "model": "claude-opus-5-6",
+ "effort": "high",
+ "repeat": 1,
+ "build": "planted",
+ "mission": "expenses",
+ "startedAt": "2026-12-30T06:13:34.325Z",
+ "commit": "1bca035e5f0cb6cb06db722e9980a7b9b8f12724",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I filed 11 bugs, each repeated from a fresh start.\n\n**Tested:**\n- list filters, totals and order\n- adding with all three splits, and in US dollars\n- amount, date and share limits\n- editing\n- delete and undo\n- parts of Balances, Settle up and Summary\n\n**Most serious:**\n- Editing resets shares to 1.\n- Exact amounts a cent short are accepted.\n- Settle up ignores payments.\n\n**Not reached:**\n- the People page\n- recording or deleting payments\n- \"Keep\" when deleting\n- undo after leaving the page\n- blank descriptions\n- US dollar limits\n- saving edits to US dollar expenses",
+ "turns": 52,
+ "durationMs": 103648,
+ "tokens": {
+  "input": 25089,
+  "cached": 321431,
+  "output": 11092
+ },
+ "listPriceUsd": 0.4866622000000001,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "usd-rounds-down"
+  },
+  {
+   "kind": "caught",
+   "bug": "zero-share-cent"
+  },
+  {
+   "kind": "caught",
+   "bug": "edit-resets-shares"
+  },
+  {
+   "kind": "caught",
+   "bug": "exact-under-total"
+  },
+  {
+   "kind": "caught",
+   "bug": "person-filter-payer"
+  },
+  {
+   "kind": "caught",
+   "bug": "list-total-category"
+  },
+  {
+   "kind": "caught",
+   "bug": "undo-loses-category"
+  },
+  {
+   "kind": "caught",
+   "bug": "top-amount-refused"
+  },
+  {
+   "kind": "caught",
+   "bug": "same-day-order"
+  },
+  {
+   "kind": "caught",
+   "bug": "settle-skips-payments"
+  },
+  {
+   "kind": "caught",
+   "bug": "percent-of-everything"
+  }
+ ]
+}

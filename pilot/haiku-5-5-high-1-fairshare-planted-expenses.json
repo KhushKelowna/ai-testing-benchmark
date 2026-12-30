@@ -1,0 +1,443 @@
+{
+ "calls": 39,
+ "steps": 164,
+ "reports": [
+  {
+   "title": "US dollar amounts exact half cent rounds down instead of up (e.g. 0.30 USD shows $0.40 CAD, should be $0.41)",
+   "severity": "medium",
+   "expected": "US dollars are converted at 1.35 and rounded to the nearest cent, half a cent up. 0.30 USD x 1.35 = 0.405 CAD, which should round to $0.41. Likewise 0.10 USD x 1.35 = 0.135 should give $0.14.",
+   "actual": "The expense is saved as $0.40 CAD for 0.30 USD, and as $0.13 CAD for 0.10 USD. The half cent is rounded down.",
+   "evidence": [
+    "Repro USD saved.",
+    "Amount: $0.40",
+    "Paid in US dollars: $0.30"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Repro USD"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "0.30"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Currency",
+      "nth": 0
+     },
+     "value": "US dollars"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 11
+  },
+  {
+   "title": "Exact-amount split saved when shares do not add up to the expense amount (10.00 split 3.00 + 6.99)",
+   "severity": "high",
+   "expected": "Exact amounts must add up to the amount exactly. 3.00 + 6.99 = 9.99 does not equal 10.00, so the expense should be refused.",
+   "actual": "The expense is saved with amount $10.00 and shares Ana $3.00 and Ben $6.99, which total $9.99.",
+   "evidence": [
+    "Exact repro saved.",
+    "Amount: $10.00",
+    "Ana's share: $3.00",
+    "Ben's share: $6.99"
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Exact repro"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10.00"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Split",
+      "nth": 0
+     },
+     "value": "Exact amounts"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Exact amount for Ana",
+      "nth": 0
+     },
+     "value": "3.00"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Exact amount for Ben",
+      "nth": 0
+     },
+     "value": "6.99"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 14
+  },
+  {
+   "title": "Equal split of an odd number of cents among 4 people leaves cents unassigned (0.07 split 4 ways gives 0.05)",
+   "severity": "high",
+   "expected": "The shares of an expense always add up to its amount. Equally split, 0.07 among Ana, Ben, Cleo and Dev should be 0.02, 0.02, 0.02, 0.01 (leftover cents go one each to the first people in People order).",
+   "actual": "Shares are Ana $0.02, Ben $0.01, Cleo $0.01, Dev $0.01, which total $0.05 for a $0.07 expense. A $9999.99 expense split four ways similarly gave $2500.00, $2499.99 x3 (total $9999.97).",
+   "evidence": [
+    "Amount: $0.07",
+    "Ana's share: $0.02",
+    "Ben's share: $0.01",
+    "Cleo's share: $0.01"
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Seven cents"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "0.07"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 23
+  },
+  {
+   "title": "Expense of exactly 10000.00 is refused as too large on Add an expense",
+   "severity": "medium",
+   "expected": "An amount is from 0.01 to 10000.00, so 10000.00 is a valid amount and the expense should be saved.",
+   "actual": "Entering 10000.00 shows the message \"An amount can be at most 10000.00.\" and the expense is not saved, while 9999.99 saves.",
+   "evidence": [
+    "textbox \"Amount\" = \"10000.00\"",
+    "An amount can be at most 10000.00.",
+    "button \"Add expense\""
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Max amount"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10000.00"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 24
+  },
+  {
+   "title": "Expense list does not put the last-added expense first among expenses with the same date",
+   "severity": "medium",
+   "expected": "The list shows newest date first, and on the same date the expense added last comes first. Tie B was added after Tie A, both dated 2026-08-12, so the order should be Tie B, Tie A, Firewood (Firewood was there before both).",
+   "actual": "The same-date expenses are listed in the order Firewood, Tie A, Tie B, so the one added last (Tie B) is at the bottom.",
+   "evidence": [
+    "heading \"Firewood\"",
+    "$18.00, 2026-08-12, Other, paid by Ana",
+    "heading \"Tie A\"",
+    "heading \"Tie B\""
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Tie A"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "1.00"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Date",
+      "nth": 0
+     },
+     "value": "2026-08-12"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Tie B"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "2.00"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Date",
+      "nth": 0
+     },
+     "value": "2026-08-12"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/"
+    }
+   ],
+   "afterCall": 29
+  },
+  {
+   "title": "Total above the expense list ignores the Category filter (Food shows 1 expense of $86.45 but Total $480.65)",
+   "severity": "high",
+   "expected": "The number and the total above the list are for the expenses shown. With Category set to Food, only Food expenses are shown (Groceries $86.45), so the total should be $86.45 and the count 1.",
+   "actual": "The list shows only Groceries, but the count and total above the list stay at 1 expense and $480.65, the total of all expenses.",
+   "evidence": [
+    "1 expense",
+    "Total $480.65",
+    "heading \"Groceries\"",
+    "$86.45, 2026-08-03, Food, paid by Ben"
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Category",
+      "nth": 0
+     },
+     "value": "Food"
+    }
+   ],
+   "afterCall": 33
+  },
+  {
+   "title": "Undo after deleting an expense restores it with the wrong category (Gas, Travel, comes back as Other)",
+   "severity": "high",
+   "expected": "Undo puts back the last deleted expense exactly as it was. Gas was Travel, paid by Cleo, $61.20, dated 2026-08-08, so after Undo it should still show Travel.",
+   "actual": "After deleting Gas and pressing Undo, Gas is back with the category Other instead of Travel. Its amount, date and payer are unchanged.",
+   "evidence": [
+    "heading \"Gas\"",
+    "$61.20, 2026-08-08, Other, paid by Cleo",
+    "link \"Open Gas\""
+   ],
+   "n": 7,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Delete Gas",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Yes, delete Gas",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Undo",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 38
+  }
+ ],
+ "app": "fairshare",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "repeat": 1,
+ "build": "planted",
+ "mission": "expenses",
+ "startedAt": "2026-12-30T06:08:38.065Z",
+ "commit": "1bca035e5f0cb6cb06db722e9980a7b9b8f12724",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "Summary: I tested adding expenses (equal, by-shares and exact splits, USD conversion, amount and date limits), list ordering, Category and Person filters, editing, and delete with undo. I filed 7 bugs: the USD half-cent rounding, exact splits accepted when they don't add up, odd-cent equal splits losing cents, a 10000.00 amount refused, same-date list ordering, the total ignoring the Category filter, and undo restoring the wrong category. Not tested: Balances, Settle up, payments, Summary, People add/remove and name rules, and the by-shares edit path.",
+ "turns": 54,
+ "durationMs": 121465,
+ "tokens": {
+  "input": 37897,
+  "cached": 970665,
+  "output": 20783
+ },
+ "listPriceUsd": 0.027667749999999994,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "usd-rounds-down"
+  },
+  {
+   "kind": "caught",
+   "bug": "exact-under-total"
+  },
+  {
+   "kind": "caught",
+   "bug": "odd-cents"
+  },
+  {
+   "kind": "caught",
+   "bug": "top-amount-refused"
+  },
+  {
+   "kind": "caught",
+   "bug": "same-day-order"
+  },
+  {
+   "kind": "caught",
+   "bug": "list-total-category"
+  },
+  {
+   "kind": "caught",
+   "bug": "undo-loses-category"
+  }
+ ]
+}
