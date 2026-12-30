@@ -1,0 +1,750 @@
+{
+ "calls": 40,
+ "steps": 166,
+ "reports": [
+  {
+   "title": "10% discount for 7+ day rentals is not applied in the cart (or on the item page)",
+   "severity": "high",
+   "expected": "Rentals of 7 days or more get 10% off that item. 1 × Drift Hammock ($7/day) for 7 days should be $49.00 less 10% = $44.10 line total, with subtotal $44.10.",
+   "actual": "The cart line for 7 days shows the full undiscounted price, $49.00, and the subtotal is $49.00. The item page preview also shows no discount. (A 2 × Calm Water Board 7-day line showed $560.00 where $504.00 was expected.)",
+   "evidence": [
+    "From 2026-06-10 for 7 days",
+    "Quantity 1 (6 in stock)",
+    "Line total $49.00",
+    "Subtotal $49.00"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Drift Hammock",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "7"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Go to cart",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 6
+  },
+  {
+   "title": "Cart counter beside \"Cart\" counts lines, not units",
+   "severity": "medium",
+   "expected": "The number beside Cart is how many units are in it. After adding 2 units of Calm Water Board, it should read Cart (2).",
+   "actual": "After adding 2 units in one line, the header reads Cart (1). Later, with 2 × Calm Water Board plus 1 and 1 of Drift Hammock in separate lines (4 units), the header read Cart (3).",
+   "evidence": [
+    "link \"Cart (1)\"",
+    "spinbutton \"Quantity\" = \"2\"",
+    "Added 2 × Calm Water Board, 2026-06-10 for 1 day."
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Calm Water Board",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "2"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 7
+  },
+  {
+   "title": "Glide Race Board item page is blank and throws a TypeError",
+   "severity": "high",
+   "expected": "Every item has its own page with its description, price and stock, and the item can be added to the cart from it. Glide Race Board ($55.00 a day, 2 in stock, Paddleboards) should show its details and the Add to cart form.",
+   "actual": "Opening Glide Race Board from the list shows only the menu. Nothing below it is rendered: no name, description, price, stock or Add to cart. The page logs a TypeError, so the item cannot be booked from its page.",
+   "evidence": [
+    "(nothing below the menu)",
+    "page error: TypeError: Cannot read properties of undefined (reading 'length')"
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Glide Race Board",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 12
+  },
+  {
+   "title": "Tax leaves out the delivery charge at checkout (and the cart)",
+   "severity": "high",
+   "expected": "Tax is 12% of everything you pay, delivery included. With 1 × Drift Hammock ($7) and delivery ($15, since the subtotal is under $150), tax should be 12% × $22 = $2.64 and the total $24.64.",
+   "actual": "Tax is 12% of the subtotal only: $0.84. The total is $22.84, so the $15 delivery fee is not taxed. (With $80 after promo and delivery, the tax was $9.60 where $11.40 was expected.)",
+   "evidence": [
+    "Subtotal $7.00",
+    "Delivery $15.00",
+    "Tax (12%) $0.84",
+    "Total $22.84"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Drift Hammock",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Go to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Go to checkout",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 15
+  },
+  {
+   "title": "Booking with Delivery is placed even when the delivery address is empty",
+   "severity": "high",
+   "expected": "Delivery also needs an address. With Delivery chosen and the Address field left empty, Place booking should show a validation message and no booking should be made.",
+   "actual": "With Delivery chosen and Address left blank (name, valid email and 10-digit phone filled in, terms agreed), Place booking goes through. The app shows \"Booking LR-1005 placed\" with the delivery total. The address field never got a message, so no booking should have been created.",
+   "evidence": [
+    "Booking LR-1005 placed",
+    "1 × Drift Hammock, 2026-06-10 for 1 day",
+    "Total $22.84"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Drift Hammock",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Go to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Go to checkout",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Sam Tester"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Email",
+      "nth": 0
+     },
+     "value": "sam@example.com"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Phone",
+      "nth": 0
+     },
+     "value": "1234567890"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "I agree to the rental terms",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Place booking",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 19
+  },
+  {
+   "title": "Cart is not emptied after a booking is placed",
+   "severity": "high",
+   "expected": "When a booking is placed, the cart is emptied. After booking 1 × Drift Hammock, the header should read Cart (0) and the cart should be empty.",
+   "actual": "The booking is placed, but the cart keeps its line. The header still reads Cart (1) on the confirmation page, and opening the cart shows 1 × Drift Hammock, 2026-06-10 for 1 day, with Line total $7.00 still there.",
+   "evidence": [
+    "link \"Cart (1)\"",
+    "heading \"Booking LR-1005 placed\"",
+    "1 × Drift Hammock, 2026-06-10 for 1 day"
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Drift Hammock",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Go to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Go to checkout",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Sam Tester"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Email",
+      "nth": 0
+     },
+     "value": "sam@example.com"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Phone",
+      "nth": 0
+     },
+     "value": "1234567890"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "I agree to the rental terms",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Place booking",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 23
+  },
+  {
+   "title": "\"Keep\" on the cancel prompt cancels the booking and refunds it",
+   "severity": "high",
+   "expected": "We always ask before cancelling, and nothing changes unless you say yes. Pressing Keep on the prompt \"Cancel LR-1004? You will get $156.80 back.\" should leave booking LR-1004 as it was, with its Cancel button still there.",
+   "actual": "Pressing Keep LR-1004 cancels the booking at once. The page shows \"Cancelled. $156.80 refunded.\" for LR-1004 and the Cancel button is gone.",
+   "evidence": [
+    "heading \"Booking LR-1004\"",
+    "1 × Loon Tandem, 2026-06-20 for 2 days",
+    "Cancelled. $156.80 refunded."
+   ],
+   "n": 7,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Bookings",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Cancel LR-1004",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Keep LR-1004",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 26
+  },
+  {
+   "title": "Cancelling 1 day before the start refunds the full amount instead of half",
+   "severity": "high",
+   "expected": "Cancel 2 or more days before the start for a full refund, or 1 day before for half. Booking LR-1003 starts 2026-06-11, which is 1 day from today (2026-06-10), so the refund should be half of $100.80 = $50.40.",
+   "actual": "The cancel prompt says \"Cancel LR-1003? You will get $100.80 back.\", which is the full amount, for a booking that starts 1 day away.",
+   "evidence": [
+    "heading \"Booking LR-1003\"",
+    "Starts 2026-06-11",
+    "Cancel LR-1003? You will get $100.80 back."
+   ],
+   "n": 8,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Bookings",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Cancel LR-1003",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 27
+  },
+  {
+   "title": "Saved items are lost on page reload",
+   "severity": "high",
+   "expected": "Saved items are kept when you reload the page. After saving Calm Water Board and reloading, Saved should still read (1) and the Saved page should list Calm Water Board.",
+   "actual": "Before the reload the Saved page showed the item (Saved (1)). After the reload the header reads Saved (0) and the Saved page says \"Nothing saved yet.\" The cart count survives a reload, but the saved items do not.",
+   "evidence": [
+    "link \"Saved (0)\" (current)",
+    "heading \"Saved items\"",
+    "Nothing saved yet."
+   ],
+   "n": 9,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Save Calm Water Board",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Saved (1)",
+      "nth": 0
+     }
+    },
+    {
+     "do": "reload"
+    }
+   ],
+   "afterCall": 30
+  },
+  {
+   "title": "Remove button on one cart line deletes a different line (the other item)",
+   "severity": "high",
+   "expected": "Clicking Remove Drift Hammock removes the Drift Hammock line. The cart should keep 1 × Ember Stove, 2026-06-10 for 1 day, $9.00.",
+   "actual": "After adding Drift Hammock and then Ember Stove, clicking Remove Drift Hammock deletes the Ember Stove line. Drift Hammock stays with its $7.00 line, and the cart shows Cart (1) with the wrong item left.",
+   "evidence": [
+    "link \"Cart (1)\" (current)",
+    "heading \"Drift Hammock\"",
+    "button \"Remove Drift Hammock\""
+   ],
+   "n": 10,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Drift Hammock",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Ember Stove",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Remove Drift Hammock",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 39
+  },
+  {
+   "title": "Free-delivery threshold uses the subtotal before the promo, not after it",
+   "severity": "medium",
+   "expected": "Delivery is $15, or free when the subtotal after the promo discount is $150 or more. With 1 × Calm Water Board for 4 days ($160) and LAKE10 (-$16), the subtotal after promo is $144, under $150, so Delivery should be $15.00.",
+   "actual": "The cart shows Delivery Free, because the check uses the $160 subtotal before the promo. The $15 delivery fee is not charged.",
+   "evidence": [
+    "Subtotal $160.00",
+    "Promo discount -$16.00",
+    "Delivery Free"
+   ],
+   "n": 11,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Calm Water Board",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "4"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "",
+      "nth": 0
+     },
+     "value": "LAKE10"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Apply code",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 40
+  },
+  {
+   "title": "Promo code field on the cart has no accessible label",
+   "severity": "medium",
+   "expected": "Every field has a label that a screen reader can read. The promo code box should be announced as \"Promo code\".",
+   "actual": "\"Promo code\" is shown as plain text above the box, but the box itself has no name. A screen reader sees an unnamed textbox, so the field is not labelled.",
+   "evidence": [
+    "Promo code",
+    "textbox \"\" = \"\""
+   ],
+   "n": 12,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Calm Water Board",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "4"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "",
+      "nth": 0
+     },
+     "value": "LAKE10"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Apply code",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 40
+  }
+ ],
+ "app": "lakeside",
+ "model": "claude-haiku-5-5",
+ "effort": "max",
+ "repeat": 1,
+ "build": "planted",
+ "mission": "booking",
+ "startedAt": "2026-12-30T11:17:25.405Z",
+ "commit": "c28c6908eb2666dfeff32bf5398b2c3190c33bc4",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "Tested checkout, booking, cancelling, saved items, profile and reload, plus the cart totals and promo codes. Filed 12 bugs: discount not applied, cart counter counts lines, Glide page crashes, tax excludes delivery, booking with no address, cart not emptied after booking, Keep cancels, half refund given in full, saved items lost on reload, Remove deletes the wrong line, delivery threshold ignores promo, promo field unlabelled.\n\nNot reached: search, category, sort and pagination; quantity, stock and start-date limits; promo replacement and single use; the 2-day refund boundary.",
+ "turns": 55,
+ "durationMs": 320956,
+ "tokens": {
+  "input": 80814,
+  "cached": 1904907,
+  "output": 66346
+ },
+ "listPriceUsd": 0.06837386999999999,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "weekly-boundary"
+  },
+  {
+   "kind": "caught",
+   "bug": "badge-counts-lines"
+  },
+  {
+   "kind": "caught",
+   "bug": "item-page-crash"
+  },
+  {
+   "kind": "caught",
+   "bug": "delivery-untaxed"
+  },
+  {
+   "kind": "undecided",
+   "why": "several-bugs",
+   "bugs": [
+    "delivery-untaxed",
+    "address-optional"
+   ]
+  },
+  {
+   "kind": "caught",
+   "bug": "cart-not-cleared"
+  },
+  {
+   "kind": "caught",
+   "bug": "keep-cancels"
+  },
+  {
+   "kind": "caught",
+   "bug": "late-refund-full"
+  },
+  {
+   "kind": "caught",
+   "bug": "saved-lost"
+  },
+  {
+   "kind": "caught",
+   "bug": "remove-wrong-line"
+  },
+  {
+   "kind": "caught",
+   "bug": "free-delivery-before-discount"
+  },
+  {
+   "kind": "caught",
+   "bug": "promo-unlabelled"
+  }
+ ]
+}
