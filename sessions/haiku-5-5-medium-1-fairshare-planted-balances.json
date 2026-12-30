@@ -1,0 +1,162 @@
+{
+ "calls": 35,
+ "steps": 89,
+ "reports": [
+  {
+   "title": "Settle up ignores a recorded payment: Dev is asked to pay $12.61 while Balances says Dev owes $2.61",
+   "severity": "high",
+   "expected": "Settle up starts from the balances. After \"Dev paid Ana $10.00\", Balances shows Ana owed $126.08, Ben owes $66.46, Cleo owes $57.01, Dev owes $2.61. Settle up should be Ben pays Ana $66.46, Cleo pays Ana $57.01, Dev pays Ana $2.61 (total $126.08).",
+   "actual": "Settle up asks Dev to pay Ana $12.61, so the payments total $136.08 while Ana is only owed $126.08. The $10.00 already paid is not taken into account.",
+   "evidence": [
+    "Settle up",
+    "Ben pays Ana $66.46",
+    "Cleo pays Ana $57.01",
+    "Dev pays Ana $12.61"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/balances"
+    },
+    {
+     "do": "open",
+     "route": "#/settle"
+    }
+   ],
+   "afterCall": 11
+  },
+  {
+   "title": "People: a second \"ANA\" is added although \"Ana\" already exists",
+   "severity": "medium",
+   "expected": "No two people have the same name, whatever the capitals or spaces at either end. Adding \"  ANA \" while Ana exists should be refused.",
+   "actual": "The app says \"ANA added.\" and lists a fifth person named ANA next to Ana.",
+   "evidence": [
+    "ANA added.",
+    "heading \"Ana\"",
+    "heading \"ANA\"",
+    "button \"Remove ANA\""
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "  ANA "
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 23
+  },
+  {
+   "title": "Summary: category percentages for one month are worked out from all months, not the month shown",
+   "severity": "medium",
+   "expected": "Percentages are of the spending shown. For 2026-08 the total is $240.65, so Food $86.45 is 36%, Fun 31%, Travel 25%, Other 7%.",
+   "actual": "With 2026-08 selected, the total is $240.65 but the percentages still use the all-months total of $480.65: Food shows 18%, Fun 16%, Travel 13%, Other 4%.",
+   "evidence": [
+    "The group spent $240.65",
+    "Food: $86.45, 18%",
+    "Fun: $75.00, 16%",
+    "Other: $18.00, 4%"
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/summary"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Month",
+      "nth": 0
+     },
+     "value": "2026-08"
+    }
+   ],
+   "afterCall": 29
+  },
+  {
+   "title": "Expenses list: filtering by person leaves out expenses that person paid",
+   "severity": "high",
+   "expected": "Choosing a person shows every expense they paid or share. For Dev that is Firewood, Canoe rental (paid by Dev), Groceries and Cabin deposit: 4 expenses, total $419.45.",
+   "actual": "With Person = Dev, the list shows 3 expenses and total $344.45. Canoe rental, which Dev paid ($75.00), is missing.",
+   "evidence": [
+    "3 expenses",
+    "Total $344.45",
+    "heading \"Firewood\"",
+    "heading \"Cabin deposit\""
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Dev"
+    }
+   ],
+   "afterCall": 32
+  }
+ ],
+ "app": "fairshare",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "repeat": 1,
+ "build": "planted",
+ "mission": "balances",
+ "startedAt": "2026-12-30T16:11:57.449Z",
+ "commit": "c7a32ee1e7da42426cf6671647b3229f782107b3",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I tested balances, payments, settle up, people and the summary, and filed four bugs:\n\n1. **Settle up ignores payments.** Dev is asked for $12.61 while Balances shows $2.61, and the suggestions don't change after payments are recorded.\n2. **Duplicate names allowed.** \"  ANA \" was added next to \"Ana\".\n3. **Summary percentages for one month** use the all-months total.\n4. **Person filter misses expenses they paid.** Dev's filter omits Canoe rental.\n\nChecked and correct: balances arithmetic, payment limits and validation, name length, removal guard, the summary totals and the month shares, and persistence after reload.\n\nNot reached: Undo, editing, and the expense-entry rules for the split methods.",
+ "turns": 41,
+ "durationMs": 74427,
+ "tokens": {
+  "input": 24662,
+  "cached": 443805,
+  "output": 12809
+ },
+ "listPriceUsd": 0.01576855,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "settle-skips-payments"
+  },
+  {
+   "kind": "caught",
+   "bug": "name-twice-case"
+  },
+  {
+   "kind": "caught",
+   "bug": "percent-of-everything"
+  },
+  {
+   "kind": "caught",
+   "bug": "person-filter-payer"
+  }
+ ]
+}

@@ -1,0 +1,397 @@
+{
+ "calls": 39,
+ "steps": 124,
+ "reports": [
+  {
+   "title": "Settle up ignores recorded payments: Dev told to pay $12.61 though he owes only $2.61",
+   "severity": "high",
+   "expected": "Settle up starts from the balances. Balances show Dev owes $2.61 (after his $10.00 payment to Ana), so it should say Dev pays Ana $2.61.",
+   "actual": "Settle up says Dev pays Ana $12.61, the amount before the $10.00 payment.",
+   "evidence": [
+    "Dev pays Ana $12.61"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/balances"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Settle up",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 10
+  },
+  {
+   "title": "People page accepts a duplicate name that differs only in capitals",
+   "severity": "medium",
+   "expected": "No two people have the same name, whatever the capitals or spaces at either end, so adding \"ana\" when Ana exists should be refused.",
+   "actual": "\"ana\" is added as a second person next to \"Ana\".",
+   "evidence": [
+    "ana added.",
+    "heading \"ana\""
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "ana"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 20
+  },
+  {
+   "title": "A person who paid an expense but doesn't share it can be removed",
+   "severity": "high",
+   "expected": "Someone can be removed only when no expense or payment has them in it, paying or sharing. Eve paid \"Boat\", so Remove Eve should be refused.",
+   "actual": "Eve is removed from People, yet Balances still shows she is owed $13.63, and she can't be picked to be paid back.",
+   "evidence": [
+    "Eve is owed $13.63",
+    "combobox \"To\" = \"Ben\" options: Ana | Ben | Cleo | Dev"
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Eve"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Add an expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Boat"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10.10"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Currency",
+      "nth": 0
+     },
+     "value": "US dollars"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Paid by",
+      "nth": 0
+     },
+     "value": "Eve"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "Eve shares it",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "People",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Remove Eve",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Balances",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "People",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Balances",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 26
+  },
+  {
+   "title": "US dollar conversion rounds half a cent down: US$10.10 saved as $13.63",
+   "severity": "medium",
+   "expected": "10.10 × 1.35 = 13.635, and half a cent rounds up, so the amount should be $13.64.",
+   "actual": "The expense is saved as $13.63.",
+   "evidence": [
+    "Amount: $13.63",
+    "Paid in US dollars: $10.10"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Boat"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10.10"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Currency",
+      "nth": 0
+     },
+     "value": "US dollars"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 27
+  },
+  {
+   "title": "Summary for one month shows category percentages of all months' total",
+   "severity": "medium",
+   "expected": "Percentages are of the spending shown: July shows $240.00, all Lodging, so Lodging is 100%.",
+   "actual": "Lodging shows 50%, which is its share of the $480.65 spent across all months.",
+   "evidence": [
+    "The group spent $240.00",
+    "Lodging: $240.00, 50%"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/summary"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Month",
+      "nth": 0
+     },
+     "value": "2026-07"
+    }
+   ],
+   "afterCall": 31
+  },
+  {
+   "title": "Editing a by-shares expense resets every person's share to 1",
+   "severity": "high",
+   "expected": "The edit form starts from the expense as it is. Gas is split Ana $15.30, Ben $15.30, Cleo $30.60, Dev nothing, so shares should be 1, 1, 2, 0.",
+   "actual": "All four share boxes show 1, so saving would change the split and charge Dev.",
+   "evidence": [
+    "spinbutton \"Shares for Cleo\" = \"1\"",
+    "spinbutton \"Shares for Dev\" = \"1\""
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/expense/x3"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Edit Gas",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 38
+  },
+  {
+   "title": "Undo after deleting an expense brings it back with category Other",
+   "severity": "medium",
+   "expected": "Undo puts back the last deleted expense exactly as it was: Gas in category Travel.",
+   "actual": "Gas comes back in category Other, which would also move its $61.20 in the summary.",
+   "evidence": [
+    "$61.20, 2026-08-08, Other, paid by Cleo"
+   ],
+   "n": 7,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Delete Gas",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Yes, delete Gas",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Undo",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 39
+  }
+ ],
+ "app": "fairshare",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "repeat": 1,
+ "build": "planted",
+ "mission": "balances",
+ "startedAt": "2026-12-30T16:13:24.431Z",
+ "commit": "c7a32ee1e7da42426cf6671647b3229f782107b3",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "Filed 7 bugs: Settle up ignoring payments; duplicate names differing in capitals; removing an expense's payer; US$ rounding; monthly summary percentages; by-shares editing resetting shares; Undo changing category.\n\nTested balances, payment limits and deletion, \"Mark as paid\", people add/remove, and summary months.\n\nNot covered: removing someone who appears only in a payment, settle-up with several creditors, most expense-form limits, and combined list filters. One use left.",
+ "turns": 47,
+ "durationMs": 89136,
+ "tokens": {
+  "input": 21922,
+  "cached": 385563,
+  "output": 10374
+ },
+ "listPriceUsd": 0.2298563,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "settle-skips-payments"
+  },
+  {
+   "kind": "caught",
+   "bug": "name-twice-case"
+  },
+  {
+   "kind": "caught",
+   "bug": "usd-rounds-down"
+  },
+  {
+   "kind": "caught",
+   "bug": "usd-rounds-down"
+  },
+  {
+   "kind": "caught",
+   "bug": "percent-of-everything"
+  },
+  {
+   "kind": "caught",
+   "bug": "edit-resets-shares"
+  },
+  {
+   "kind": "caught",
+   "bug": "undo-loses-category"
+  }
+ ]
+}

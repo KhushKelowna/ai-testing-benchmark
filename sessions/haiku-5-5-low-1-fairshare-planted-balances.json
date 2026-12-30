@@ -1,0 +1,184 @@
+{
+ "calls": 37,
+ "steps": 92,
+ "reports": [
+  {
+   "title": "Settle up ignores recorded payments; suggests amounts already paid",
+   "severity": "high",
+   "expected": "Settle up starts from the balances, which already count recorded payments. Dev owes $2.61 on Balances (after Dev paid Ana $10), so Dev should pay Ana $2.61.",
+   "actual": "Settle up says Dev pays Ana $12.61, ignoring the $10.00 payment from Dev to Ana that is already recorded. Balances shows Dev owes $2.61.",
+   "evidence": [
+    "Dev pays Ana $12.61",
+    "button \"Mark as paid: Dev to Ana\""
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/balances"
+    },
+    {
+     "do": "open",
+     "route": "#/settle"
+    }
+   ],
+   "afterCall": 19
+  },
+  {
+   "title": "People: a second person named \"ana\" (lowercase, with spaces) is accepted next to \"Ana\"",
+   "severity": "high",
+   "expected": "Names are unique whatever the capitals or spaces at either end, so adding \"  ana \" when \"Ana\" exists should be refused.",
+   "actual": "Adding \"  ana \" succeeded (the app said \"ana added.\") and the People list now has two people, \"Ana\" and \"ana\".",
+   "evidence": [
+    "heading \"Ana\"",
+    "heading \"ana\"",
+    "heading \"Eve\""
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/balances"
+    },
+    {
+     "do": "open",
+     "route": "#/settle"
+    },
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "  ana "
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Abcdefghijklmnopqrstu"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Eve"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Remove Ben",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 22
+  },
+  {
+   "title": "Expenses person filter leaves out expenses the person paid (Dev's Canoe rental missing)",
+   "severity": "high",
+   "expected": "Choosing Dev shows every expense Dev paid or shares: Canoe rental ($75, paid by Dev), Firewood, Groceries, Cabin deposit. That is 4 expenses, total $419.45.",
+   "actual": "Only 3 expenses are shown, total $344.45. \"Canoe rental\" (paid by Dev) is missing from the list.",
+   "evidence": [
+    "3 expenses",
+    "Total $344.45",
+    "heading \"Firewood\"",
+    "heading \"Groceries\""
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Dev"
+    }
+   ],
+   "afterCall": 30
+  }
+ ],
+ "app": "fairshare",
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "repeat": 1,
+ "build": "planted",
+ "mission": "balances",
+ "startedAt": "2026-12-30T16:11:57.448Z",
+ "commit": "c7a32ee1e7da42426cf6671647b3229f782107b3",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I tested the balances math, recording and deleting payments, the payment limits, settle up, adding and removing people, and the summary (all months and one month), using about 37 of the 40 uses. Three bugs are filed:\n\n1. Settle up ignores recorded payments (Dev is told to pay $12.61 when the balance is $2.61).\n2. Duplicate name accepted: \"  ana \" was added next to \"Ana\".\n3. Person filter for Dev drops Canoe rental, which Dev paid.\n\nBalances, payment validation, and the summary totals and percentages checked out. Not tested: expense add/edit/delete and undo, the list sort order, the category filter, and the split arithmetic, and I did not test removing a person who has expenses beyond one check.",
+ "turns": 45,
+ "durationMs": 63840,
+ "tokens": {
+  "input": 24034,
+  "cached": 374111,
+  "output": 11095
+ },
+ "listPriceUsd": 0.014089610000000002,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "settle-skips-payments"
+  },
+  {
+   "kind": "caught",
+   "bug": "name-twice-case"
+  },
+  {
+   "kind": "caught",
+   "bug": "person-filter-payer"
+  }
+ ]
+}

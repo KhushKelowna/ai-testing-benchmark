@@ -1,0 +1,298 @@
+{
+ "calls": 40,
+ "steps": 131,
+ "reports": [
+  {
+   "title": "Settle up ignores recorded payments: Dev is asked to pay $12.61 but owes only $2.61",
+   "severity": "high",
+   "expected": "Settle up starts from the balances, which include the $10.00 Dev already paid Ana. Balances shows Dev owes $2.61, so it should say \"Dev pays Ana $2.61\".",
+   "actual": "Settle up says \"Dev pays Ana $12.61\", as if the recorded $10.00 payment did not exist. The suggestions add up to $136.08, but Ana is only owed $126.08.",
+   "evidence": [
+    "Dev pays Ana $12.61"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/settle"
+    }
+   ],
+   "afterCall": 9
+  },
+  {
+   "title": "Summary percentages for a single month are worked out against all months, not the spending shown",
+   "severity": "medium",
+   "expected": "Percentages are of the spending shown. For 2026-07 the group spent $240.00, all on Lodging, so Lodging should be 100%.",
+   "actual": "Lodging shows 50%, which is $240.00 of the all-months total $480.65. August is affected too: Food $86.45 of $240.65 shows 18% instead of 36%.",
+   "evidence": [
+    "The group spent $240.00",
+    "Lodging: $240.00, 50%"
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/summary"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Month",
+      "nth": 0
+     },
+     "value": "2026-07"
+    }
+   ],
+   "afterCall": 22
+  },
+  {
+   "title": "People page accepts a duplicate name that differs only in capitals",
+   "severity": "medium",
+   "expected": "No two people have the same name, whatever the capitals or spaces at either end. Adding \"ana\" when \"Ana\" exists should be refused.",
+   "actual": "It says \"ana added.\" and lists both Ana and ana as separate people. \"  aNa  \" is accepted too.",
+   "evidence": [
+    "ana added.",
+    "heading \"Ana\"",
+    "heading \"ana\""
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "ana"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 28
+  },
+  {
+   "title": "A person who paid an expense but doesn't share it can be removed, leaving a ghost balance",
+   "severity": "high",
+   "expected": "Someone can be removed only when no expense or payment has them in it, paying or sharing. Eve paid the $300.00 \"Tent\" expense, so Remove Eve should be refused.",
+   "actual": "It says \"Eve removed.\" Balances still shows \"Eve is owed $300.00\", but Eve is gone from the From and To lists, so nobody can record a payment to her.",
+   "evidence": [
+    "Eve is owed $300.00",
+    "combobox \"To\" = \"Ben\" options: Ana | Ben | Cleo | Dev"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Eve"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Add an expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Tent"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "300"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Paid by",
+      "nth": 0
+     },
+     "value": "Eve"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "Eve shares it",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "People",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Remove Eve",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Balances",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 33
+  },
+  {
+   "title": "US dollar conversion rounds half a cent down: US$296.30 is saved as C$400.00, not $400.01",
+   "severity": "medium",
+   "expected": "US dollars are changed at 1.35 and rounded to the nearest cent, half a cent up. 296.30 × 1.35 = 400.005, so it should be saved as $400.01.",
+   "actual": "The expense is saved as $400.00 and the total is $880.65 instead of $880.66, so shares and balances are a cent off too.",
+   "evidence": [
+    "Total $880.65",
+    "$400.00, 2026-08-14, Food, paid by Ana"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Boat"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "296.30"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Currency",
+      "nth": 0
+     },
+     "value": "US dollars"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Expenses",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 35
+  }
+ ],
+ "app": "fairshare",
+ "model": "claude-sonnet-5-6",
+ "effort": "max",
+ "repeat": 1,
+ "build": "planted",
+ "mission": "balances",
+ "startedAt": "2026-12-30T16:14:19.801Z",
+ "commit": "c7a32ee1e7da42426cf6671647b3229f782107b3",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "Filed 5 bugs: Settle up ignores payments; monthly percentages use all-months spending; names differing only in capitals are accepted; payer-only people can be removed; US conversion rounds a half-cent down.\n\nNot filed, unconfirmed: a $0.01 expense dated 2026-07-31 was missing from July's summary. My uses ran out before I could check it had saved.\n\nAlso tested: balances, payment limits, deletion, reload.\n\nNot reached: delete/undo, split limits, by-shares/exact editing, filters, settle-up ties.",
+ "turns": 46,
+ "durationMs": 167709,
+ "tokens": {
+  "input": 31398,
+  "cached": 523119,
+  "output": 23250
+ },
+ "listPriceUsd": 0.4102639,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "settle-skips-payments"
+  },
+  {
+   "kind": "caught",
+   "bug": "percent-of-everything"
+  },
+  {
+   "kind": "caught",
+   "bug": "name-twice-case"
+  },
+  {
+   "kind": "false-alarm",
+   "why": "same-in-clean-app"
+  },
+  {
+   "kind": "caught",
+   "bug": "usd-rounds-down"
+  }
+ ]
+}
