@@ -1,0 +1,208 @@
+{
+ "calls": 40,
+ "steps": 97,
+ "reports": [
+  {
+   "title": "Time off counts weekend days: Mia booked Sat 19 to Mon 21 Sep and 3 days were taken instead of 1",
+   "severity": "high",
+   "expected": "Only Monday to Friday count. Booking 2026-09-19 (Sat) to 2026-09-21 (Mon) takes 1 day, so Mia goes from 10 to 9 days left.",
+   "actual": "The booking takes 3 days and Mia drops from 10 to 7 days left.",
+   "evidence": [
+    "Mia has 7 days left",
+    "Mia: 2026-09-19 to 2026-09-21, takes 3 days"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/timeoff"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Mia"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "First day",
+      "nth": 0
+     },
+     "value": "2026-09-19"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Last day",
+      "nth": 0
+     },
+     "value": "2026-09-21"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Book time off",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 6
+  },
+  {
+   "title": "Cancelling time off does not give its days back: Pia still has 8 days after her 2-day booking is cancelled",
+   "severity": "high",
+   "expected": "Cancelling Pia's time off from 2026-09-24 to 2026-09-25 (2 days) gives the days back, so Pia has 10 days left.",
+   "actual": "Pia still has 8 days left after the cancellation, and \"Nobody has time off.\" is shown.",
+   "evidence": [
+    "Time off for Pia cancelled.",
+    "Pia has 8 days left",
+    "Nobody has time off."
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/timeoff"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Cancel time off for Pia from 2026-09-24",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 12
+  },
+  {
+   "title": "Copy last week adds a shift on a day the person has off (Pia, Thu 2026-09-24)",
+   "severity": "high",
+   "expected": "Copy last week leaves out Pia's 08:00-14:00 Kitchen shift on Thu 2026-09-24, because Pia has that day off (2026-09-24 to 2026-09-25). Copying should report 8 shifts copied.",
+   "actual": "Pia's shift on Thu 2026-09-24 is copied into the draft, shown next to \"Off: Pia\", and the message says 9 shifts copied.",
+   "evidence": [
+    "9 shifts copied.",
+    "Thursday 2026-09-24 (2 shifts)",
+    "Off: Pia",
+    "2026-09-24, 8:00 to 14:00, Pia, Kitchen"
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Next week",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Copy last week",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 17
+  },
+  {
+   "title": "Hours page counts only 2 of 8 night hours for Noor's overnight shift 22:00 to 6:00 (Thu 2026-09-17)",
+   "severity": "high",
+   "expected": "Every hour worked from 22:00 to 6:00 earns $3.00 extra. Noor's shift 2026-09-17 22:00 to 6:00 the next day is 8 hours in that window, so night hours should be 8 and the night extra $24.00, for a total of $530.25.",
+   "actual": "Night hours shows 2 hours, night extra is $6.00, and the total is $512.25.",
+   "evidence": [
+    "Noor's night hours: 2 hours",
+    "Noor's pay: $506.25 basic + $0.00 overtime + $6.00 night = $512.25"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/hours"
+    }
+   ],
+   "afterCall": 33
+  },
+  {
+   "title": "Removing a shift from a published week does not mark the week as changed; status still says Published",
+   "severity": "medium",
+   "expected": "After removing a shift from a published week, the week is marked as changed since it was published (status \"Changed since it was published\"), as it is after an accepted swap.",
+   "actual": "The shift is removed but the status still reads \"Published\".",
+   "evidence": [
+    "Removed Mia, 2026-09-14 at 9:00.",
+    "Week of 2026-09-14 to 2026-09-20",
+    "Status: Published"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Remove Mia, 2026-09-14 at 9:00",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 38
+  }
+ ],
+ "app": "shiftboard",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "repeat": 1,
+ "build": "planted",
+ "mission": "planning",
+ "startedAt": "2026-12-30T16:38:08.296Z",
+ "commit": "013e90c7f99f4141e5c43a73ee2e86d988880648",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I used all 40 uses and filed 5 bugs:\n\n1. Time off counts weekend days (Sat–Mon booking took 3 days).\n2. Cancelling time off doesn't return its days (Pia stayed at 8).\n3. Copy last week adds Pia's shift on a day she has off.\n4. Hours page counts 2 of 8 night hours for Noor's 22:00–06:00 shift.\n5. Removing a shift from a published week leaves the status as \"Published\".\n\nAccepting a swap onto a day off was correctly blocked. Not reached: swap overlap rules, editing a published week, reloading swaps, and the role filter.",
+ "turns": 48,
+ "durationMs": 108039,
+ "tokens": {
+  "input": 44743,
+  "cached": 907380,
+  "output": 19988
+ },
+ "listPriceUsd": 0.02800860000000001,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "timeoff-weekend-days"
+  },
+  {
+   "kind": "caught",
+   "bug": "timeoff-cancel-keeps"
+  },
+  {
+   "kind": "caught",
+   "bug": "copy-over-timeoff"
+  },
+  {
+   "kind": "caught",
+   "bug": "night-until-midnight"
+  },
+  {
+   "kind": "caught",
+   "bug": "remove-not-changed"
+  }
+ ]
+}

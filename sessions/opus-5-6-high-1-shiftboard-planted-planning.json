@@ -1,0 +1,479 @@
+{
+ "calls": 40,
+ "steps": 154,
+ "reports": [
+  {
+   "title": "Rota: shifts of a day are not in order of start (10:00 is listed before 9:00)",
+   "severity": "medium",
+   "expected": "The shifts of a day are in order of their start: Mia 9:00 before Noor 10:00 on Monday 2026-09-14.",
+   "actual": "Noor's 10:00 shift is listed above Mia's 9:00 shift. The same happens on Thursday (22:00 before 8:00) and Friday (16:00 before 9:00); times seem to be sorted as text.",
+   "evidence": [
+    "2026-09-14, 10:00 to 18:00, Noor, Bar",
+    "2026-09-14, 9:00 to 17:00, Mia, Floor"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    }
+   ],
+   "afterCall": 1
+  },
+  {
+   "title": "Person's page shows shifts from a draft week (Omar, 2026-09-22)",
+   "severity": "high",
+   "expected": "A person's page shows only shifts in weeks that have been published. The week of 2026-09-21 is a draft, so Omar's 2026-09-22 shift isn't shown.",
+   "actual": "Omar's page lists the 2026-09-22 shift although its week was never published.",
+   "evidence": [
+    "Tuesday 2026-09-22, 11:00 to 15:00, Kitchen"
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "People",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Open Omar's shifts",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 10
+  },
+  {
+   "title": "Copy last week copies a shift onto a day the person has off (Pia, 2026-09-24)",
+   "severity": "high",
+   "expected": "Copy last week leaves out a shift when the person has that day off, so Pia's Thursday shift isn't copied to 2026-09-24 and 8 shifts are copied.",
+   "actual": "Pia gets a shift on 2026-09-24 although she is off that day; 9 shifts are copied.",
+   "evidence": [
+    "2026-09-24, 8:00 to 14:00, Pia, Kitchen"
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Next week",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Copy last week",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 11
+  },
+  {
+   "title": "Time off: Saturday and Sunday are counted as days taken",
+   "severity": "high",
+   "expected": "Only Monday to Friday count. 2026-09-28 to 2026-10-09 takes 10 days, which Mia has left, so it is booked.",
+   "actual": "The app counts 12 days, including the weekend of 2026-10-03, and refuses the booking.",
+   "evidence": [
+    "That takes 12 days, and Mia has 10 left."
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Time off",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "First day",
+      "nth": 0
+     },
+     "value": "2026-09-28"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Last day",
+      "nth": 0
+     },
+     "value": "2026-10-09"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Book time off",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 16
+  },
+  {
+   "title": "Cancelling time off doesn't give the days back",
+   "severity": "high",
+   "expected": "Cancelling time off gives its days back: with nothing booked, Pia has 10 days left.",
+   "actual": "After Pia's only time off (2 days) is cancelled she still has 8 days left, also after a reload.",
+   "evidence": [
+    "Pia has 8 days left"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Time off",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Cancel time off for Pia from 2026-09-24",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 21
+  },
+  {
+   "title": "Swap can be accepted by someone who is already in a shift at that time (Omar, 2026-09-18)",
+   "severity": "high",
+   "expected": "Accepting works only if the other person wouldn't be in two shifts at once. Omar works 16:00 to 22:00 on 2026-09-18, so accepting Mia's 9:00 to 17:00 shift is refused and it stays with Mia.",
+   "actual": "The swap goes through and Omar is in two shifts from 16:00 to 17:00.",
+   "evidence": [
+    "Omar took the shift on 2026-09-18, 9:00 to 17:00."
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Offer Mia, 2026-09-18 at 9:00",
+      "nth": 0
+     }
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Offer to",
+      "nth": 0
+     },
+     "value": "Omar"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Offer shift",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Swaps (1)",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Accept for Omar: Mia, 2026-09-18 at 9:00",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 25
+  },
+  {
+   "title": "Edit shift: role starts as Bar instead of the shift's own role",
+   "severity": "high",
+   "expected": "Editing starts from the shift as it is, so Role is Floor for Mia's 2026-09-18 shift.",
+   "actual": "Role is set to Bar, so saving any other change would also change the role.",
+   "evidence": [
+    "combobox \"Role\" = \"Bar\" options: Bar | Kitchen | Floor"
+   ],
+   "n": 7,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Edit Mia, 2026-09-18 at 9:00",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 28
+  },
+  {
+   "title": "Hours and pay: night hours after midnight aren't counted (Noor, 22:00 to 6:00)",
+   "severity": "high",
+   "expected": "Every hour from 22:00 to 6:00 earns $3.00 extra. Noor's 22:00 to 6:00 shift on 2026-09-17 has 8 night hours, $24.00, so her pay is $530.25.",
+   "actual": "Only 2 night hours ($6.00) are counted and her pay is $512.25.",
+   "evidence": [
+    "Noor's night hours: 2 hours",
+    "Noor's pay: $506.25 basic + $0.00 overtime + $6.00 night = $512.25"
+   ],
+   "n": 8,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Hours and pay",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 32
+  },
+  {
+   "title": "Add a shift: overlap with an overnight shift from the day before is accepted",
+   "severity": "high",
+   "expected": "Nobody can be in two shifts at once, and an overnight shift counts on the next day as well. Noor works 22:00 on 2026-09-17 to 6:00 on 2026-09-18, so a shift on 2026-09-18 from 5:00 is refused.",
+   "actual": "The 5:00 to 9:00 shift is saved, so Noor is in two shifts from 5:00 to 6:00.",
+   "evidence": [
+    "2026-09-18, 5:00 to 9:00, Noor, Bar"
+   ],
+   "n": 9,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Add a shift",
+      "nth": 0
+     }
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Noor"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Day",
+      "nth": 0
+     },
+     "value": "2026-09-18"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Start",
+      "nth": 0
+     },
+     "value": "05:00"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "End",
+      "nth": 0
+     },
+     "value": "09:00"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add shift",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 35
+  },
+  {
+   "title": "Removing a shift from a published week doesn't mark the week as changed",
+   "severity": "medium",
+   "expected": "After a week is published, removing a shift in it marks the week as changed until it is published again.",
+   "actual": "After Noor's 2026-09-19 shift is removed the week still says Published.",
+   "evidence": [
+    "Status: Published"
+   ],
+   "n": 10,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Remove Noor, 2026-09-19 at 12:00",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 36
+  },
+  {
+   "title": "Add a shift: a shift can be added on a day off (Pia, 2026-09-25, the last day of her time off)",
+   "severity": "high",
+   "expected": "Time off includes its last day and nobody can have a shift that starts on a day off. Pia is off 2026-09-24 to 2026-09-25, so a shift on 2026-09-25 is refused.",
+   "actual": "The shift is saved on 2026-09-25, under \"Off: Pia\". Only the last day of the time off was tried in this form.",
+   "evidence": [
+    "2026-09-25, 9:00 to 17:00, Pia, Bar"
+   ],
+   "n": 11,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Add a shift",
+      "nth": 0
+     }
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Pia"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Day",
+      "nth": 0
+     },
+     "value": "2026-09-25"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add shift",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 39
+  },
+  {
+   "title": "Rota: the number beside a day ignores the role filter",
+   "severity": "low",
+   "expected": "The number beside a day is how many shifts are shown. With Floor chosen, Tuesday 2026-09-15 shows no shifts, so it says 0 shifts.",
+   "actual": "Tuesday says 1 shift with none shown. Other days also keep their unfiltered count, for example Thursday says 2 shifts with none shown.",
+   "evidence": [
+    "heading \"Tuesday 2026-09-15 (1 shift)\""
+   ],
+   "n": 12,
+   "actions": [
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Show role",
+      "nth": 0
+     },
+     "value": "Floor"
+    }
+   ],
+   "afterCall": 40
+  }
+ ],
+ "app": "shiftboard",
+ "model": "claude-opus-5-6",
+ "effort": "high",
+ "repeat": 1,
+ "build": "planted",
+ "mission": "planning",
+ "startedAt": "2026-12-30T16:43:25.301Z",
+ "commit": "013e90c7f99f4141e5c43a73ee2e86d988880648",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I filed 12 bugs, using all 40 app uses.\n\n**Tested:**\n- time off: booking, limits, cancelling\n- publishing status\n- copying last week\n- personal pages\n- swaps: offer, re-offer, accept, decline, withdrawal by edit or removal\n\nBugs came up in every area, plus shift order, role filter, edit form, overlaps and night pay.\n\n**Not reached:**\n- 2 and 12 hour shift limits\n- overtime\n- the 5-hour break limit\n- back-to-back shifts\n- time off with reversed dates\n- copying or swapping against overnight shifts\n- personal pages after republishing",
+ "turns": 53,
+ "durationMs": 101440,
+ "tokens": {
+  "input": 34311,
+  "cached": 353956,
+  "output": 12058
+ },
+ "listPriceUsd": 0.5862872,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "start-as-text"
+  },
+  {
+   "kind": "caught",
+   "bug": "person-sees-draft"
+  },
+  {
+   "kind": "caught",
+   "bug": "copy-over-timeoff"
+  },
+  {
+   "kind": "caught",
+   "bug": "timeoff-weekend-days"
+  },
+  {
+   "kind": "caught",
+   "bug": "timeoff-cancel-keeps"
+  },
+  {
+   "kind": "caught",
+   "bug": "swap-when-busy"
+  },
+  {
+   "kind": "caught",
+   "bug": "edit-loses-role"
+  },
+  {
+   "kind": "caught",
+   "bug": "night-until-midnight"
+  },
+  {
+   "kind": "caught",
+   "bug": "overnight-overlap"
+  },
+  {
+   "kind": "caught",
+   "bug": "remove-not-changed"
+  },
+  {
+   "kind": "caught",
+   "bug": "timeoff-last-day"
+  },
+  {
+   "kind": "caught",
+   "bug": "count-all-roles"
+  }
+ ]
+}
