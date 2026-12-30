@@ -59,8 +59,8 @@ const opens = (results: readonly SetupResult[], i: number) => (i > 0 && results[
 const setupCell = (r: SetupResult) => `<th scope="row"><span class="key ${NAMES[r.model].css}">${NAMES[r.model].name.replace("Claude ", "")}, ${r.effort}</span></th>`;
 
 function averages(results: readonly SetupResult[]): string {
-  const rows = results.map((r, i) => `<tr${opens(results, i)}>${setupCell(r)}<td class="n${r.bestForItsCost ? " best" : ""}">${one(r.mean.caught)}</td><td class="n">${range(r.repeats.map((p) => p.caught.length))}</td><td class="n">${usd(r.mean.listPriceUsd)}</td><td class="n">${r.usdPerBug === null ? "none" : `${(r.usdPerBug * 100).toFixed(1)}¢`}</td><td class="n">${Math.round(r.mean.minutes)}</td><td class="n">${one(r.mean.reports)}</td><td class="n">${one(r.mean.falseAlarms)}</td><td class="n">${one(r.mean.undecided)}</td><td class="n">${one(r.mean.cleanReports)}</td></tr>`);
-  return `<div class="scroll" tabindex="0" role="region" aria-label="Averages for one pass"><table><thead><tr><th>Setup</th><th class="n">Bugs proved</th><th class="n">Lowest to highest</th><th class="n">List price</th><th class="n">Per bug</th><th class="n">Minutes</th><th class="n">Reports</th><th class="n">False alarms</th><th class="n">Undecided</th><th class="n">Reports on bug-free apps</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+  const rows = results.map((r, i) => `<tr${opens(results, i)}>${setupCell(r)}<td class="n${r.bestForItsCost ? " best" : ""}">${one(r.mean.caught)}</td><td class="n">${range(r.repeats.map((p) => p.caught.length))}</td><td class="n">${one(r.mean.described)}</td><td class="n">${usd(r.mean.listPriceUsd)}</td><td class="n">${r.usdPerBug === null ? "none" : `${(r.usdPerBug * 100).toFixed(1)}¢`}</td><td class="n">${Math.round(r.mean.minutes)}</td><td class="n">${one(r.mean.reports)}</td><td class="n">${one(r.mean.falseAlarms)}</td><td class="n">${one(r.mean.undecided)}</td><td class="n">${one(r.mean.cleanReports)}</td></tr>`);
+  return `<div class="scroll" tabindex="0" role="region" aria-label="Averages for one pass"><table><thead><tr><th>Setup</th><th class="n">Bugs proved</th><th class="n">Lowest to highest</th><th class="n">Proved or described</th><th class="n">List price</th><th class="n">Per bug</th><th class="n">Minutes</th><th class="n">Reports</th><th class="n">False alarms</th><th class="n">Undecided</th><th class="n">Reports on bug-free apps</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
 }
 
 function split(results: readonly SetupResult[], keys: Keys): string {
@@ -107,6 +107,7 @@ ${chart(results, total)}
 </section>
 <section><h2>One pass over the three apps</h2>
 <p class="intro">Averages over ${times(passes)}. A pass is nine sessions: two missions on each app with bugs, and one on its bug-free copy. Figures in <b>bold</b> are setups that no other setup beats: none proves as many bugs for the same money or less. The price is what the tokens would cost through the API. These sessions ran on a Claude plan and weren't billed that way.</p>
+<p class="intro">A bug is <b>described</b> when a report's title names it but its evidence can't settle it, for example because two bugs show on the same page. That column was read from the titles by patterns Claude wrote, not by replay.</p>
 ${averages(results)}</section>
 <section><h2>Where the difference is</h2>
 <p class="intro">Bugs proved in one pass, on average. Difficulty was set before any session ran.</p>

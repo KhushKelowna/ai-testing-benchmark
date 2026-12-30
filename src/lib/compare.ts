@@ -1,4 +1,5 @@
 /** Adds the saved sessions up into one result per setup (REQ-RESULT). Pure. */
+import { z } from "zod";
 import { APP_IDS, type AppId } from "../apps/index.ts";
 import type { PlantedBug } from "./answer-key.ts";
 import { completeRepeats, SETUPS, setupName, type Setup } from "./plan.ts";
@@ -14,10 +15,25 @@ export interface KeyedBug extends PlantedBug {
 export const bugKey = (app: AppId, id: string) => `${app}/${id}`;
 export const allBugs = (keys: Keys): KeyedBug[] => APP_IDS.flatMap((app) => keys[app].map((bug) => ({ ...bug, app })));
 
+/** Which bug a title names, for reports that replay couldn't credit (REQ-RESULT-006). */
+export const TitlesSchema = z.array(z.strictObject({ app: z.enum(APP_IDS), bug: z.string(), pattern: z.string().min(3) }));
+export type Titles = z.infer<typeof TitlesSchema>;
+
+export function namedBug(app: AppId, title: string, verdict: SessionFile["verdicts"][number], titles: Titles): string | null {
+  if (verdict.kind === "caught") return verdict.bug;
+  const named = titles.filter((t) => t.app === app && new RegExp(t.pattern, "i").test(title)).map((t) => t.bug);
+  if (verdict.kind === "false-alarm" || verdict.bugs.length === 0) return named[0] ?? null;
+  return named.find((bug) => verdict.bugs.includes(bug)) ?? null;
+}
+
 export interface RepeatResult {
   repeat: number;
   /** Planted bugs proved, as `app/id`, in the order of the answer keys. */
   caught: string[];
+  /** How many planted bugs were proved, or named by a report that replay couldn't credit. */
+  described: number;
+  /** Reports on the apps with bugs that name no planted bug. */
+  unexplained: number;
   /** Reports on the apps with bugs, and what replay made of them. */
   reports: number;
   proved: number;
@@ -36,7 +52,7 @@ export interface RepeatResult {
 export interface SetupResult extends Setup {
   name: string;
   repeats: RepeatResult[];
-  mean: Record<"caught" | "reports" | "falseAlarms" | "undecided" | "cleanReports" | "listPriceUsd" | "outputTokens" | "minutes" | "calls", number>;
+  mean: Record<"caught" | "described" | "reports" | "falseAlarms" | "undecided" | "cleanReports" | "listPriceUsd" | "outputTokens" | "minutes" | "calls", number>;
   byApp: Record<AppId, number>;
   byDifficulty: Record<Difficulty, number>;
   /** In how many repeats each planted bug was caught. */
@@ -50,14 +66,21 @@ export interface SetupResult extends Setup {
 const sum = (values: readonly number[]) => values.reduce((a, b) => a + b, 0);
 const mean = (values: readonly number[]) => (values.length === 0 ? 0 : sum(values) / values.length);
 
-function addUp(repeat: number, mine: readonly SessionFile[], bugs: readonly KeyedBug[]): RepeatResult {
+function addUp(repeat: number, mine: readonly SessionFile[], bugs: readonly KeyedBug[], titles: Titles): RepeatResult {
   const planted = mine.filter((s) => s.build === "planted");
   const verdicts = planted.flatMap((s) => s.verdicts);
   const caught = new Set(planted.flatMap((s) => s.verdicts.flatMap((v) => (v.kind === "caught" ? [bugKey(s.app, v.bug)] : []))));
+  const named = planted.flatMap((s) => s.reports.map((r, i) => {
+    const verdict = s.verdicts[i];
+    const bug = verdict ? namedBug(s.app, r.title, verdict, titles) : null;
+    return bug === null ? null : bugKey(s.app, bug);
+  }));
   const count = (kind: string) => verdicts.filter((v) => v.kind === kind).length;
   return {
     repeat,
     caught: bugs.map((b) => bugKey(b.app, b.id)).filter((id) => caught.has(id)),
+    described: new Set(named.filter((id) => id !== null)).size,
+    unexplained: named.filter((id) => id === null).length,
     reports: verdicts.length,
     proved: count("caught"),
     falseAlarms: count("false-alarm"),
@@ -72,13 +95,13 @@ function addUp(repeat: number, mine: readonly SessionFile[], bugs: readonly Keye
 }
 
 /** One result per setup, over the repeats every setup finished (REQ-RUN-005). Empty when there is none. */
-export function compareSetups(sessions: readonly SessionFile[], keys: Keys): SetupResult[] {
+export function compareSetups(sessions: readonly SessionFile[], keys: Keys, titles: Titles): SetupResult[] {
   const complete = completeRepeats(sessions);
   if (complete.length === 0) return [];
   const bugs = allBugs(keys);
   const results = SETUPS.map((setup) => {
     const mine = sessions.filter((s) => s.model === setup.model && s.effort === setup.effort);
-    const repeats = complete.map((repeat) => addUp(repeat, mine.filter((s) => s.repeat === repeat), bugs));
+    const repeats = complete.map((repeat) => addUp(repeat, mine.filter((s) => s.repeat === repeat), bugs, titles));
     const over = (pick: (r: RepeatResult) => number) => mean(repeats.map(pick));
     const caughtOf = (some: readonly KeyedBug[]) => {
       const ids = new Set(some.map((b) => bugKey(b.app, b.id)));
@@ -93,6 +116,7 @@ export function compareSetups(sessions: readonly SessionFile[], keys: Keys): Set
       mean: {
         caught,
         listPriceUsd,
+        described: over((r) => r.described),
         reports: over((r) => r.reports),
         falseAlarms: over((r) => r.falseAlarms),
         undecided: over((r) => r.undecided),
@@ -119,10 +143,10 @@ export function resultsText(results: readonly SetupResult[], total: number): str
   return [
     `# ${results[0]?.repeats.length} complete repeat(s), ${total} planted bugs`,
     "",
-    "| Setup | Bugs proved (each repeat) | Average | Easy, medium, hard | List price | Per bug | Minutes | False alarms | Undecided | Reports on bug-free copies | Broke off |",
-    "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+    "| Setup | Bugs proved (each repeat) | Average | Proved or described | Easy, medium, hard | List price | Per bug | Minutes | False alarms | Undecided | Reports on bug-free copies | Broke off |",
+    "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ...results.map((r) =>
-      `| ${r.name}${r.bestForItsCost ? " *" : ""} | ${r.repeats.map((x) => x.caught.length).join(", ")} | ${r.mean.caught.toFixed(1)} | ${DIFFICULTIES.map((d) => r.byDifficulty[d].toFixed(1)).join(", ")} | $${r.mean.listPriceUsd.toFixed(2)} | ${r.usdPerBug === null ? "none" : `$${r.usdPerBug.toFixed(3)}`} | ${r.mean.minutes.toFixed(0)} | ${r.mean.falseAlarms.toFixed(1)} | ${r.mean.undecided.toFixed(1)} | ${r.mean.cleanReports.toFixed(1)} | ${sum(r.repeats.map((x) => x.brokeOff))} |`),
+      `| ${r.name}${r.bestForItsCost ? " *" : ""} | ${r.repeats.map((x) => x.caught.length).join(", ")} | ${r.mean.caught.toFixed(1)} | ${r.mean.described.toFixed(1)} | ${DIFFICULTIES.map((d) => r.byDifficulty[d].toFixed(1)).join(", ")} | $${r.mean.listPriceUsd.toFixed(2)} | ${r.usdPerBug === null ? "none" : `$${r.usdPerBug.toFixed(3)}`} | ${r.mean.minutes.toFixed(0)} | ${r.mean.falseAlarms.toFixed(1)} | ${r.mean.undecided.toFixed(1)} | ${r.mean.cleanReports.toFixed(1)} | ${sum(r.repeats.map((x) => x.brokeOff))} |`),
     "",
     "\\* No other setup proves as many bugs for the same money or less.",
     "",

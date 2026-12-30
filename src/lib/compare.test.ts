@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compareSetups, resultsText, type Keys } from "./compare.ts";
+import { compareSetups, namedBug, resultsText, type Keys } from "./compare.ts";
 import { completeRepeats, jobName, planJobs, SETUPS, setupName, wasInterrupted, type Job, type Setup } from "./plan.ts";
 import type { SessionFile } from "./session-file.ts";
 
@@ -9,7 +9,7 @@ const keys: Keys = { lakeside: [bug("a", "easy"), bug("b", "hard")], fairshare: 
 const session = (job: Job, verdicts: SessionFile["verdicts"] = [], listPriceUsd = 1): SessionFile => ({
   ...job, startedAt: "2026-12-30T00:00:00Z", commit: "c", brief: 1, claudeCode: "2", summary: "", turns: 1, calls: 10, steps: 1, durationMs: 60_000,
   tokens: { input: 1, cached: 1, output: 100 }, listPriceUsd, verdicts,
-  reports: verdicts.map((_, i) => ({ n: i + 1, title: "t", expected: "expected", actual: "actual", evidence: ["xxx"], severity: "low" as const, actions: [], afterCall: 1 })),
+  reports: verdicts.map((_, i) => ({ n: i + 1, title: "The second one", expected: "expected", actual: "actual", evidence: ["xxx"], severity: "low" as const, actions: [], afterCall: 1 })),
 });
 function find<T>(list: readonly T[], test: (item: T) => boolean): T {
   const item = list.find(test);
@@ -17,6 +17,7 @@ function find<T>(list: readonly T[], test: (item: T) => boolean): T {
   return item;
 }
 const setup = (name: string) => find(SETUPS, (s) => setupName(s) === name);
+const titles = [{ app: "lakeside" as const, bug: "b", pattern: "second" }];
 const caught = (id: string) => ({ kind: "caught" as const, bug: id });
 
 describe("the plan", () => {
@@ -59,7 +60,7 @@ describe("the comparison", () => {
     if (is(j, dear) && j.build === "planted") return session(j, j.app === "lakeside" ? [caught("a"), ...(j.repeat === 1 ? [caught("b")] : [])] : j.app === "fairshare" ? [caught("a")] : []);
     return session(j);
   });
-  const results = compareSetups(sessions, keys);
+  const results = compareSetups(sessions, keys, titles);
   const named = (name: string) => find(results, (r) => r.name === name);
   const [first, last] = [named("haiku-5-5-low"), named("opus-5-6-max")];
 
@@ -86,12 +87,22 @@ describe("the comparison", () => {
     expect(first.repeats[0]).toMatchObject({ reports: 6, proved: 4, undecided: 2, falseAlarms: 0 });
   });
 
+  it("REQ-RESULT-006: a title counts only as described, and only for a bug the replays left open", () => {
+    const open = (bugs: string[]) => ({ kind: "undecided" as const, why: "several-bugs" as const, bugs });
+    expect(namedBug("lakeside", "The second one", open(["a", "b"]), titles)).toBe("b");
+    expect(namedBug("lakeside", "The second one", open(["a"]), titles)).toBeNull();
+    expect(namedBug("fairshare", "The second one", open([]), titles)).toBeNull();
+    expect(namedBug("lakeside", "Anything", caught("a"), titles)).toBe("a");
+    expect(first.mean).toMatchObject({ caught: 1, described: 2 });
+    expect(first.repeats[0]?.unexplained).toBe(0);
+  });
+
   it("REQ-RESULT-004: marks the setups that nothing beats on both bugs and cost", () => {
     expect(results.filter((r) => r.bestForItsCost).map((r) => r.name)).toEqual([first.name, last.name]);
   });
 
   it("REQ-RUN-005: has no result until a repeat is complete", () => {
-    expect(compareSetups(sessions.slice(1, 100), keys)).toEqual([]);
+    expect(compareSetups(sessions.slice(1, 100), keys, titles)).toEqual([]);
     expect(resultsText([], 4)).toContain("No repeat is complete");
     expect(resultsText(results, 4)).toContain("| 3, 2 | 2.5 |");
   });

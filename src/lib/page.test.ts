@@ -11,7 +11,7 @@ const sessions = planJobs(1).map((j) => ({
 }));
 
 describe("the results page", () => {
-  const page = resultsPage(compareSetups(sessions, keys), keys, { title: "A & B", text: ["One <i>"] }, "");
+  const page = resultsPage(compareSetups(sessions, keys, []), keys, { title: "A & B", text: ["One <i>"] }, "");
 
   it("REQ-SITE-001: shows every setup in the chart and in the tables", () => {
     expect(page.match(/class="dot /g)).toHaveLength(12);

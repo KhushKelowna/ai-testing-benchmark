@@ -98,6 +98,9 @@ How the apps, the answer keys, the runs and the scoring must behave. Test names 
 - **REQ-RESULT-003** False alarms and undecided reports are shown next to the bugs. Reports on the bug-free
   copies are counted apart.
 - **REQ-RESULT-004** A setup is marked when no other proves at least as many bugs for the same money or less.
+- **REQ-RESULT-006** Next to the proved bugs, the results show how many were proved or described: a report that replay
+  couldn't credit counts here when its title names a planted bug the replays left open. The titles are matched by
+  the patterns in `answer-key/titles.yaml`. The official count never uses them.
 - **REQ-RESULT-005** The results come from the committed sessions by script. The words above them, in
   `docs/finding.yaml`, claim only what the numbers show and don't call a gap within the spread a difference.
 

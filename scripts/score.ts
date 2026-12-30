@@ -9,7 +9,7 @@ import { Driver } from "../src/browser/driver.ts";
 import { judgeReport } from "../src/browser/judge-report.ts";
 import { allBugs, compareSetups, resultsText } from "../src/lib/compare.ts";
 import { jobName } from "../src/lib/plan.ts";
-import { at, readAnswerKeys, readSessions } from "./files.ts";
+import { at, readAnswerKeys, readSessions, readTitles } from "./files.ts";
 
 const { values } = parseArgs({ options: { check: { type: "boolean", default: false }, model: { type: "string", default: "" } } });
 const keys = await readAnswerKeys();
@@ -29,7 +29,7 @@ if (values.check) {
     }
   }));
 }
-const text = resultsText(compareSetups(sessions, keys), allBugs(keys).length);
+const text = resultsText(compareSetups(sessions, keys, await readTitles()), allBugs(keys).length);
 await mkdir(at("reports"), { recursive: true });
 await writeFile(at("reports/results.md"), text);
 console.log(text);

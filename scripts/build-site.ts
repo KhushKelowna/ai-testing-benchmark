@@ -6,12 +6,12 @@ import { APPS } from "../src/apps/index.ts";
 import { buildApp } from "../src/browser/build-app.ts";
 import { compareSetups } from "../src/lib/compare.ts";
 import { resultsPage } from "../src/lib/page.ts";
-import { at, readAnswerKeys, readSessions } from "./files.ts";
+import { at, readAnswerKeys, readSessions, readTitles } from "./files.ts";
 
 const FindingSchema = z.strictObject({ title: z.string().min(1), text: z.array(z.string().min(1)).min(1) });
 
 const keys = await readAnswerKeys();
-const results = compareSetups(await readSessions(), keys);
+const results = compareSetups(await readSessions(), keys, await readTitles());
 const finding = FindingSchema.parse(parse(await readFile(at("docs/finding.yaml"), "utf8")));
 await mkdir(at("site"), { recursive: true });
 await writeFile(at("site/index.html"), resultsPage(results, keys, finding, await readFile(at("web/style.css"), "utf8")));
