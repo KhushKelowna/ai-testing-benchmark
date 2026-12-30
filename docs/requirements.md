@@ -69,6 +69,8 @@ How the apps, the answer keys, the runs and the scoring must behave. Test names 
 - **REQ-SCORE-004** **False alarm**: the clean build shows the same evidence, or it can't be reproduced.
 - **REQ-SCORE-005** **Undecided**: replays can't pin it on one bug. It counts as neither.
 - **REQ-SCORE-006** The scorer never guesses.
+- **REQ-SCORE-007** A list of options quoted in full counts as the same evidence only where the list is the same, not
+  where it goes on.
 
 ## Runs (REQ-RUN)
 
@@ -87,7 +89,8 @@ How the apps, the answer keys, the runs and the scoring must behave. Test names 
   the results show.
 - **REQ-RUN-008** A run never uses paid extra usage: a session is stopped as soon as Claude Code reports it. When the
   plan is close to a limit, the run finishes the sessions it has open and pauses, to leave the rest to its owner.
-- **REQ-RUN-007** CI replays every saved report and fails if a verdict no longer holds.
+- **REQ-RUN-007** CI replays every saved report and fails if a verdict no longer holds. When the scorer changes, every
+  saved report is judged again by `npm run score -- --rejudge`, and nothing else in the files changes.
 
 ## Results (REQ-RESULT)
 

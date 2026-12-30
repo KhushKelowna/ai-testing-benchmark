@@ -462,8 +462,8 @@
    "bug": "undo-loses-category"
   },
   {
-   "kind": "false-alarm",
-   "why": "same-in-clean-app"
+   "kind": "caught",
+   "bug": "payer-removable"
   },
   {
    "kind": "caught",

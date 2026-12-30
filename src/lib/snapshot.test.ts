@@ -36,4 +36,12 @@ describe("evidence", () => {
     expect(hasEvidence(page, [])).toBe(false);
     expect(hasEvidence(page, [" "])).toBe(false);
   });
+
+  it("REQ-SCORE-007: tells a list from the start of a longer one when asked to", () => {
+    const list = ['combobox "To" = "Ana" options: Ana | Ben | Cleo'];
+    expect(hasEvidence(list, ['combobox "To" = "Ana" options: Ana | Ben'])).toBe(true);
+    expect(hasEvidence(list, ['combobox "To" = "Ana" options: Ana | Ben'], "whole")).toBe(false);
+    expect(hasEvidence(list, list, "whole")).toBe(true);
+    expect(hasEvidence(page, ["Cart (1)"], "whole")).toBe(hasEvidence(page, ["Cart (1)"]));
+  });
 });

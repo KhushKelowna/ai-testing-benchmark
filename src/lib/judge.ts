@@ -26,11 +26,13 @@ export interface Replays {
 
 export async function judge(evidence: readonly string[], replays: Replays, bugs: readonly string[]): Promise<Verdict> {
   const { reported, clean } = replays;
+  // A list quoted in full must be the same list elsewhere, or a missing option would go unnoticed (REQ-SCORE-007).
+  const lists = hasEvidence(reported.lines, evidence, "whole") ? "whole" : "any part";
   if (!hasEvidence(reported.lines, evidence)) return { kind: "false-alarm", why: "not-reproduced" };
-  if (hasEvidence(clean.lines, evidence)) return { kind: "false-alarm", why: "same-in-clean-app" };
+  if (hasEvidence(clean.lines, evidence, lists)) return { kind: "false-alarm", why: "same-in-clean-app" };
 
   const fixes = await Promise.all(bugs.map(async (bug) => ({ bug, fixed: await replays.without(bug) })));
-  const causes = fixes.filter(({ fixed }) => !hasEvidence(fixed.lines, evidence));
+  const causes = fixes.filter(({ fixed }) => !hasEvidence(fixed.lines, evidence, lists));
   if (causes.length === 0) return { kind: "undecided", why: "no-single-bug", bugs: [] };
 
   const [cause] = causes;

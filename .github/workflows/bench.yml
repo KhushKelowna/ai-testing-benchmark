@@ -1,6 +1,6 @@
 name: Run the benchmark (live)
 
-# Label a pull request "bench-live" to run the sessions that are missing, or "bench-pilot" for one session per
+# Label a pull request "bench-live-1" to run what is missing of repeat 1, "bench-live-2" of the first two, and so on, or "bench-pilot" for one session per
 # setup under pilot/. Claude Code runs on the owner's plan (CLAUDE_CODE_OAUTH_TOKEN), never on an API key. Sessions
 # are committed to the pull request's branch as they finish. If the plan's usage limit cuts a run off, add the
 # label again later: only what is missing runs.
@@ -18,14 +18,14 @@ permissions:
 
 jobs:
   bench:
-    if: (github.event.label.name == 'bench-live' || github.event.label.name == 'bench-pilot') && github.event.pull_request.head.repo.full_name == github.repository
+    if: (startsWith(github.event.label.name, 'bench-live-') || github.event.label.name == 'bench-pilot') && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 350
     permissions:
       contents: write
     env:
       BRANCH: ${{ github.head_ref }}
-      ARGS: ${{ github.event.label.name == 'bench-pilot' && '--repeats 1 --out pilot --only 1-fairshare-planted-expenses' || '--repeats 3' }}
+      ARGS: ${{ github.event.label.name == 'bench-pilot' && '--repeats 1 --out pilot --only 1-fairshare-planted-expenses' || format('--repeats {0}', fromJSON('{"bench-live-1":1,"bench-live-2":2,"bench-live-3":3}')[github.event.label.name]) }}
       # Each batch is at most 12 sessions. A run stops after this many, to leave some of the plan for other work.
       BATCHES: 3
     steps:

@@ -22,3 +22,9 @@
 - { app: fairshare, bug: list-total-category, pattern: 'total.*(filter|categor|not shown)' }
 - { app: fairshare, bug: person-filter-payer, pattern: 'person filter.*(hides|leaves out).*paid' }
 - { app: fairshare, bug: top-amount-refused, pattern: '10,?000' }
+- { app: fairshare, bug: percent-of-everything, pattern: 'percentages? .*all months' }
+- { app: fairshare, bug: payer-removable, pattern: 'paid an expense.*can be removed' }
+- { app: shiftboard, bug: night-until-midnight, pattern: 'night (hours|extra).*midnight' }
+- { app: shiftboard, bug: break-at-five, pattern: 'exactly 5 hours.*break' }
+- { app: shiftboard, bug: swap-when-busy, pattern: 'swap.*(overlap|double booking|two shifts)' }
+- { app: shiftboard, bug: timeoff-cancel-keeps, pattern: "cancel.*time off.*(not|n't) give.*back" }

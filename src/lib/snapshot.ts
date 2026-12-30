@@ -50,12 +50,15 @@ export function findTarget(nodes: readonly PageNode[], target: Target): PageNode
 /** Spacing and list dashes don't count when lines are compared. */
 export const normalise = (line: string) => line.replace(/\s+/g, " ").replace(/^\s*-\s+/, "").trim();
 
+/** A quoted list of options isn't on the page if the list there goes on: "Ana | Ben" isn't "Ana | Ben | Cleo". */
+const wholeList = (line: string, wanted: string) => !wanted.includes(" options: ") || !line.slice(line.indexOf(wanted) + wanted.length).startsWith(" |");
+
 /** True when every evidence line is on the page, in the given order (REQ-SCORE-001). */
-export function hasEvidence(page: readonly string[], evidence: readonly string[]): boolean {
+export function hasEvidence(page: readonly string[], evidence: readonly string[], lists: "whole" | "any part" = "any part"): boolean {
   let from = 0;
   const lines = page.map(normalise);
   for (const wanted of evidence.map(normalise)) {
-    const at = lines.findIndex((line, i) => i >= from && line.includes(wanted));
+    const at = lines.findIndex((line, i) => i >= from && line.includes(wanted) && (lists === "any part" || wholeList(line, wanted)));
     if (wanted === "" || at === -1) return false;
     from = at + 1;
   }

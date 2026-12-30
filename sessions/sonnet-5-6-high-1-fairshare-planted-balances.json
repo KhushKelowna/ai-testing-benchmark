@@ -374,8 +374,12 @@
    "bug": "name-twice-case"
   },
   {
-   "kind": "caught",
-   "bug": "usd-rounds-down"
+   "kind": "undecided",
+   "why": "several-bugs",
+   "bugs": [
+    "payer-removable",
+    "usd-rounds-down"
+   ]
   },
   {
    "kind": "caught",
