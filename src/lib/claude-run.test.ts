@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { APPS } from "../apps/index.ts";
 import { missionPrompt, SYSTEM_PROMPT } from "./brief.ts";
-import { checkEnvironment, claudeArgs, leaks, readClaudeStream } from "./claude-run.ts";
+import { checkEnvironment, claudeArgs, leaks, planUse, readClaudeStream } from "./claude-run.ts";
 
 const init = (tools = ["mcp__browser__use_app"], status = "connected") => JSON.stringify({ type: "system", subtype: "init", tools, mcp_servers: [{ name: "browser", status }] });
 const result = (is_error = false) => JSON.stringify({ type: "result", is_error, result: " Done. ", num_turns: 3, duration_ms: 9, total_cost_usd: 0.5, modelUsage: { "claude-x": {} }, usage: { input_tokens: 1, output_tokens: 2, cache_read_input_tokens: 30, cache_creation_input_tokens: 4 } });
@@ -39,6 +39,14 @@ describe("the Claude Code call", () => {
     expect(() => readClaudeStream([init(undefined, "failed"), result()].join("\n"))).toThrow("failed");
     expect(() => readClaudeStream([init(), result(true)].join("\n"))).toThrow("returned an error");
     expect(() => readClaudeStream(init())).toThrow("no result");
+  });
+
+  it("REQ-RUN-008: notices a limit that is near, and paid usage", () => {
+    const said = (info: object) => JSON.stringify({ type: "rate_limit_event", rate_limit_info: info });
+    expect(planUse([init(), said({ status: "allowed", rateLimitType: "five_hour" }), result()].join("\n"))).toEqual({ paid: false, nearLimit: false, limits: { five_hour: "allowed" } });
+    expect(planUse(said({ status: "allowed_warning", rateLimitType: "seven_day", utilization: 0.76 }))).toEqual({ paid: false, nearLimit: true, limits: { seven_day: "allowed_warning at 76%" } });
+    expect(planUse(said({ status: "rejected", rateLimitType: "five_hour", isUsingOverage: true })).paid).toBe(true);
+    expect(planUse('{"type":"rate_limit_event", cut').paid).toBe(false);
   });
 
   it("REQ-BLIND-003: finds answer-key text in what the explorer was sent, not in what it wrote", () => {

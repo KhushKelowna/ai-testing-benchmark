@@ -73,7 +73,8 @@ How the apps, the answer keys, the runs and the scoring must behave. Test names 
 ## Runs (REQ-RUN)
 
 - **REQ-RUN-001** In a repeat, each setup tests each app three times: both missions on the app with bugs, and one
-  mission, in turn, on the bug-free copy. That is 108 sessions. The setups take turns.
+  mission, in turn, on the bug-free copy. That is 108 sessions. The setups take turns, and
+  the bug-free copies go first.
 - **REQ-RUN-002** Each session is saved with its verdicts as soon as it ends, and a later run does only what is
   missing. A saved session is never edited or thrown away because of its result.
 - **REQ-RUN-003** Claude runs through the Claude Code CLI on `CLAUDE_CODE_OAUTH_TOKEN`. The run refuses to start if
@@ -82,6 +83,10 @@ How the apps, the answer keys, the runs and the scoring must behave. Test names 
   It is noted in `sessions/interrupted.jsonl` and run again. One that ran out of time or output counts.
 - **REQ-RUN-005** Only repeats that every setup finished are compared. All of those are reported.
 - **REQ-RUN-006** A pilot under `pilot/` checks the harness and the cost. Its sessions aren't part of the result.
+- **REQ-RUN-009** Three repeats are planned. How many get done depends on how much of the plan is left, never on what
+  the results show.
+- **REQ-RUN-008** A run never uses paid extra usage: a session is stopped as soon as Claude Code reports it. When the
+  plan is close to a limit, the run finishes the sessions it has open and pauses, to leave the rest to its owner.
 - **REQ-RUN-007** CI replays every saved report and fails if a verdict no longer holds.
 
 ## Results (REQ-RESULT)

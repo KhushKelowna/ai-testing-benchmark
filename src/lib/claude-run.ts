@@ -100,6 +100,47 @@ export function readClaudeStream(stdout: string): ClaudeOutcome {
   return outcome;
 }
 
+const RateLimitSchema = z.object({
+  type: z.literal("rate_limit_event"),
+  rate_limit_info: z.object({
+    status: z.string(),
+    rateLimitType: z.string().optional(),
+    utilization: z.number().optional(),
+    isUsingOverage: z.boolean().optional(),
+    overageInUse: z.boolean().optional(),
+  }),
+});
+
+export interface PlanUse {
+  /** Paid extra usage has taken over from the plan. It must never pay for a session (REQ-RUN-008). */
+  paid: boolean;
+  /** The plan is close to one of its limits. */
+  nearLimit: boolean;
+  /** The last thing said about each limit, for the log. */
+  limits: Record<string, string>;
+}
+
+/** What Claude Code said about the plan's limits during a session (REQ-RUN-008). */
+export function planUse(stdout: string): PlanUse {
+  const use: PlanUse = { paid: false, nearLimit: false, limits: {} };
+  for (const line of stdout.split("\n")) {
+    if (!line.includes('"rate_limit_event"')) continue;
+    let event: unknown;
+    try {
+      event = JSON.parse(line);
+    } catch {
+      continue;
+    }
+    const read = RateLimitSchema.safeParse(event);
+    if (!read.success) continue;
+    const { status, rateLimitType = "plan", utilization, isUsingOverage, overageInUse } = read.data.rate_limit_info;
+    if (isUsingOverage || overageInUse || rateLimitType === "overage") use.paid = true;
+    if (status !== "allowed") use.nearLimit = true;
+    use.limits[rateLimitType] = utilization === undefined ? status : `${status} at ${Math.round(utilization * 100)}%`;
+  }
+  return use;
+}
+
 /** Anything from the answer key that reached the session. Empty when the run was blind (REQ-BLIND-003). */
 export function leaks(stdout: string, bugs: readonly string[], titles: readonly string[]): string[] {
   const secrets = [...bugs, ...titles, "answer-key", "planted"];

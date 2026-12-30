@@ -58,5 +58,6 @@ jobs:
             fi
           done
           if [ "$code" -eq 10 ]; then echo "::notice::Stopped after $BATCHES batches. Add the label again to go on."; exit 0; fi
+          if [ "$code" -eq 76 ]; then echo "::notice::Paused, because the plan is close to a limit. Add the label again later."; exit 0; fi
           if [ "$code" -eq 75 ]; then echo "::warning::Cut off by the usage limit or an outage. Everything finished is saved. Add the label again to go on."; exit 1; fi
           exit "$code"

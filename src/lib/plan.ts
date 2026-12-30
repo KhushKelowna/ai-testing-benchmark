@@ -26,20 +26,14 @@ export const jobName = (j: Job) => `${setupName(j)}-${j.repeat}-${j.app}-${j.bui
 /**
  * Every session of the planned repeats. In a repeat each setup tests each app three times: both missions with
  * the planted bugs, and one mission, in turn, on the bug-free copy (REQ-RUN-001). The setups take turns, so a
- * change during the day touches all of them alike.
+ * change during the day touches all of them alike. The bug-free copies go first, so a defect in one shows up early.
  */
 export function planJobs(repeats: number): Job[] {
-  return Array.from({ length: repeats }, (_, i) => i + 1).flatMap((repeat) =>
-    APPS.flatMap((app) => {
-      const [first, second] = app.missions;
-      const parts = [
-        { build: "planted", mission: first.id },
-        { build: "planted", mission: second.id },
-        { build: "clean", mission: repeat % 2 === 1 ? first.id : second.id },
-      ] as const;
-      return parts.flatMap((part) => SETUPS.map((setup) => ({ ...setup, ...part, repeat, app: app.id })));
-    }),
-  );
+  return Array.from({ length: repeats }, (_, i) => i + 1).flatMap((repeat) => {
+    const clean = APPS.map((app) => ({ app: app.id, build: "clean" as const, mission: app.missions[repeat % 2 === 1 ? 0 : 1].id }));
+    const planted = APPS.flatMap((app) => app.missions.map((mission) => ({ app: app.id, build: "planted" as const, mission: mission.id })));
+    return [...clean, ...planted].flatMap((part) => SETUPS.map((setup) => ({ ...setup, ...part, repeat })));
+  });
 }
 
 /** Whether a session was cut off by something other than its own model and effort (REQ-RUN-004). */
