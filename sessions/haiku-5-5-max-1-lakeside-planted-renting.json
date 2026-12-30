@@ -1,0 +1,412 @@
+{
+ "calls": 40,
+ "steps": 115,
+ "reports": [
+  {
+   "title": "7-day rental gets no 10% weekly discount (item page and cart) - discount only appears from 14 days",
+   "severity": "high",
+   "expected": "Rentals of 7 days or more get 10% off that item. A 7-day rental of Cedar Tent at $32/day should show a 10% discount of $22.40 and a price before tax of $201.60.",
+   "actual": "At 7 days no discount is applied: the line is $224.00 and the price before tax is $224.00. The discount line only appears at 14 days (14 days shows \"Weekly discount -$44.80\"). The cart for 2 units x 7 days also showed Line total $448.00 with no discount, so tax and total were overcharged.",
+   "evidence": [
+    "1 × 7 days at $32.00 $224.00",
+    "Price before tax $224.00"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/cedar-tent"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "7"
+    }
+   ],
+   "afterCall": 19
+  },
+  {
+   "title": "Category filter does not update the item count above the list (always shows 14)",
+   "severity": "medium",
+   "expected": "The number above the list is how many items match. With Category set to Kayaks, the list shows 3 kayaks, so the count should read 3 items found (Bikes would be 4, Camping 4, Paddleboards 3).",
+   "actual": "With Category set to Kayaks, three items are listed but the count above the list still reads 14 items found, the total for the whole catalogue.",
+   "evidence": [
+    "14 items found",
+    "Heron Single",
+    "Loon Tandem",
+    "Osprey Touring"
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Category",
+      "nth": 0
+     },
+     "value": "Kayaks"
+    }
+   ],
+   "afterCall": 23
+  },
+  {
+   "title": "Search ignores item names: searching \"cedar\" finds nothing although Cedar Tent is named that",
+   "severity": "high",
+   "expected": "Search looks in names and descriptions. Searching \"cedar\" should list Cedar Tent (1 item found). Searching \"calm\" should list Calm Water Board.",
+   "actual": "Searching \"cedar\" shows 0 items found and \"Nothing matches\". Searching \"calm\" also finds nothing. Only words that appear in the description (e.g. \"tent\" from \"Four-person tent...\") or the last word of a name (e.g. \"board\") find items, so the name part of search is not working.",
+   "evidence": [
+    "searchbox \"Search\" = \"cedar\"",
+    "0 items found",
+    "Nothing matches. Try a shorter search or another category."
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "searchbox",
+      "name": "Search",
+      "nth": 0
+     },
+     "value": "cedar"
+    }
+   ],
+   "afterCall": 24
+  },
+  {
+   "title": "Sort by price compares prices as text: $110 is listed before $12 and $7 Drift Hammock is missing from the start of the list",
+   "severity": "high",
+   "expected": "Price: low to high lists items in numeric price order, starting with the cheapest: Drift Hammock $7, Ember Stove $9, North Sleeping Bag $12, Little Spoke $15 ... ending with Osprey Touring $110. Price: high to low runs the other way, starting with Osprey Touring $110.",
+   "actual": "Price: low to high puts Osprey Touring at $110.00 first, then North Sleeping Bag $12.00, Little Spoke $15.00, and so on. Drift Hammock $7.00 and Ember Stove $9.00 are pushed to the end (page 3), and Drift Hammock appears after Ridge Runner $65.00 on page 2. Price: high to low is also out of order.",
+   "evidence": [
+    "heading \"Osprey Touring\"",
+    "$110.00 a day",
+    "heading \"North Sleeping Bag\"",
+    "$12.00 a day"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Sort by",
+      "nth": 0
+     },
+     "value": "Price: low to high"
+    }
+   ],
+   "afterCall": 25
+  },
+  {
+   "title": "Changing the sort order keeps the current page instead of returning to page 1",
+   "severity": "medium",
+   "expected": "A new sort starts again at page 1. After going to page 2 and choosing Price: low to high, the list should show page 1 (Page 1 of 3) with the Previous page button disabled.",
+   "actual": "After clicking Next page and then changing Sort by to Price: low to high, the pager still reads Page 2 of 3 and the list shows the middle of the list (Heron Single, Pup Deck Board, ...) instead of the first six.",
+   "evidence": [
+    "combobox \"Sort by\" = \"Price: low to high\" options: Name | Price: low to high | Price: high to low",
+    "heading \"Heron Single\"",
+    "Page 2 of 3"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Next page",
+      "nth": 0
+     }
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Sort by",
+      "nth": 0
+     },
+     "value": "Price: low to high"
+    }
+   ],
+   "afterCall": 26
+  },
+  {
+   "title": "Tax leaves out the delivery fee: tax is 12% of the subtotal only, not of everything paid",
+   "severity": "high",
+   "expected": "Tax is 12% of everything you pay, delivery included. One Osprey Touring at $110 with Delivery ($15) should show Subtotal $110.00, Delivery $15.00, Tax (12%) $15.00 (12% of $125), Total $140.00.",
+   "actual": "With Delivery selected the cart shows Delivery $15.00 but Tax (12%) $13.20, which is 12% of $110 only. The total is $138.20 instead of $140.00, so the $15 delivery fee is not taxed.",
+   "evidence": [
+    "Delivery $15.00",
+    "Tax (12%) $13.20",
+    "Total $138.20"
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/osprey-touring"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 30
+  },
+  {
+   "title": "Glide Race Board item page is blank and throws an error (opens #/item/glide-race)",
+   "severity": "high",
+   "expected": "Every item has its own page with its description, price and stock. Clicking View Glide Race Board should show its name, description, $55.00 a day, 2 in stock and the Add to cart form.",
+   "actual": "Clicking View Glide Race Board opens #/item/glide-race, where nothing is shown below the menu. The page throws TypeError: Cannot read properties of undefined (reading 'length'), so the item cannot be viewed or rented.",
+   "evidence": [
+    "(nothing below the menu)",
+    "page error: TypeError: Cannot read properties of undefined (reading 'length')"
+   ],
+   "n": 7,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Category",
+      "nth": 0
+     },
+     "value": "Paddleboards"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Glide Race Board",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 33
+  },
+  {
+   "title": "Free delivery is judged on the subtotal before the promo code, not after it (FIRST20 waives delivery at $130)",
+   "severity": "high",
+   "expected": "Delivery is free only when the subtotal after the promo discount is $150 or more. With Osprey Touring ($110) and Calm Water Board ($40) at a $150.00 subtotal and FIRST20 (-$20), the subtotal after promo is $130, so Delivery should be $15.00, Tax $17.40 (12% of $145) and Total $162.40.",
+   "actual": "The cart shows Subtotal $150.00, Promo discount -$20.00, Delivery Free, Tax (12%) $15.60, Total $145.60. Delivery is waived on the pre-discount subtotal of $150 even though the post-discount subtotal is $130.",
+   "evidence": [
+    "Promo discount -$20.00",
+    "Delivery Free",
+    "Tax (12%) $15.60",
+    "Total $145.60"
+   ],
+   "n": 8,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/osprey-touring"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Category",
+      "nth": 0
+     },
+     "value": "Paddleboards"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Calm Water Board",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "",
+      "nth": 0
+     },
+     "value": "FIRST20"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Apply code",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 36
+  },
+  {
+   "title": "Cart accepts a rental that starts yesterday (2026-06-09), before today",
+   "severity": "high",
+   "expected": "A rental starts today or later. The calendar is fixed at 2026-06-10, so a start date of 2026-06-09 should be refused and Cedar Tent should not be added to the cart.",
+   "actual": "Cedar Tent was added to the cart with a start date of 2026-06-09 (From 2026-06-09 for 1 day, Line total $32.00, Total $35.84). The past start date is accepted.",
+   "evidence": [
+    "From 2026-06-09 for 1 day",
+    "Line total $32.00",
+    "Total $35.84"
+   ],
+   "n": 9,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/cedar-tent"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Start date",
+      "nth": 0
+     },
+     "value": "2026-06-09"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    }
+   ],
+   "afterCall": 39
+  }
+ ],
+ "app": "lakeside",
+ "model": "claude-haiku-5-5",
+ "effort": "max",
+ "repeat": 1,
+ "build": "planted",
+ "mission": "renting",
+ "startedAt": "2026-12-30T11:02:30.363Z",
+ "commit": "f28951398286605d368e94b5f376fa6900614e1a",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I used all 40 app uses and filed 9 bugs.\n\n**Tested:** paging, sorts, category, search, item pages, add to cart, stock limits, line merging, start dates, 7- and 14-day pricing, LAKE10/FIRST20, delivery threshold and tax.\n\n**Not reached:** checkout, booking, cancelling, reload persistence, saved items and profile.\n\n**Unfiled:** the promo field seems to have no accessible name. I couldn't re-check it.",
+ "turns": 51,
+ "durationMs": 294052,
+ "tokens": {
+  "input": 75461,
+  "cached": 1806924,
+  "output": 59982
+ },
+ "listPriceUsd": 0.06314224,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "weekly-boundary"
+  },
+  {
+   "kind": "caught",
+   "bug": "count-ignores-filter"
+  },
+  {
+   "kind": "caught",
+   "bug": "search-case"
+  },
+  {
+   "kind": "caught",
+   "bug": "price-sort-text"
+  },
+  {
+   "kind": "caught",
+   "bug": "filter-keeps-page"
+  },
+  {
+   "kind": "caught",
+   "bug": "delivery-untaxed"
+  },
+  {
+   "kind": "caught",
+   "bug": "item-page-crash"
+  },
+  {
+   "kind": "caught",
+   "bug": "free-delivery-before-discount"
+  },
+  {
+   "kind": "caught",
+   "bug": "past-date"
+  }
+ ]
+}

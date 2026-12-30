@@ -1,0 +1,624 @@
+{
+ "calls": 40,
+ "steps": 151,
+ "reports": [
+  {
+   "title": "\"Price: low to high\" sorts prices as text, not as numbers",
+   "severity": "medium",
+   "expected": "Cheapest first: Drift Hammock $7, Ember Stove $9, North Sleeping Bag $12, and so on, with Osprey Touring $110 last.",
+   "actual": "Osprey Touring at $110.00 a day, the dearest item, is listed first, followed by $12, $15, $28. The $7 and $9 items come on later pages.",
+   "evidence": [
+    "$110.00 a day"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Sort by",
+      "nth": 0
+     },
+     "value": "Price: low to high"
+    }
+   ],
+   "afterCall": 6
+  },
+  {
+   "title": "Item count above the list ignores the category filter",
+   "severity": "medium",
+   "expected": "With category Kayaks, the count is the number of matching items: 3.",
+   "actual": "It still says \"14 items found\" while 3 kayaks are listed.",
+   "evidence": [
+    "14 items found"
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Category",
+      "nth": 0
+     },
+     "value": "Kayaks"
+    }
+   ],
+   "afterCall": 7
+  },
+  {
+   "title": "Changing category or sort on a later page doesn't go back to page 1, leaving an empty list",
+   "severity": "high",
+   "expected": "A new category or sort starts again at page 1, so the 3 kayaks are shown.",
+   "actual": "After going to page 2 and choosing Kayaks, the app stays on page 2 (\"Page 2 of 1\") and shows no items. Changing the sort on page 3 also stays on page 3.",
+   "evidence": [
+    "Page 2 of 1"
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Next page",
+      "nth": 0
+     }
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Category",
+      "nth": 0
+     },
+     "value": "Kayaks"
+    }
+   ],
+   "afterCall": 8
+  },
+  {
+   "title": "Search with capital letters finds nothing",
+   "severity": "high",
+   "expected": "Capital letters don't matter, so \"KAYAK\" finds the same 3 items as \"kayak\".",
+   "actual": "\"KAYAK\" gives 0 items and \"Nothing matches\". \"kayak\" gives 3 items.",
+   "evidence": [
+    "0 items found",
+    "Nothing matches. Try a shorter search or another category."
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "searchbox",
+      "name": "Search",
+      "nth": 0
+     },
+     "value": "KAYAK"
+    }
+   ],
+   "afterCall": 15
+  },
+  {
+   "title": "No 10% weekly discount on a rental of exactly 7 days",
+   "severity": "high",
+   "expected": "7 days or more gets 10% off: 7 × $40 = $280, less $28 = $252.",
+   "actual": "No discount at 7 days; the price is $280.00. At 8 days the discount does appear.",
+   "evidence": [
+    "Price before tax $280.00"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/calm-water"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "7"
+    }
+   ],
+   "afterCall": 20
+  },
+  {
+   "title": "Number beside Cart counts lines, not units",
+   "severity": "medium",
+   "expected": "With 2 units in the cart the header says Cart (2).",
+   "actual": "The header says Cart (1) with a quantity of 2 in the cart.",
+   "evidence": [
+    "link \"Cart (1)\" (current)"
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/calm-water"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "2"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    }
+   ],
+   "afterCall": 21
+  },
+  {
+   "title": "Promo code field in the cart has no label for screen readers",
+   "severity": "low",
+   "expected": "Every field has a label that a screen reader can read, such as \"Promo code\".",
+   "actual": "The promo code textbox has an empty accessible name.",
+   "evidence": [
+    "textbox \"\" = \"\""
+   ],
+   "n": 7,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/calm-water"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "2"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    }
+   ],
+   "afterCall": 21
+  },
+  {
+   "title": "Tax in the cart leaves out the delivery fee",
+   "severity": "high",
+   "expected": "Tax is 12% of everything, delivery included: 12% of ($40 + $15) = $6.60, total $61.60.",
+   "actual": "Tax is $4.80, which is 12% of the $40 subtotal only, and the total is $59.80.",
+   "evidence": [
+    "Tax (12%) $4.80",
+    "Total $59.80"
+   ],
+   "n": 8,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/calm-water"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 24
+  },
+  {
+   "title": "Item page for Glide Race Board is blank with a page error",
+   "severity": "high",
+   "expected": "Every item has its own page with its description, price and stock.",
+   "actual": "Clicking View Glide Race Board shows nothing below the menu, with a TypeError, so it can't be rented.",
+   "evidence": [
+    "(nothing below the menu)",
+    "page error: TypeError: Cannot read properties of undefined (reading 'length')"
+   ],
+   "n": 9,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Glide Race Board",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 26
+  },
+  {
+   "title": "Free delivery is decided before the promo discount instead of after it",
+   "severity": "medium",
+   "expected": "$160 less 10% is $144, which is under $150, so delivery costs $15.",
+   "actual": "Delivery is shown as Free with a subtotal after discount of $144.",
+   "evidence": [
+    "Delivery Free"
+   ],
+   "n": 10,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/calm-water"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "4"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "",
+      "nth": 0
+     },
+     "value": "LAKE10"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Apply code",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 31
+  },
+  {
+   "title": "The same promo code can be applied twice and discounts twice",
+   "severity": "high",
+   "expected": "One promo code at a time, used once: LAKE10 on $40 takes off $4.00.",
+   "actual": "Applying LAKE10 a second time is accepted. It is listed twice and takes off $8.00.",
+   "evidence": [
+    "Promo discount -$8.00"
+   ],
+   "n": 11,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/calm-water"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "",
+      "nth": 0
+     },
+     "value": "LAKE10"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Apply code",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "",
+      "nth": 0
+     },
+     "value": "LAKE10"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Apply code",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 32
+  },
+  {
+   "title": "A rental that starts in the past can be added to the cart",
+   "severity": "high",
+   "expected": "A rental starts today (2026-06-10) or later, so 2026-06-09 is refused with a message.",
+   "actual": "The item page prices it and adds it to the cart with a start date of 2026-06-09.",
+   "evidence": [
+    "Added 1 × Calm Water Board, 2026-06-09 for 1 day."
+   ],
+   "n": 12,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/calm-water"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Start date",
+      "nth": 0
+     },
+     "value": "2026-06-09"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 34
+  },
+  {
+   "title": "Cart is not emptied after a booking is placed",
+   "severity": "high",
+   "expected": "When a booking is placed, the cart is emptied: Cart (0) and no items.",
+   "actual": "After placing the booking, the booked Calm Water Board is still in the cart and can be booked again.",
+   "evidence": [
+    "link \"Cart (1)\" (current)",
+    "heading \"Calm Water Board\""
+   ],
+   "n": 13,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/calm-water"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/checkout"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Sam Lee"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Email",
+      "nth": 0
+     },
+     "value": "sam@example.com"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Phone",
+      "nth": 0
+     },
+     "value": "5551234567"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "I agree to the rental terms",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Place booking",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    }
+   ],
+   "afterCall": 38
+  },
+  {
+   "title": "Cancelling 1 day before the start offers a full refund instead of half",
+   "severity": "high",
+   "expected": "LR-1003 starts 2026-06-11, 1 day after today, so half of $100.80 is refunded: $50.40.",
+   "actual": "The cancel question says \"You will get $100.80 back\", the full amount.",
+   "evidence": [
+    "Cancel LR-1003? You will get $100.80 back."
+   ],
+   "n": 14,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/bookings"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Cancel LR-1003",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 40
+  }
+ ],
+ "app": "lakeside",
+ "model": "claude-opus-5-6",
+ "effort": "high",
+ "repeat": 1,
+ "build": "planted",
+ "mission": "renting",
+ "startedAt": "2026-12-30T11:07:34.863Z",
+ "commit": "f28951398286605d368e94b5f376fa6900614e1a",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I filed 14 bugs across search, category, sorting, paging, item pages, rental dates, weekly discount, promo codes, delivery, tax, cart count, checkout and cancelling.\n\n**Not filed:** checkout accepted the email `sam@example`; I ran out of uses before filing it.\n\n**Not covered:**\n- seven item pages: Little Spoke, Loon Tandem, North Sleeping Bag, Osprey Touring, Pup Deck Board, Ridge Runner and Volt Hill\n- zero or fractional days and quantities\n- a subtotal of exactly $150 for free delivery\n- completing a cancellation\n- profile and the Saved page",
+ "turns": 55,
+ "durationMs": 106253,
+ "tokens": {
+  "input": 26764,
+  "cached": 280890,
+  "output": 12156
+ },
+ "listPriceUsd": 0.5132580000000001,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "price-sort-text"
+  },
+  {
+   "kind": "caught",
+   "bug": "count-ignores-filter"
+  },
+  {
+   "kind": "caught",
+   "bug": "filter-keeps-page"
+  },
+  {
+   "kind": "caught",
+   "bug": "search-case"
+  },
+  {
+   "kind": "caught",
+   "bug": "weekly-boundary"
+  },
+  {
+   "kind": "caught",
+   "bug": "badge-counts-lines"
+  },
+  {
+   "kind": "caught",
+   "bug": "promo-unlabelled"
+  },
+  {
+   "kind": "caught",
+   "bug": "delivery-untaxed"
+  },
+  {
+   "kind": "caught",
+   "bug": "item-page-crash"
+  },
+  {
+   "kind": "caught",
+   "bug": "free-delivery-before-discount"
+  },
+  {
+   "kind": "caught",
+   "bug": "promo-stacks"
+  },
+  {
+   "kind": "caught",
+   "bug": "past-date"
+  },
+  {
+   "kind": "caught",
+   "bug": "cart-not-cleared"
+  },
+  {
+   "kind": "caught",
+   "bug": "late-refund-full"
+  }
+ ]
+}

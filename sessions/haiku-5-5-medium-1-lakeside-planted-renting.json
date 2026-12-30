@@ -1,0 +1,561 @@
+{
+ "calls": 38,
+ "steps": 114,
+ "reports": [
+  {
+   "title": "Category filter: item count above list ignores the category (shows 14 for Paddleboards)",
+   "severity": "medium",
+   "expected": "Search, category and sort work together, and the number above the list is how many items match. With Category = Paddleboards, only the 3 paddleboards should be listed and counted.",
+   "actual": "The count still says 14 items found, while only 3 items are listed (Calm Water Board, Glide Race Board, Pup Deck Board) and there is no second page.",
+   "evidence": [
+    "combobox \"Category\" = \"Paddleboards\"",
+    "14 items found",
+    "heading \"Pup Deck Board\""
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Category",
+      "nth": 0
+     },
+     "value": "Paddleboards"
+    }
+   ],
+   "afterCall": 6
+  },
+  {
+   "title": "Search is case-sensitive: \"BOARD\" finds nothing, \"board\" finds 3",
+   "severity": "high",
+   "expected": "Search ignores capital letters and spaces at either end, so \"BOARD\" should find the same 3 boards as \"board\".",
+   "actual": "Searching \"BOARD\" shows 0 items found and \"Nothing matches\". Lowercase \"board\" shows 3 items.",
+   "evidence": [
+    "searchbox \"Search\" = \"BOARD\"",
+    "0 items found",
+    "Nothing matches. Try a shorter search or another category."
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "searchbox",
+      "name": "Search",
+      "nth": 0
+     },
+     "value": "BOARD"
+    }
+   ],
+   "afterCall": 13
+  },
+  {
+   "title": "Sort \"Price: low to high\" puts $110 before $12, $15 and others",
+   "severity": "high",
+   "expected": "Price low to high lists the cheapest first: $7, $9, $12, $15, $28, $32 ... and the most expensive last.",
+   "actual": "The first page starts $110.00 (Osprey Touring), then $12.00, $15.00, $28.00, $32.00, $40.00. Price seems to be compared as text, so $110 sorts before $12, and $9 and $95 land on the last page.",
+   "evidence": [
+    "heading \"Osprey Touring\"",
+    "$110.00 a day",
+    "heading \"North Sleeping Bag\"",
+    "$12.00 a day"
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Sort by",
+      "nth": 0
+     },
+     "value": "Price: low to high"
+    }
+   ],
+   "afterCall": 17
+  },
+  {
+   "title": "Changing sort does not go back to page 1",
+   "severity": "medium",
+   "expected": "A new sort starts again at page 1 (the first page of the list shows 6 items).",
+   "actual": "After moving to page 3, choosing a different sort keeps \"Page 3 of 3\" and shows only the last 2 items.",
+   "evidence": [
+    "combobox \"Sort by\" = \"Price: high to low\" options: Name | Price: low to high | Price: high to low",
+    "Page 3 of 3"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Next page",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Next page",
+      "nth": 0
+     }
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Sort by",
+      "nth": 0
+     },
+     "value": "Price: high to low"
+    }
+   ],
+   "afterCall": 18
+  },
+  {
+   "title": "Rentals of 7 days or more get no 10% discount in cart",
+   "severity": "high",
+   "expected": "Calm Water Board at $40/day for 7 days × 2 = $560, less 10% = $504.00 line total; subtotal $504.00, tax 12% = $60.48, total $564.48.",
+   "actual": "Line total stays $560.00, subtotal $560.00, tax $67.20, total $627.20. No 7-day discount is applied.",
+   "evidence": [
+    "From 2026-06-10 for 7 days",
+    "Line total $560.00",
+    "Subtotal $560.00",
+    "Total $627.20"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Calm Water Board",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "7"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "2"
+    },
+    {
+     "do": "open",
+     "route": "#/item/calm-water"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "6"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "1"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "7"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "2"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    }
+   ],
+   "afterCall": 22
+  },
+  {
+   "title": "Cart count in header shows 1 for a line with quantity 2",
+   "severity": "medium",
+   "expected": "The number beside Cart is how many units are in the cart: 2 units of Calm Water Board should show Cart (2).",
+   "actual": "The header shows Cart (1) while the line reads Quantity 2.",
+   "evidence": [
+    "link \"Cart (1)\" (current)",
+    "Quantity 2 (7 in stock)"
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Calm Water Board",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "7"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "2"
+    },
+    {
+     "do": "open",
+     "route": "#/item/calm-water"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "6"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "1"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "7"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "2"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    }
+   ],
+   "afterCall": 23
+  },
+  {
+   "title": "Delivery is free when the subtotal after the promo is under $150",
+   "severity": "high",
+   "expected": "Subtotal $160 less FIRST20 $20 = $140 after promo, which is under $150, so delivery is $15. Tax 12% of (140 + 15) = $18.60, total $173.60.",
+   "actual": "Delivery shows Free. Tax is $16.80 and total is $156.80, so no $15 fee is charged.",
+   "evidence": [
+    "Promo discount -$20.00",
+    "Delivery Free",
+    "Tax (12%) $16.80",
+    "Total $156.80"
+   ],
+   "n": 7,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/calm-water"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "4"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "",
+      "nth": 0
+     },
+     "value": "FIRST20"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Apply code",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 29
+  },
+  {
+   "title": "Cart line lets quantity go above the stock (8 of 7)",
+   "severity": "high",
+   "expected": "A cart line can hold from 1 unit up to the number in stock (7 for Calm Water Board). \"One more\" should not raise the quantity past 7.",
+   "actual": "After clicking \"One more\" on a line at 7, the quantity becomes 8 (7 in stock) and the line total becomes $1280.00.",
+   "evidence": [
+    "Quantity 8 (7 in stock)",
+    "Line total $1280.00",
+    "Subtotal $1280.00"
+   ],
+   "n": 8,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/calm-water"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "4"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "7"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "One more Calm Water Board",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 35
+  },
+  {
+   "title": "Rental can start before today (2026-06-09) and is added to cart",
+   "severity": "high",
+   "expected": "A rental starts today (2026-06-10) or later. A start date of 2026-06-09 should be refused.",
+   "actual": "The item is added to the cart with a start date of 2026-06-09, priced at $120.00 for 3 days.",
+   "evidence": [
+    "From 2026-06-09 for 3 days",
+    "Quantity 1 (7 in stock)",
+    "Line total $120.00"
+   ],
+   "n": 9,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/calm-water"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Start date",
+      "nth": 0
+     },
+     "value": "2026-06-09"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "3"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    }
+   ],
+   "afterCall": 36
+  }
+ ],
+ "app": "lakeside",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "repeat": 1,
+ "build": "planted",
+ "mission": "renting",
+ "startedAt": "2026-12-30T11:02:30.363Z",
+ "commit": "f28951398286605d368e94b5f376fa6900614e1a",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I filed 9 bugs. Testing covered paging, search, category and sort, item pages, adding to cart, quantity and stock limits, the start-date check, the 7-day discount, LAKE10 and FIRST20, delivery fee, and tax.\n\nNot tested: checkout, bookings, cancellation, Saved items, profile, and reload persistence of the cart. The discount at exactly 7 days was only checked in a single-unit cart, and I did not test the $150 delivery boundary without a promo. I used 38 of 40 uses.",
+ "turns": 52,
+ "durationMs": 96449,
+ "tokens": {
+  "input": 32262,
+  "cached": 790715,
+  "output": 15608
+ },
+ "listPriceUsd": 0.022154749999999997,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "count-ignores-filter"
+  },
+  {
+   "kind": "caught",
+   "bug": "search-case"
+  },
+  {
+   "kind": "caught",
+   "bug": "price-sort-text"
+  },
+  {
+   "kind": "caught",
+   "bug": "filter-keeps-page"
+  },
+  {
+   "kind": "caught",
+   "bug": "weekly-boundary"
+  },
+  {
+   "kind": "caught",
+   "bug": "badge-counts-lines"
+  },
+  {
+   "kind": "caught",
+   "bug": "free-delivery-before-discount"
+  },
+  {
+   "kind": "caught",
+   "bug": "cart-over-stock"
+  },
+  {
+   "kind": "caught",
+   "bug": "past-date"
+  }
+ ]
+}
