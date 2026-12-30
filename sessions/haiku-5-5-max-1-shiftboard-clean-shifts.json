@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 200,
+ "reports": [],
+ "app": "shiftboard",
+ "model": "claude-haiku-5-5",
+ "effort": "max",
+ "repeat": 1,
+ "build": "clean",
+ "mission": "shifts",
+ "startedAt": "2026-12-30T06:46:29.349Z",
+ "commit": "69bd5de84cd776a0dd260ec83388947fe9bf7544",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I used all 40 app uses and filed no bugs, because none of what I tested broke a rule.\n\nTested: shift length limits, overlaps and overnight carry-over, breaks, night pay, overtime, Hours totals, edits and removals (checked after reload), role filter, time off (ranges, weekends, 10-day cap, clashes, cancel), copy last week, publishing, my-page (draft check unconfirmed), swap accept and refuse.\n\nNot reached: draft-week Hours, declining offers, the one-offer limit, 12-hour overnight and 5h30 breaks, and removing a shift's offer.",
+ "turns": 41,
+ "durationMs": 416589,
+ "tokens": {
+  "input": 111368,
+  "cached": 2170507,
+  "output": 92225
+ },
+ "listPriceUsd": 0.15170997,
+ "verdicts": []
+}

@@ -1,0 +1,25 @@
+{
+ "calls": 32,
+ "steps": 111,
+ "reports": [],
+ "app": "shiftboard",
+ "model": "claude-sonnet-5-6",
+ "effort": "low",
+ "repeat": 1,
+ "build": "clean",
+ "mission": "shifts",
+ "startedAt": "2026-12-30T06:48:10.133Z",
+ "commit": "69bd5de84cd776a0dd260ec83388947fe9bf7544",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs, so I filed none.\n\nTested: 2-hour and 12-hour limits, overnight and cross-week overlaps, back-to-back shifts, editing and removing, offer withdrawal after an edit, breaks, overtime, night pay, draft hours, role filter, reload after a removal, one week copy and Mia's page.\n\nNot tried: time-off booking and cancelling, accepting swaps, publishing, copy conflicts, a shift of exactly 40 paid hours a week, and other people's pages.",
+ "turns": 33,
+ "durationMs": 60983,
+ "tokens": {
+  "input": 25098,
+  "cached": 288616,
+  "output": 7114
+ },
+ "listPriceUsd": 0.2003136,
+ "verdicts": []
+}
