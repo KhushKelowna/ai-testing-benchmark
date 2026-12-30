@@ -27,7 +27,7 @@ jobs:
       BRANCH: ${{ github.head_ref }}
       ARGS: ${{ github.event.label.name == 'bench-pilot' && '--repeats 1 --out pilot --only 1-fairshare-planted-expenses' || '--repeats 3' }}
       # Each batch is at most 12 sessions. A run stops after this many, to leave some of the plan for other work.
-      BATCHES: 9
+      BATCHES: 3
     steps:
       - uses: actions/checkout@v4
         with:
