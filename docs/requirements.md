@@ -82,3 +82,24 @@ How the apps, the answer keys, the runs and the scoring must behave. Test names 
   It is noted in `sessions/interrupted.jsonl` and run again. One that ran out of time or output counts.
 - **REQ-RUN-005** Only repeats that every setup finished are compared. All of those are reported.
 - **REQ-RUN-006** A pilot under `pilot/` checks the harness and the cost. Its sessions aren't part of the result.
+- **REQ-RUN-007** CI replays every saved report and fails if a verdict no longer holds.
+
+## Results (REQ-RESULT)
+
+- **REQ-RESULT-001** A setup's result is the number of planted bugs it proved in a repeat, averaged over the
+  repeats. A bug counts once a repeat, however many reports or sessions proved it.
+- **REQ-RESULT-002** Cost is what the repeat's nine sessions would cost at API list prices, bug-free copies
+  included. The plan isn't billed that way, and the page says so.
+- **REQ-RESULT-003** False alarms and undecided reports are shown next to the bugs. Reports on the bug-free
+  copies are counted apart.
+- **REQ-RESULT-004** A setup is marked when no other proves at least as many bugs for the same money or less.
+- **REQ-RESULT-005** The results come from the committed sessions by script. The words above them, in
+  `docs/finding.yaml`, claim only what the numbers show and don't call a gap within the spread a difference.
+
+## Results page (REQ-SITE)
+
+- **REQ-SITE-001** Shows every setup: cost against bugs, the averages with their spread, difficulty, app, and every
+  planted bug.
+- **REQ-SITE-002** Text that isn't the page's own is escaped.
+- **REQ-SITE-003** States the limits, and links every app with and without its bugs.
+- **REQ-SITE-004** Isn't published until a repeat is complete for every setup.
