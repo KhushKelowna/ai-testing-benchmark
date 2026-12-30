@@ -1,0 +1,178 @@
+# The planted bugs in Shiftboard. The tester never sees this file (REQ-BLIND).
+# See fairshare.yaml for what `proof` and `difficulty` mean.
+
+- id: start-as-text
+  title: A shift at 10:00 is listed before one at 9:00
+  area: Shifts
+  difficulty: easy
+  rule: The shifts of a day are in order of their start.
+  proof:
+    steps: [{ click: [button, This week] }]
+    evidence: ["2026-09-14, 10:00 to 18:00, Noor, Bar", "2026-09-14, 9:00 to 17:00, Mia, Floor"]
+
+- id: count-all-roles
+  title: The number beside a day ignores the chosen role
+  area: Shifts
+  difficulty: easy
+  rule: The number beside a day is how many shifts are shown.
+  proof:
+    steps: [{ choose: [combobox, Show role, Kitchen] }]
+    evidence: ["Monday 2026-09-14 (2 shifts)"]
+
+- id: edit-loses-role
+  title: Editing a shift sets its role to Bar
+  area: Shifts
+  difficulty: medium
+  rule: Editing starts from the shift as it is.
+  proof:
+    steps: [{ open: "#/edit/s4" }]
+    evidence: ['combobox "Role" = "Bar"']
+
+- id: overnight-overlap
+  title: A shift can be added while the person is still in last night's shift
+  area: Shifts
+  difficulty: hard
+  rule: An overnight shift counts on the next day as well.
+  proof:
+    steps:
+      - open: "#/add"
+      - choose: [combobox, Person, Noor]
+      - fill: [date, Day, "2026-09-18"]
+      - fill: [textbox, Start, "05:00"]
+      - fill: [textbox, End, "09:00"]
+      - click: [button, Add shift]
+    evidence: ["Saved Noor, 2026-09-18 at 5:00."]
+
+- id: overnight-length
+  title: An overnight shift can be longer than 12 hours
+  area: Shifts
+  difficulty: hard
+  rule: A shift lasts 2 to 12 hours, overnight ones too.
+  proof:
+    steps:
+      - open: "#/add"
+      - fill: [date, Day, "2026-09-20"]
+      - fill: [textbox, Start, "18:00"]
+      - fill: [textbox, End, "08:00"]
+      - click: [button, Add shift]
+    evidence: ["Saved Mia, 2026-09-20 at 18:00."]
+
+- id: break-at-five
+  title: A break is taken off a shift of exactly 5 hours
+  area: Hours and pay
+  difficulty: hard
+  rule: A shift of 5 hours or less has no break.
+  proof:
+    steps:
+      - open: "#/add"
+      - choose: [combobox, Person, Omar]
+      - fill: [date, Day, "2026-09-23"]
+      - fill: [textbox, Start, "09:00"]
+      - fill: [textbox, End, "14:00"]
+      - click: [button, Add shift]
+      - open: "#/hours"
+    evidence: ["Omar's paid hours: 8.5 hours"]
+
+- id: overtime-before-breaks
+  title: Overtime is counted before breaks are taken off
+  area: Hours and pay
+  difficulty: hard
+  rule: Paid hours after the first 40 in a week are overtime.
+  proof:
+    steps:
+      - open: "#/add"
+      - fill: [date, Day, "2026-09-15"]
+      - fill: [textbox, Start, "08:00"]
+      - fill: [textbox, End, "20:00"]
+      - click: [button, Add shift]
+      - open: "#/add"
+      - fill: [date, Day, "2026-09-17"]
+      - fill: [textbox, Start, "10:00"]
+      - fill: [textbox, End, "15:00"]
+      - click: [button, Add shift]
+      - open: "#/hours"
+    evidence: ["Mia's overtime: 1 hours"]
+
+- id: night-until-midnight
+  title: The night extra stops at midnight
+  area: Hours and pay
+  difficulty: medium
+  rule: Every hour worked from 22:00 to 6:00 earns $3.00 extra.
+  proof:
+    steps: [{ open: "#/hours" }]
+    evidence: ["Noor's night hours: 2 hours"]
+
+- id: timeoff-last-day
+  title: A shift can be added on the last day of someone's time off
+  area: Time off
+  difficulty: medium
+  rule: Time off runs from its first day to its last, both included.
+  proof:
+    steps:
+      - open: "#/add"
+      - choose: [combobox, Person, Pia]
+      - fill: [date, Day, "2026-09-25"]
+      - click: [button, Add shift]
+    evidence: ["Saved Pia, 2026-09-25 at 9:00."]
+
+- id: timeoff-weekend-days
+  title: Weekend days are taken off the 10 days
+  area: Time off
+  difficulty: medium
+  rule: Only Monday to Friday count.
+  proof:
+    steps:
+      - open: "#/timeoff"
+      - fill: [date, First day, "2026-10-02"]
+      - fill: [date, Last day, "2026-10-05"]
+      - click: [button, Book time off]
+    evidence: ["Mia has 6 days left"]
+
+- id: timeoff-cancel-keeps
+  title: Cancelled time off doesn't give its days back
+  area: Time off
+  difficulty: medium
+  rule: Cancelling time off gives its days back.
+  proof:
+    steps: [{ open: "#/timeoff" }, { click: [button, Cancel time off for Pia from 2026-09-24] }]
+    evidence: ["Pia has 8 days left"]
+
+- id: remove-not-changed
+  title: Removing a shift from a published week doesn't mark the week as changed
+  area: Publishing and copying
+  difficulty: medium
+  rule: After publishing, removing a shift marks the week as changed.
+  proof:
+    steps: [{ click: [button, "Remove Omar, 2026-09-15 at 17:00"] }]
+    evidence: ["Removed Omar, 2026-09-15 at 17:00.", "Status: Published"]
+
+- id: copy-over-timeoff
+  title: Copy last week puts a shift on someone's day off
+  area: Publishing and copying
+  difficulty: hard
+  rule: Copying leaves out a shift when the person has that day off.
+  proof:
+    steps: [{ click: [button, Next week] }, { click: [button, Copy last week] }]
+    evidence: ["Thursday 2026-09-24", "Off: Pia", "2026-09-24, 8:00 to 14:00, Pia, Kitchen"]
+
+- id: person-sees-draft
+  title: A person's own page shows shifts of weeks that aren't published
+  area: Publishing and copying
+  difficulty: medium
+  rule: Drafts aren't shown on a person's own page.
+  proof:
+    steps: [{ open: "#/person/omar" }]
+    evidence: ["Tuesday 2026-09-22, 11:00 to 15:00, Kitchen"]
+
+- id: swap-when-busy
+  title: A swap can put someone in two shifts at once
+  area: Swaps
+  difficulty: hard
+  rule: Accepting works only if the other person wouldn't be in two shifts at once.
+  proof:
+    steps:
+      - open: "#/offer/s5"
+      - choose: [combobox, Offer to, Mia]
+      - click: [button, Offer shift]
+      - click: [button, "Accept for Mia: Noor, 2026-09-14 at 10:00"]
+    evidence: ["Mia took the shift on 2026-09-14, 10:00 to 18:00."]

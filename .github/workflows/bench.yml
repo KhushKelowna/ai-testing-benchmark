@@ -1,0 +1,62 @@
+name: Run the benchmark (live)
+
+# Label a pull request "bench-live" to run the sessions that are missing, or "bench-pilot" for one session per
+# setup under pilot/. Claude Code runs on the owner's plan (CLAUDE_CODE_OAUTH_TOKEN), never on an API key. Sessions
+# are committed to the pull request's branch as they finish. If the plan's usage limit cuts a run off, add the
+# label again later: only what is missing runs.
+
+on:
+  pull_request:
+    types: [labeled]
+
+concurrency:
+  group: bench-${{ github.ref }}-${{ github.event.label.name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  bench:
+    if: (github.event.label.name == 'bench-live' || github.event.label.name == 'bench-pilot') && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: write
+    env:
+      BRANCH: ${{ github.head_ref }}
+      ARGS: ${{ github.event.label.name == 'bench-pilot' && '--repeats 1 --out pilot --only 1-fairshare-planted-expenses' || '--repeats 3' }}
+      # Each batch is at most 12 sessions. A run stops after this many, to leave some of the plan for other work.
+      BATCHES: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install -g @anthropic-ai/claude-code@2.1.358
+      - run: npm ci && npx playwright install --with-deps chromium-headless-shell
+      - name: Run the sessions that are missing
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          code=10
+          batch=0
+          while [ "$code" -eq 10 ] && [ "$batch" -lt "$BATCHES" ]; do
+            code=0
+            batch=$((batch + 1))
+            npm run --silent bench -- $ARGS --at-most 12 || code=$?
+            git add sessions pilot 2>/dev/null || git add sessions || true
+            if ! git diff --cached --quiet; then
+              git commit -q -m "chore: record benchmark sessions" -m "Recorded by the benchmark workflow (run ${{ github.run_id }})."
+              git pull -q --rebase origin "$BRANCH"
+              git push -q origin "HEAD:$BRANCH"
+            fi
+          done
+          if [ "$code" -eq 10 ]; then echo "::notice::Stopped after $BATCHES batches. Add the label again to go on."; exit 0; fi
+          if [ "$code" -eq 75 ]; then echo "::warning::Cut off by the usage limit or an outage. Everything finished is saved. Add the label again to go on."; exit 1; fi
+          exit "$code"
