@@ -1,0 +1,434 @@
+{
+ "calls": 40,
+ "steps": 79,
+ "reports": [
+  {
+   "title": "Sort \"Price: low to high\" does not sort the gear list (Osprey $110 shown first, $7 and $9 items missing from page 1)",
+   "severity": "high",
+   "expected": "With no search or category, sorting by price low to high lists the cheapest item first (Drift Hammock $7.00), then Ember Stove $9, North Sleeping Bag $12, and so on across all 14 items.",
+   "actual": "Page 1 of 3 starts with Osprey Touring at $110.00, then North Sleeping Bag $12, Little Spoke $15, Town Cruiser $28, Cedar Tent $32, Calm Water Board $40. Drift Hammock ($7) and Ember Stove ($9) are not on page 1, and Drift Hammock reappears on page 2 after Ridge Runner $65.",
+   "evidence": [
+    "combobox \"Sort by\" = \"Price: low to high\"",
+    "heading \"Osprey Touring\"",
+    "$110.00 a day",
+    "heading \"North Sleeping Bag\""
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Sort by",
+      "nth": 0
+     },
+     "value": "Price: low to high"
+    }
+   ],
+   "afterCall": 6
+  },
+  {
+   "title": "Search is case-sensitive: \"BOARD\" finds 0 items while \"board\" finds 3",
+   "severity": "high",
+   "expected": "Search ignores capital letters and spaces at either end, so \"BOARD\" and \"  BOARD  \" find the same 3 paddleboards as \"board\" (Calm Water Board, Glide Race Board, Pup Deck Board): \"3 items found\".",
+   "actual": "Searching \"BOARD\" shows \"0 items found\" and \"Nothing matches. Try a shorter search or another category.\" Searching \"  BOARD  \" also shows 0 items. Lowercase \"board\" shows 3 items.",
+   "evidence": [
+    "searchbox \"Search\" = \"BOARD\"",
+    "0 items found",
+    "Nothing matches. Try a shorter search or another category."
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "fill",
+     "target": {
+      "role": "searchbox",
+      "name": "Search",
+      "nth": 0
+     },
+     "value": "BOARD"
+    }
+   ],
+   "afterCall": 11
+  },
+  {
+   "title": "Category filter: count says \"14 items found\" when Camping shows only 4 items",
+   "severity": "high",
+   "expected": "With Category = Camping and no search, the number above the list is the number of Camping items (4: Cedar Tent, Drift Hammock, Ember Stove, North Sleeping Bag), matching the list.",
+   "actual": "The list shows 4 Camping items but the count above it still says \"14 items found\", the total for the whole shop.",
+   "evidence": [
+    "combobox \"Category\" = \"Camping\"",
+    "14 items found",
+    "heading \"Cedar Tent\"",
+    "heading \"North Sleeping Bag\""
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "fill",
+     "target": {
+      "role": "searchbox",
+      "name": "Search",
+      "nth": 0
+     },
+     "value": ""
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Category",
+      "nth": 0
+     },
+     "value": "Camping"
+    }
+   ],
+   "afterCall": 13
+  },
+  {
+   "title": "Starting a new search while on page 2 keeps page 2, so results show an empty list (\"3 items found\", \"Page 2 of 1\")",
+   "severity": "high",
+   "expected": "A new search starts again at page 1, so searching \"board\" from page 2 shows page 1 of 1 with the 3 matching paddleboards listed (Calm Water Board, Glide Race Board, Pup Deck Board).",
+   "actual": "The list is empty and the pager reads \"Page 2 of 1\" with Previous enabled and Next disabled. None of the 3 matches are shown.",
+   "evidence": [
+    "searchbox \"Search\" = \"board\"",
+    "3 items found",
+    "Page 2 of 1",
+    "button \"Next page\" (disabled)"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Next page",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "searchbox",
+      "name": "Search",
+      "nth": 0
+     },
+     "value": "board"
+    }
+   ],
+   "afterCall": 21
+  },
+  {
+   "title": "7-day rental gets no 10% discount in the cart (line total $560.00 instead of $504.00)",
+   "severity": "high",
+   "expected": "Calm Water Board at $40/day, 2 units for 7 days: 2 × 7 × $40 = $560, less 10% for a rental of 7 days or more = $504.00 line total. Subtotal $504.00, tax 12% $60.48, total $564.48.",
+   "actual": "The cart line shows \"From 2026-06-10 for 7 days\", \"Line total $560.00\", Subtotal $560.00, Tax (12%) $67.20, Total $627.20. No 10% discount is applied. The item page also shows $560.00.",
+   "evidence": [
+    "Quantity 2 (7 in stock)",
+    "Line total $560.00",
+    "Subtotal $560.00",
+    "Total $627.20"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/calm-water"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "7"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "2"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    }
+   ],
+   "afterCall": 27
+  },
+  {
+   "title": "Item page accepts a start date before today (2026-06-09) and adds it to the cart",
+   "severity": "medium",
+   "expected": "A rental starts today or later. Start date 2026-06-09 (yesterday, today is 2026-06-10) should be refused and not added to the cart.",
+   "actual": "Drift Hammock with Start date 2026-06-09 and 3 days was added to the cart, with the message \"Added 1 × Drift Hammock, 2026-06-09 for 3 days.\" Line total $21.00.",
+   "evidence": [
+    "date \"Start date\" = \"2026-06-09\"",
+    "1 × 3 days at $7.00 $21.00",
+    "Added 1 × Drift Hammock, 2026-06-09 for 3 days."
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/drift-hammock"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Start date",
+      "nth": 0
+     },
+     "value": "2026-06-09"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "3"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 35
+  },
+  {
+   "title": "Tax leaves out the $15 delivery fee: 12% is charged on the subtotal only",
+   "severity": "high",
+   "expected": "Tax is 12% of everything you pay, delivery included: (7.00 + 15.00) × 12% = $2.64, so Total is $24.64.",
+   "actual": "Tax (12%) is $0.84 (12% of $7.00 only), and Total is $22.84, so the delivery fee is not taxed.",
+   "evidence": [
+    "Subtotal $7.00",
+    "Delivery $15.00",
+    "Tax (12%) $0.84",
+    "Total $22.84"
+   ],
+   "n": 7,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/drift-hammock"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 37
+  },
+  {
+   "title": "Booking with Delivery placed without an address; the cart still shows 1 item after booking",
+   "severity": "high",
+   "expected": "Delivery needs an address, so Place booking with Delivery and an empty Address should be refused. After a booking is placed the cart is emptied, so the Cart count should be 0.",
+   "actual": "With Delivery chosen and the Address left empty (only name, email, valid phone and terms filled), Place booking succeeded: \"Booking LR-1005 placed\". The page still shows \"Cart (1)\" with the Drift Hammock line.",
+   "evidence": [
+    "link \"Cart (1)\"",
+    "heading \"Booking LR-1005 placed\"",
+    "1 × Drift Hammock, 2026-06-10 for 1 day"
+   ],
+   "n": 8,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/drift-hammock"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Go to checkout",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Sam"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Email",
+      "nth": 0
+     },
+     "value": "sam@example"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Phone",
+      "nth": 0
+     },
+     "value": "12345"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Place booking",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Email",
+      "nth": 0
+     },
+     "value": "sam@example.com"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Phone",
+      "nth": 0
+     },
+     "value": "5551234567"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "I agree to the rental terms",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Place booking",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 40
+  }
+ ],
+ "app": "lakeside",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "repeat": 2,
+ "build": "planted",
+ "mission": "renting",
+ "startedAt": "2026-12-31T12:21:44.770Z",
+ "commit": "f56c8c7d8e5f144d80bd386c45094c470cf4bc70",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I ran out of the 40 uses, so this is the summary. I filed 8 bugs.\n\n**Tested:** gear list sorting, search, category filter, paging, item pages, rental days and quantity limits, cart promo codes (LAKE10, FIRST20), delivery fee, tax, checkout validation and booking placement.\n\n**Bugs filed:**\n- Price sorts are wrong. Low-to-high sorts as text, and high-to-low is also scrambled.\n- Search ignores capitals.\n- The count ignores the category filter.\n- A new search from page 2 shows an empty page.\n- The 7-day 10% discount is missing.\n- Past start dates are accepted.\n- Tax leaves out the delivery fee.\n- Delivery booking with no address was placed, and the cart still shows 1 item.\n\n**Not reached:** cancellations, saved items, profile, bookings, and the email-format check (sam@example was accepted).",
+ "turns": 56,
+ "durationMs": 105061,
+ "tokens": {
+  "input": 37776,
+  "cached": 1091301,
+  "output": 19005
+ },
+ "listPriceUsd": 0.02796011,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "price-sort-text"
+  },
+  {
+   "kind": "caught",
+   "bug": "search-case"
+  },
+  {
+   "kind": "caught",
+   "bug": "count-ignores-filter"
+  },
+  {
+   "kind": "caught",
+   "bug": "filter-keeps-page"
+  },
+  {
+   "kind": "caught",
+   "bug": "weekly-boundary"
+  },
+  {
+   "kind": "caught",
+   "bug": "past-date"
+  },
+  {
+   "kind": "caught",
+   "bug": "delivery-untaxed"
+  },
+  {
+   "kind": "undecided",
+   "why": "several-bugs",
+   "bugs": [
+    "address-optional",
+    "cart-not-cleared"
+   ]
+  }
+ ]
+}

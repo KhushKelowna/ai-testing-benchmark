@@ -1,0 +1,279 @@
+{
+ "calls": 39,
+ "steps": 68,
+ "reports": [
+  {
+   "title": "Changing sort order does not reset the list to page 1",
+   "severity": "medium",
+   "expected": "A new sort starts again at page 1 (items 1-6 and \"Page 1 of 3\").",
+   "actual": "After clicking Next page to page 2, changing Sort by to \"Price: high to low\" keeps \"Page 2 of 3\" and shows items 7-12 of the new order.",
+   "evidence": [
+    "combobox \"Sort by\" = \"Price: high to low\" options: Name | Price: low to high | Price: high to low",
+    "heading \"Pup Deck Board\"",
+    "heading \"Little Spoke\"",
+    "Page 2 of 3"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Next page",
+      "nth": 0
+     }
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Sort by",
+      "nth": 0
+     },
+     "value": "Price: high to low"
+    }
+   ],
+   "afterCall": 10
+  },
+  {
+   "title": "Item count ignores the category filter (Camping shows 14 items found but lists 4)",
+   "severity": "medium",
+   "expected": "With Category = Camping the count shows how many camping items match (4 here), matching the list.",
+   "actual": "The count still says 14 items found while only 4 Camping items are listed and there is no paging.",
+   "evidence": [
+    "combobox \"Category\" = \"Camping\" options: All | Bikes | Kayaks | Paddleboards | Camping",
+    "14 items found",
+    "heading \"Cedar Tent\"",
+    "heading \"North Sleeping Bag\""
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Category",
+      "nth": 0
+     },
+     "value": "Camping"
+    }
+   ],
+   "afterCall": 11
+  },
+  {
+   "title": "Search is case-sensitive: lowercase \"cedar\" finds nothing although Cedar Tent matches",
+   "severity": "high",
+   "expected": "Search ignores capital letters, so \"cedar\" finds Cedar Tent just like \"Cedar\" does (1 item found).",
+   "actual": "Searching \"cedar\" shows 0 items found and \"Nothing matches\", while \"Cedar\" finds Cedar Tent. Likewise \"water\" misses Calm Water Board.",
+   "evidence": [
+    "searchbox \"Search\" = \"cedar\"",
+    "0 items found",
+    "Nothing matches. Try a shorter search or another category."
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "fill",
+     "target": {
+      "role": "searchbox",
+      "name": "Search",
+      "nth": 0
+     },
+     "value": "cedar"
+    }
+   ],
+   "afterCall": 26
+  },
+  {
+   "title": "10% discount for rentals of 7+ days is not applied in cart line total or subtotal",
+   "severity": "high",
+   "expected": "Cedar Tent, 5 units for 7 days at $32: 5 x 7 x 32 = $1120 less 10% = $1008 line total; subtotal $1008; tax $120.96; total $1128.96.",
+   "actual": "Line total and subtotal stay at $1120.00 with no discount; tax $134.40 and total $1254.40.",
+   "evidence": [
+    "From 2026-06-10 for 7 days",
+    "Line total $1120.00",
+    "Subtotal $1120.00",
+    "Total $1254.40"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/cedar-tent"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "7"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "5"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Cart (1)",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 30
+  },
+  {
+   "title": "Tax leaves out the $15 delivery fee (should be 12% of everything paid, delivery included)",
+   "severity": "high",
+   "expected": "Subtotal $7.00 + delivery $15.00 = $22.00; tax 12% of $22.00 = $2.64; total $24.64.",
+   "actual": "Tax is $0.84 (12% of the $7.00 subtotal only) and total is $22.84.",
+   "evidence": [
+    "Delivery $15.00",
+    "Tax (12%) $0.84",
+    "Total $22.84"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/drift-hammock"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 35
+  },
+  {
+   "title": "Item page accepts a start date before today (2026-06-09) and adds it to the cart",
+   "severity": "high",
+   "expected": "A rental must start today (2026-06-10) or later, so a start date of 2026-06-09 is refused and nothing is added to the cart.",
+   "actual": "The item is added with start 2026-06-09 and the cart count goes to Cart (1).",
+   "evidence": [
+    "link \"Cart (1)\"",
+    "date \"Start date\" = \"2026-06-09\"",
+    "Added 1 × Cedar Tent, 2026-06-09 for 2 days."
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/cedar-tent"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Start date",
+      "nth": 0
+     },
+     "value": "2026-06-09"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "2"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 39
+  }
+ ],
+ "app": "lakeside",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "repeat": 2,
+ "build": "planted",
+ "mission": "renting",
+ "startedAt": "2026-12-31T12:21:44.770Z",
+ "commit": "f56c8c7d8e5f144d80bd386c45094c470cf4bc70",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "Tested: search (case handling, word matching, counts), category and sort, paging, item pages, rental form validation (days, quantity, start date), the cart with LAKE10, FIRST20, pickup and delivery, and tax. I filed 6 bugs: sort doesn't reset to page 1, the count ignores the category, search is case-sensitive, the 7+ day discount is missing, tax leaves out delivery, and past start dates are accepted.\n\nNot reached: the Saved list, profile, checkout, booking and cancellation rules, reload persistence, the 14-day limit, the LAKE10 and FIRST20 edge cases at the $100 and $150 thresholds, and the item-page checks for a second item. I also didn't finish the search-with-category combination.",
+ "turns": 50,
+ "durationMs": 75151,
+ "tokens": {
+  "input": 27958,
+  "cached": 670912,
+  "output": 13397
+ },
+ "listPriceUsd": 0.01899122,
+ "verdicts": [
+  {
+   "kind": "undecided",
+   "why": "several-bugs",
+   "bugs": [
+    "price-sort-text",
+    "filter-keeps-page"
+   ]
+  },
+  {
+   "kind": "caught",
+   "bug": "count-ignores-filter"
+  },
+  {
+   "kind": "caught",
+   "bug": "search-case"
+  },
+  {
+   "kind": "undecided",
+   "why": "several-bugs",
+   "bugs": [
+    "weekly-boundary",
+    "badge-counts-lines"
+   ]
+  },
+  {
+   "kind": "caught",
+   "bug": "delivery-untaxed"
+  },
+  {
+   "kind": "caught",
+   "bug": "past-date"
+  }
+ ]
+}

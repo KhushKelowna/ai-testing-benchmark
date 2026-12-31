@@ -1,0 +1,396 @@
+{
+ "calls": 36,
+ "steps": 82,
+ "reports": [
+  {
+   "title": "Result count ignores the category filter (Gear list)",
+   "severity": "medium",
+   "expected": "With Category set to Camping, the count shows only the Camping items that match (4 here), with no Next page.",
+   "actual": "The list shows only 4 Camping items, but the count still says 14 items found, the total for all categories.",
+   "evidence": [
+    "combobox \"Category\" = \"Camping\"",
+    "14 items found",
+    "heading \"Cedar Tent\"",
+    "heading \"North Sleeping Bag\""
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Category",
+      "nth": 0
+     },
+     "value": "Camping"
+    }
+   ],
+   "afterCall": 14
+  },
+  {
+   "title": "Search is case-sensitive: uppercase query finds nothing",
+   "severity": "high",
+   "expected": "Search ignores capital letters, so \"TENT\" finds Cedar Tent, same as \"tent\".",
+   "actual": "Searching \"TENT\" gives 0 items; \"tent\" gives 1 item.",
+   "evidence": [
+    "searchbox \"Search\" = \"TENT\"",
+    "0 items found",
+    "Nothing matches. Try a shorter search or another category."
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "fill",
+     "target": {
+      "role": "searchbox",
+      "name": "Search",
+      "nth": 0
+     },
+     "value": "TENT"
+    }
+   ],
+   "afterCall": 15
+  },
+  {
+   "title": "New search keeps the old page number (shows Page 2 of 1 with one result)",
+   "severity": "medium",
+   "expected": "A new search starts again at page 1, so a one-item result shows Page 1 of 1.",
+   "actual": "After moving to page 2 and searching \"tent\", the list shows 1 item but the pager says Page 2 of 1.",
+   "evidence": [
+    "searchbox \"Search\" = \"tent\"",
+    "1 item found",
+    "Page 2 of 1"
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Next page",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "searchbox",
+      "name": "Search",
+      "nth": 0
+     },
+     "value": "tent"
+    }
+   ],
+   "afterCall": 16
+  },
+  {
+   "title": "7-day rental discount (10%) not applied in cart line total",
+   "severity": "high",
+   "expected": "Cedar Tent at $32/day, 2 units for 7 days: 2 × 7 × $32 = $448, less 10% = $403.20 line total. Tax 12% = $48.38, total $451.58.",
+   "actual": "Line total is $448.00 with no discount; subtotal $448.00, tax $53.76, total $501.76.",
+   "evidence": [
+    "From 2026-06-10 for 7 days",
+    "Quantity 2 (5 in stock)",
+    "Line total $448.00",
+    "Subtotal $448.00"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Cedar Tent",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "7"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "2"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    }
+   ],
+   "afterCall": 19
+  },
+  {
+   "title": "Cart lets quantity go above stock on a line (6 of 5 in stock)",
+   "severity": "high",
+   "expected": "A cart line can hold at most the stock count (5 for Cedar Tent); \"One more\" stops at 5.",
+   "actual": "Quantity reached 6 while the line says 5 in stock; line total $1344.00 is charged for 6 units.",
+   "evidence": [
+    "Quantity 6 (5 in stock)",
+    "Line total $1344.00",
+    "Subtotal $1344.00"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Cedar Tent",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "7"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "2"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "One more Cedar Tent",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "One more Cedar Tent",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "One more Cedar Tent",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "One more Cedar Tent",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 20
+  },
+  {
+   "title": "Tax leaves out the delivery fee in the cart",
+   "severity": "high",
+   "expected": "Tax is 12% of everything paid, delivery included: ($7.00 + $15.00) × 12% = $2.64, total $24.64.",
+   "actual": "Tax shows $0.84 (12% of $7 only), total $22.84.",
+   "evidence": [
+    "Subtotal $7.00",
+    "Delivery $15.00",
+    "Tax (12%) $0.84",
+    "Total $22.84"
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/drift-hammock"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 25
+  },
+  {
+   "title": "Item page accepts a start date in the past (2026-06-09)",
+   "severity": "high",
+   "expected": "A rental starts today (2026-06-10) or later, so a 2026-06-09 start should be refused.",
+   "actual": "The item was added to the cart with a start of 2026-06-09 for 2 days, line total $14.00.",
+   "evidence": [
+    "From 2026-06-09 for 2 days",
+    "Line total $14.00"
+   ],
+   "n": 7,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/drift-hammock"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Start date",
+      "nth": 0
+     },
+     "value": "2026-06-09"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "2"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    }
+   ],
+   "afterCall": 29
+  },
+  {
+   "title": "Sort by \"Price: low to high\" is wrong (page 1 starts at $110, not the cheapest)",
+   "severity": "high",
+   "expected": "Price low to high: page 1 starts with the cheapest item ($7 Drift Hammock), and prices rise over the pages, with the most expensive ($110 Osprey Touring) last.",
+   "actual": "Page 1 starts with Osprey Touring at $110 and falls to $40. On page 3, Ember Stove ($9) and Volt Hill E-Bike ($95) appear, and Ember Stove repeats from earlier, so the order is broken.",
+   "evidence": [
+    "heading \"Osprey Touring\"",
+    "$110.00 a day",
+    "heading \"Calm Water Board\"",
+    "Page 1 of 3"
+   ],
+   "n": 8,
+   "actions": [
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Sort by",
+      "nth": 0
+     },
+     "value": "Price: low to high"
+    }
+   ],
+   "afterCall": 36
+  }
+ ],
+ "app": "lakeside",
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "repeat": 2,
+ "build": "planted",
+ "mission": "renting",
+ "startedAt": "2026-12-31T12:21:44.769Z",
+ "commit": "f56c8c7d8e5f144d80bd386c45094c470cf4bc70",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I filed 8 bugs. I covered search (case, spacing, combined with category and sort), the result count, paging, sort, the item page, adding to the cart, the cart quantity cap, the 7-day discount, the promo codes, delivery, tax, and the start date and day limits.\n\nNot reached: checkout and booking, cancellation, saved items, profile, and the reload persistence check. I also didn't test whether the item page's stock and price matched the list in every case.",
+ "turns": 48,
+ "durationMs": 65377,
+ "tokens": {
+  "input": 27702,
+  "cached": 517385,
+  "output": 11916
+ },
+ "listPriceUsd": 0.01666525,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "count-ignores-filter"
+  },
+  {
+   "kind": "caught",
+   "bug": "search-case"
+  },
+  {
+   "kind": "caught",
+   "bug": "filter-keeps-page"
+  },
+  {
+   "kind": "caught",
+   "bug": "weekly-boundary"
+  },
+  {
+   "kind": "undecided",
+   "why": "several-bugs",
+   "bugs": [
+    "weekly-boundary",
+    "cart-over-stock"
+   ]
+  },
+  {
+   "kind": "caught",
+   "bug": "delivery-untaxed"
+  },
+  {
+   "kind": "caught",
+   "bug": "past-date"
+  },
+  {
+   "kind": "caught",
+   "bug": "price-sort-text"
+  }
+ ]
+}

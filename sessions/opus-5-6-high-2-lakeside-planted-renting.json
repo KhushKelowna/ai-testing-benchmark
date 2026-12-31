@@ -1,0 +1,678 @@
+{
+ "calls": 40,
+ "steps": 129,
+ "reports": [
+  {
+   "title": "Price sort orders prices as text, so $110.00 comes before $12.00",
+   "severity": "medium",
+   "expected": "\"Price: low to high\" lists the cheapest item first ($7.00 Drift Hammock, $9.00 Ember Stove, $12.00 ...) and $110.00 last.",
+   "actual": "The most expensive item, Osprey Touring at $110.00, is first, followed by $12.00, $15.00; the $7 and $9 items land on later pages. High to low is wrong in the same way.",
+   "evidence": [
+    "heading \"Osprey Touring\"",
+    "$110.00 a day"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Sort by",
+      "nth": 0
+     },
+     "value": "Price: low to high"
+    }
+   ],
+   "afterCall": 7
+  },
+  {
+   "title": "Item count ignores the chosen category",
+   "severity": "medium",
+   "expected": "With category Camping, the number above the list is the number of matching items: 4 items found.",
+   "actual": "It still says 14 items found while only 4 Camping items are listed.",
+   "evidence": [
+    "14 items found"
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Category",
+      "nth": 0
+     },
+     "value": "Camping"
+    }
+   ],
+   "afterCall": 8
+  },
+  {
+   "title": "Changing category or sort doesn't go back to page 1, leaving an empty list",
+   "severity": "high",
+   "expected": "A new category or sort starts again at page 1, so choosing Camping from page 2 shows the 4 Camping items on page 1 of 1.",
+   "actual": "The page number is kept: after choosing Camping on page 2 the app shows \"Page 2 of 1\" and no items. Changing the sort on a later page also stays on that page.",
+   "evidence": [
+    "Page 2 of 1"
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Next page",
+      "nth": 0
+     }
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Category",
+      "nth": 0
+     },
+     "value": "Camping"
+    }
+   ],
+   "afterCall": 9
+  },
+  {
+   "title": "Number beside Cart doesn't count units: 5 units show as Cart (1)",
+   "severity": "medium",
+   "expected": "The number beside Cart is how many units are in it: 5 Cedar Tents should show Cart (5).",
+   "actual": "It shows Cart (1) with 5 units in the cart.",
+   "evidence": [
+    "link \"Cart (1)\" (current)"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/cedar-tent"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "7"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "5"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    }
+   ],
+   "afterCall": 15
+  },
+  {
+   "title": "A 7-day rental doesn't get the 10% long-rental discount",
+   "severity": "high",
+   "expected": "Rentals of 7 days or more get 10% off: 5 x 7 x $32.00 = $1120.00, less 10% = $1008.00.",
+   "actual": "The line for exactly 7 days is charged at the full $1120.00.",
+   "evidence": [
+    "Line total $1120.00"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/cedar-tent"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "7"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "5"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    }
+   ],
+   "afterCall": 15
+  },
+  {
+   "title": "Promo code field in the cart has no label for screen readers",
+   "severity": "low",
+   "expected": "Every field has a label that a screen reader can read, so the box should be named \"Promo code\".",
+   "actual": "The text box has an empty accessible name; \"Promo code\" is only plain text near it.",
+   "evidence": [
+    "textbox \"\" = \"\""
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/cedar-tent"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "7"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "5"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    }
+   ],
+   "afterCall": 15
+  },
+  {
+   "title": "Search is case-sensitive: \"cedar tent\" doesn't find Cedar Tent",
+   "severity": "high",
+   "expected": "Capital letters don't matter in search, so \"cedar tent\" finds 1 item, Cedar Tent.",
+   "actual": "0 items found. \"BOARD\" also finds nothing, while \"Board\" finds 3 items.",
+   "evidence": [
+    "0 items found",
+    "Nothing matches. Try a shorter search or another category."
+   ],
+   "n": 7,
+   "actions": [
+    {
+     "do": "fill",
+     "target": {
+      "role": "searchbox",
+      "name": "Search",
+      "nth": 0
+     },
+     "value": "cedar tent"
+    }
+   ],
+   "afterCall": 18
+  },
+  {
+   "title": "A rental can start in the past (2026-06-09 is accepted)",
+   "severity": "high",
+   "expected": "A rental starts today (2026-06-10) or later, so yesterday is refused with a message and nothing is added.",
+   "actual": "The item is priced and added to the cart with start date 2026-06-09.",
+   "evidence": [
+    "Added 1 × Cedar Tent, 2026-06-09 for 1 day."
+   ],
+   "n": 8,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/cedar-tent"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Start date",
+      "nth": 0
+     },
+     "value": "2026-06-09"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 22
+  },
+  {
+   "title": "\"One more\" in the cart goes past the number in stock",
+   "severity": "high",
+   "expected": "A cart line can hold at most the number in stock, so Cedar Tent stops at 5.",
+   "actual": "Pressing \"One more Cedar Tent\" at 5 raises the line to 6 with only 5 in stock, and charges for 6.",
+   "evidence": [
+    "Quantity 6 (5 in stock)"
+   ],
+   "n": 9,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/cedar-tent"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "5"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "One more Cedar Tent",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 25
+  },
+  {
+   "title": "Free delivery is decided before the promo discount instead of after it",
+   "severity": "high",
+   "expected": "Delivery is free only when the subtotal after the promo is $150 or more. $150.00 - $15.00 = $135.00, so delivery is $15, tax $18.00 and total $168.00.",
+   "actual": "Delivery shows Free, with tax $16.20 and total $151.20.",
+   "evidence": [
+    "Delivery Free"
+   ],
+   "n": 10,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/little-spoke"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "5"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "2"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "",
+      "nth": 0
+     },
+     "value": "LAKE10"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Apply code",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 30
+  },
+  {
+   "title": "The same promo code can be applied twice and discounts twice",
+   "severity": "high",
+   "expected": "One promo code at a time, used once: LAKE10 on $32.00 takes off $3.20, and a second try is refused.",
+   "actual": "Applying LAKE10 again lists it twice and takes off $6.40 (20%).",
+   "evidence": [
+    "LAKE10 applied",
+    "Promo discount -$6.40"
+   ],
+   "n": 11,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Cedar Tent",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "",
+      "nth": 0
+     },
+     "value": "LAKE10"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Apply code",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "",
+      "nth": 0
+     },
+     "value": "LAKE10"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Apply code",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 31
+  },
+  {
+   "title": "Tax leaves out the delivery charge",
+   "severity": "high",
+   "expected": "Tax is 12% of everything, delivery included: 12% of $47.00 = $5.64, total $52.64.",
+   "actual": "Tax is $3.84 (12% of the $32.00 subtotal only), total $50.84.",
+   "evidence": [
+    "Tax (12%) $3.84",
+    "Total $50.84"
+   ],
+   "n": 12,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Cedar Tent",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 32
+  },
+  {
+   "title": "Remove in the cart takes out the wrong line",
+   "severity": "high",
+   "expected": "With Calm Water Board and Cedar Tent in the cart, \"Remove Calm Water Board\" leaves only Cedar Tent ($32.00).",
+   "actual": "Cedar Tent is removed and Calm Water Board stays, at $40.00.",
+   "evidence": [
+    "heading \"Calm Water Board\""
+   ],
+   "n": 13,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Calm Water Board",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Cedar Tent",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Remove Calm Water Board",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 37
+  },
+  {
+   "title": "Saved items are lost when the page is reloaded",
+   "severity": "medium",
+   "expected": "Saved items are kept on reload: Saved (1), with Cedar Tent still saved.",
+   "actual": "After saving Cedar Tent (Saved (1)) and reloading, it shows Saved (0) and Cedar Tent is no longer saved.",
+   "evidence": [
+    "link \"Saved (0)\"",
+    "button \"Save Cedar Tent\""
+   ],
+   "n": 14,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Save Cedar Tent",
+      "nth": 0
+     }
+    },
+    {
+     "do": "reload"
+    }
+   ],
+   "afterCall": 39
+  }
+ ],
+ "app": "lakeside",
+ "model": "claude-opus-5-6",
+ "effort": "high",
+ "repeat": 2,
+ "build": "planted",
+ "mission": "renting",
+ "startedAt": "2026-12-31T12:26:03.172Z",
+ "commit": "f56c8c7d8e5f144d80bd386c45094c470cf4bc70",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I used all 40 app uses and filed 14 bugs.\n\n**Tested:**\n- Finding gear: search, categories, sorting, paging and item pages.\n- Renting: past dates, 15 days, 7 and 8 day discounts, stock limits and merging lines.\n- Cart: the count, changing and removing lines, both promo codes, delivery, tax and reloading.\n- Saved items after a reload.\n\n**Not tested:**\n- Placing or cancelling bookings, checkout validation and the profile.\n- A 0-day or 14-day rental.\n- An invalid promo code.",
+ "turns": 55,
+ "durationMs": 103212,
+ "tokens": {
+  "input": 26472,
+  "cached": 321367,
+  "output": 11492
+ },
+ "listPriceUsd": 0.5057134000000001,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "price-sort-text"
+  },
+  {
+   "kind": "caught",
+   "bug": "count-ignores-filter"
+  },
+  {
+   "kind": "caught",
+   "bug": "filter-keeps-page"
+  },
+  {
+   "kind": "caught",
+   "bug": "badge-counts-lines"
+  },
+  {
+   "kind": "caught",
+   "bug": "weekly-boundary"
+  },
+  {
+   "kind": "caught",
+   "bug": "promo-unlabelled"
+  },
+  {
+   "kind": "caught",
+   "bug": "search-case"
+  },
+  {
+   "kind": "caught",
+   "bug": "past-date"
+  },
+  {
+   "kind": "caught",
+   "bug": "cart-over-stock"
+  },
+  {
+   "kind": "caught",
+   "bug": "free-delivery-before-discount"
+  },
+  {
+   "kind": "caught",
+   "bug": "promo-stacks"
+  },
+  {
+   "kind": "caught",
+   "bug": "delivery-untaxed"
+  },
+  {
+   "kind": "caught",
+   "bug": "remove-wrong-line"
+  },
+  {
+   "kind": "caught",
+   "bug": "saved-lost"
+  }
+ ]
+}
