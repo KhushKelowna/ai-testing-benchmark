@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 144,
+ "reports": [],
+ "app": "lakeside",
+ "model": "claude-opus-5-6",
+ "effort": "high",
+ "repeat": 2,
+ "build": "clean",
+ "mission": "booking",
+ "startedAt": "2026-12-31T07:20:28.756Z",
+ "commit": "d1ac991dc0ece2791a563454519ff37d8bf2ec49",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs and filed none; all 40 uses are spent.\n\n**Tested:** checkout validation, pickup and delivery bookings, profile prefill, full and half refunds, declining a cancel, start-day blocking, saved items, promo codes, weekly discount, tax, rental limits, and reloads. Search, category and sort got a brief check.\n\n**Not reached:** free delivery at exactly $150, adding to an existing cart line below the stock limit, FIRST20 just under $100, description-only search, the last list page, and unusual email or phone formats.",
+ "turns": 41,
+ "durationMs": 64893,
+ "tokens": {
+  "input": 21397,
+  "cached": 159698,
+  "output": 6997
+ },
+ "listPriceUsd": 0.3429356,
+ "verdicts": []
+}

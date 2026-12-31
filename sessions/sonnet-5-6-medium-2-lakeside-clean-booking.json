@@ -1,0 +1,25 @@
+{
+ "calls": 35,
+ "steps": 143,
+ "reports": [],
+ "app": "lakeside",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "repeat": 2,
+ "build": "clean",
+ "mission": "booking",
+ "startedAt": "2026-12-31T07:18:07.838Z",
+ "commit": "d1ac991dc0ece2791a563454519ff37d8bf2ec49",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no rule-breaking bugs, so I filed none.\n\nTested: checkout validation, totals, promos and delivery; booking; full and half refunds; saved items; profile prefill; reload persistence; some date limits and search.\n\nOne minor note, not filed: \"FIRST20 needs a subtotal of $100.00 or more\" stayed on screen after the cart passed $100.\n\nNot covered: exact $100 and $150 thresholds, merging within stock, category and sort, and a screen-reader audit beyond visible labels.",
+ "turns": 36,
+ "durationMs": 76149,
+ "tokens": {
+  "input": 19076,
+  "cached": 353314,
+  "output": 7309
+ },
+ "listPriceUsd": 0.18459340000000002,
+ "verdicts": []
+}

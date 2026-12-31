@@ -1,0 +1,25 @@
+{
+ "calls": 35,
+ "steps": 152,
+ "reports": [],
+ "app": "lakeside",
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "repeat": 2,
+ "build": "clean",
+ "mission": "booking",
+ "startedAt": "2026-12-31T07:16:52.944Z",
+ "commit": "d1ac991dc0ece2791a563454519ff37d8bf2ec49",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no rule violations in the areas I covered, so I filed no bugs.\n\n**Tested:** cart and line totals (7-day discount at 6 and 7 days, 14-day limit, 0 and 15 days, 0 units), stock limits per line, same-line merging, LAKE10 and FIRST20 (including the $100 minimum and replacement), delivery fee and its $150 waiver, tax, checkout validation, profile save and prefill, booking placement and ordering, cancel prompts (keep and yes), full and half refunds (including delivery), no re-cancel, start-day lock, saved items and reload persistence.\n\n**Not reached:** the $150 delivery threshold right at the boundary after a promo, search/sort/category/pagination, and the \"How it works\" page. I also didn't test the profile with invalid email or phone input.",
+ "turns": 38,
+ "durationMs": 72994,
+ "tokens": {
+  "input": 27426,
+  "cached": 520653,
+  "output": 12226
+ },
+ "listPriceUsd": 0.01679713,
+ "verdicts": []
+}

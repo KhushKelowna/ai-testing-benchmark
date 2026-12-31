@@ -1,0 +1,25 @@
+{
+ "calls": 32,
+ "steps": 133,
+ "reports": [],
+ "app": "lakeside",
+ "model": "claude-sonnet-5-6",
+ "effort": "low",
+ "repeat": 2,
+ "build": "clean",
+ "mission": "booking",
+ "startedAt": "2026-12-31T07:18:05.239Z",
+ "commit": "d1ac991dc0ece2791a563454519ff37d8bf2ec49",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I filed no bugs; everything I tried matched the rules. I tested checkout validation and totals, promo codes, the free-delivery and FIRST20 limits, booking, full and half refunds, saved items, profile prefill, reloads, and date, length and stock limits. Text typed at checkout stays after a later profile save; I didn't count that as a bug. I didn't test search, sorting or the \"How it works\" page.",
+ "turns": 33,
+ "durationMs": 70724,
+ "tokens": {
+  "input": 20341,
+  "cached": 294049,
+  "output": 7106
+ },
+ "listPriceUsd": 0.1817129,
+ "verdicts": []
+}
