@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 141,
+ "reports": [],
+ "app": "fairshare",
+ "model": "claude-sonnet-5-6",
+ "effort": "max",
+ "repeat": 2,
+ "build": "clean",
+ "mission": "balances",
+ "startedAt": "2026-12-31T07:26:19.463Z",
+ "commit": "256be1f4d56c808429ffdc924f5280791334ad46",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs, so I filed none.\n\n**Tested:** balances, payment limits and deletion, settling up, names and removals, summary totals by month, saving across reloads, one US-dollar rounding case, editing, undo and filters.\n\n**Not tested:** by-shares splits, expense amount and date limits, expense form errors, one-character names.\n\n**One question:** deleting a payment doesn't ask first. I read \"We ask before deleting\" as covering only expenses. If it covers payments too, that's a bug.",
+ "turns": 41,
+ "durationMs": 158366,
+ "tokens": {
+  "input": 32102,
+  "cached": 647593,
+  "output": 20414
+ },
+ "listPriceUsd": 0.3971433,
+ "verdicts": []
+}

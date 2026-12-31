@@ -1,0 +1,25 @@
+{
+ "calls": 35,
+ "steps": 128,
+ "reports": [],
+ "app": "fairshare",
+ "model": "claude-sonnet-5-6",
+ "effort": "low",
+ "repeat": 2,
+ "build": "clean",
+ "mission": "balances",
+ "startedAt": "2026-12-31T07:25:07.956Z",
+ "commit": "256be1f4d56c808429ffdc924f5280791334ad46",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs, so I filed nothing.\n\n**Tested:** balances and payment limits, settle-up (including two creditors), adding and removing people, name checks, July, August and all-month summaries, US dollar and share splits, exact amounts, editing, delete/undo, filters and reload.\n\n**Not tried:** equal splits with leftover cents, half-cent US conversion, share and amount limits, future dates, mismatched exact amounts, same-date ordering, undo after leaving the page, a payment from someone to themselves with money owing.",
+ "turns": 36,
+ "durationMs": 71964,
+ "tokens": {
+  "input": 18515,
+  "cached": 312112,
+  "output": 7493
+ },
+ "listPriceUsd": 0.18008519999999997,
+ "verdicts": []
+}

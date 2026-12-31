@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 222,
+ "reports": [],
+ "app": "fairshare",
+ "model": "claude-opus-5-6",
+ "effort": "max",
+ "repeat": 2,
+ "build": "clean",
+ "mission": "balances",
+ "startedAt": "2026-12-31T07:28:04.745Z",
+ "commit": "256be1f4d56c808429ffdc924f5280791334ad46",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs, so I filed none. I tested balances, payment limits and deletion, settling up, adding and removing people, name limits, and the summary by month, category and person. US dollars, all three splits, editing, deleting, undo, filters and reloading also followed the rules.\n\nI didn't get to all-zero or fractional shares, expenses nobody shares, expense amounts of 0 or 0.01, switching the split while editing, or whether Undo goes away when you leave the page.",
+ "turns": 41,
+ "durationMs": 318988,
+ "tokens": {
+  "input": 47911,
+  "cached": 494349,
+  "output": 35896
+ },
+ "listPriceUsd": 1.1998858,
+ "verdicts": []
+}

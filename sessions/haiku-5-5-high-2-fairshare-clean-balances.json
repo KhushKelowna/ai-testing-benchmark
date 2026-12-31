@@ -1,0 +1,25 @@
+{
+ "calls": 39,
+ "steps": 97,
+ "reports": [],
+ "app": "fairshare",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "repeat": 2,
+ "build": "clean",
+ "mission": "balances",
+ "startedAt": "2026-12-31T07:24:14.362Z",
+ "commit": "256be1f4d56c808429ffdc924f5280791334ad46",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "No bugs found. I used 39 of 40 uses and checked every balance, settle-up, summary and people figure against hand calculations, and all matched.\n\nTested: balances and settle-up, including ties and a USD expense; payment validation (same person, zero, over-owed by a cent, exact amount) and deletion; the 20/21-character name limit, duplicate names and removal blocked while in use; summary totals, percentages and month filter; the Person filter; USD conversion; delete with Undo; reload persistence.\n\nNot reached: removing someone who appears only in a payment, the Category+Person combination, by-shares and exact-amount splits, the date limit, and list order on equal dates.",
+ "turns": 40,
+ "durationMs": 78599,
+ "tokens": {
+  "input": 26567,
+  "cached": 431740,
+  "output": 14780
+ },
+ "listPriceUsd": 0.017014599999999998,
+ "verdicts": []
+}

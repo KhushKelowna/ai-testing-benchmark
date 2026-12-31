@@ -1,0 +1,25 @@
+{
+ "calls": 36,
+ "steps": 106,
+ "reports": [],
+ "app": "fairshare",
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "repeat": 2,
+ "build": "clean",
+ "mission": "balances",
+ "startedAt": "2026-12-31T07:24:14.361Z",
+ "commit": "256be1f4d56c808429ffdc924f5280791334ad46",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "No bugs filed. I started over and tested the balances, payments, settle-up, people and summary in about 36 uses, and found nothing that breaks the rules.\n\nWhat I checked: balances against hand-worked figures (they sum to zero), payment limits (over the amount owed, same person, 0.001, 0.01, exact amount), payment deletion and reload persistence, settle-up order and amounts, name validation (duplicates ignoring case and spaces, 21 characters, 20 characters), blocked removal of people with expenses or payments, the summary totals and percentages for all months and for July and August, and the person and category filters. I also checked a US-dollar expense and a three-way equal split.\n\nNot covered: the Undo and delete-expense flows, the expense edit flow, the by-shares and exact-amount split types, and the \"How it works\" page. I also noted that a payment to someone who is owed nothing leaves them owing, which follows from the balance formula, so I did not file it.",
+ "turns": 37,
+ "durationMs": 61637,
+ "tokens": {
+  "input": 23744,
+  "cached": 338283,
+  "output": 11478
+ },
+ "listPriceUsd": 0.01386563,
+ "verdicts": []
+}
