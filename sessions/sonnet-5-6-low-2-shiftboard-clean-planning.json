@@ -1,0 +1,25 @@
+{
+ "calls": 35,
+ "steps": 131,
+ "reports": [],
+ "app": "shiftboard",
+ "model": "claude-sonnet-5-6",
+ "effort": "low",
+ "repeat": 2,
+ "build": "clean",
+ "mission": "planning",
+ "startedAt": "2026-12-31T07:34:35.369Z",
+ "commit": "71360e6f99446ae26daa295544ee00e95d1b2988",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs, so I filed none.\n\n**Tested:** time off (day counts, balance limit, overlaps, cancelling), publishing and changed status, copying (days off, overnight clashes, role filter), personal pages (drafts hidden), swaps (day off, overlap, withdrawal on edit or removal, successful accept), and this week's hours.\n\n**Not tried:** swap acceptance in a draft week, adding a new shift on a day off (only editing into one), and overtime pay.",
+ "turns": 36,
+ "durationMs": 71077,
+ "tokens": {
+  "input": 28083,
+  "cached": 369536,
+  "output": 7933
+ },
+ "listPriceUsd": 0.2285116,
+ "verdicts": []
+}

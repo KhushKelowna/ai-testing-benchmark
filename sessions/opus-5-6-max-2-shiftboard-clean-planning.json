@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 269,
+ "reports": [],
+ "app": "shiftboard",
+ "model": "claude-opus-5-6",
+ "effort": "max",
+ "repeat": 2,
+ "build": "clean",
+ "mission": "planning",
+ "startedAt": "2026-12-31T07:38:23.295Z",
+ "commit": "71360e6f99446ae26daa295544ee00e95d1b2988",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs and filed none, using all 40 uses.\n\n**Tested, all matching the rules:**\n- **Time off:** limits, overlaps, cancelling\n- **Publishing:** status after every kind of change\n- **Copying:** days off, overnight clashes, repeat copies\n- **Personal pages:** Mia's and Noor's\n- **Swaps:** offering, re-offering, accepting, declining, refusals\n- **Also:** adding, editing, shift lengths, role filter, pay, reloading\n\n**Not reached:** Omar's and Pia's pages, \"How it works\", swaps in draft weeks, time off booked after an offer, blank dates, identical start and end times.",
+ "turns": 41,
+ "durationMs": 439698,
+ "tokens": {
+  "input": 79996,
+  "cached": 845461,
+  "output": 50716
+ },
+ "listPriceUsd": 1.8231722000000001,
+ "verdicts": []
+}

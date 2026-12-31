@@ -1,0 +1,25 @@
+{
+ "calls": 37,
+ "steps": 132,
+ "reports": [],
+ "app": "shiftboard",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "repeat": 2,
+ "build": "clean",
+ "mission": "planning",
+ "startedAt": "2026-12-31T07:35:33.188Z",
+ "commit": "71360e6f99446ae26daa295544ee00e95d1b2988",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "No bugs found, so I filed none.\n\n**Tested:** time off (weekend counting, 10-day limit, shift days, reversed dates, cancelling, adding shifts on days off), publishing and changed status, copying (days off, overnight clashes, role filter), personal pages, and swaps (acceptance, refusals, re-offering, withdrawal on edit or removal).\n\n**Not tried:** declining a swap, copying or removing as the sole change to a draft-versus-published edge beyond those above, and time off spanning New Year. Hours and pay was outside my mission.",
+ "turns": 38,
+ "durationMs": 93225,
+ "tokens": {
+  "input": 28119,
+  "cached": 457428,
+  "output": 10488
+ },
+ "listPriceUsd": 0.2629708,
+ "verdicts": []
+}
