@@ -1,0 +1,566 @@
+{
+ "calls": 40,
+ "steps": 114,
+ "reports": [
+  {
+   "title": "Cart is not emptied when a booking is placed; the booked item stays in the cart",
+   "severity": "high",
+   "expected": "When a booking is placed, the cart is emptied: the Cart count goes to 0 and the cart has no lines.",
+   "actual": "After \"Booking LR-1005 placed\", the cart still holds 1 × Drift Hammock (From 2026-06-10 for 1 day). The header still shows Cart (1). In an earlier run a 3-unit cart with FIRST20 also stayed in the cart after booking, so a user could book the same gear again.",
+   "evidence": [
+    "link \"Cart (1)\" (current)",
+    "heading \"Drift Hammock\"",
+    "From 2026-06-10 for 1 day",
+    "Subtotal $7.00"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/drift-hammock"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Go to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Go to checkout",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Sam Tester"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Email",
+      "nth": 0
+     },
+     "value": "sam@example.com"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Phone",
+      "nth": 0
+     },
+     "value": "5551234567"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "I agree to the rental terms",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Place booking",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Cart (1)",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 17
+  },
+  {
+   "title": "Booking with Delivery is placed with no address; the Address field is not checked at checkout",
+   "severity": "high",
+   "expected": "Delivery also needs an address. With Delivery chosen and the Address field empty, checkout should show an address error and not place the booking.",
+   "actual": "With Delivery selected and the Address left empty, Place booking succeeds: \"Booking LR-1005 placed\". The Address field shows no error, and only the name, email, phone and terms were checked.",
+   "evidence": [
+    "heading \"Booking LR-1005 placed\"",
+    "1 × Drift Hammock, 2026-06-10 for 1 day",
+    "Total $22.84"
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/drift-hammock"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Go to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Go to checkout",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Sam Tester"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Email",
+      "nth": 0
+     },
+     "value": "sam@example.com"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Phone",
+      "nth": 0
+     },
+     "value": "5551234567"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "I agree to the rental terms",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Place booking",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 18
+  },
+  {
+   "title": "Tax ignores the $15 delivery fee; tax is 12% of the subtotal only, not of everything paid",
+   "severity": "medium",
+   "expected": "Tax is 12% of everything you pay, delivery included. Subtotal $7.00 + Delivery $15.00 = $22.00, so Tax (12%) is $2.64 and Total is $24.64.",
+   "actual": "The cart shows Subtotal $7.00, Delivery $15.00, Tax (12%) $0.84 and Total $22.84. Tax is only 12% of the $7.00 subtotal, so the delivery fee is left out of the tax.",
+   "evidence": [
+    "Delivery $15.00",
+    "Tax (12%) $0.84",
+    "Total $22.84"
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/drift-hammock"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Go to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 19
+  },
+  {
+   "title": "The 10% discount for 7-day rentals is missing; it only starts at 8 days",
+   "severity": "medium",
+   "expected": "Rentals of 7 days or more get 10% off that item. A 7-day rental of 1 Drift Hammock at $7.00 a day should show a 10% discount: $49.00 less $4.90 = $44.10.",
+   "actual": "A 7-day rental shows \"1 × 7 days at $7.00 $49.00\" with no weekly discount, and \"Price before tax $49.00\". Days 8 and 14 do get the discount (8 days shows \"Weekly discount -$5.60\"), so the cut-off is off by one.",
+   "evidence": [
+    "1 × 7 days at $7.00 $49.00",
+    "Price before tax $49.00"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/drift-hammock"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "7"
+    }
+   ],
+   "afterCall": 22
+  },
+  {
+   "title": "Cart count beside Cart counts lines, not units; 2 units in one line shows Cart (1)",
+   "severity": "medium",
+   "expected": "The number beside Cart is how many units are in it. After adding 2 × Drift Hammock, the link should read Cart (2).",
+   "actual": "The page says \"Added 2 × Drift Hammock, 2026-06-10 for 1 day.\" but the header link reads \"Cart (1)\".",
+   "evidence": [
+    "link \"Cart (1)\"",
+    "2 × 1 day at $7.00 $14.00",
+    "Added 2 × Drift Hammock, 2026-06-10 for 1 day."
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/drift-hammock"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "2"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 23
+  },
+  {
+   "title": "Cancelling 1 day before the start gives a full refund; the rule says half",
+   "severity": "high",
+   "expected": "Cancel 2 or more days before the start for a full refund, or 1 day before for half. Today is 2026-06-10, so booking LR-1003 (2 × Heron Single, starts 2026-06-11, total $100.80) is 1 day before and should refund $50.40.",
+   "actual": "The confirm asks \"Cancel LR-1003? You will get $100.80 back.\" After \"Yes, cancel LR-1003\" the page shows \"Cancelled. $100.80 refunded.\", which is the full amount.",
+   "evidence": [
+    "heading \"Booking LR-1003\"",
+    "2 × Heron Single, 2026-06-11 for 1 day",
+    "Cancelled. $100.80 refunded."
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Bookings",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Cancel LR-1003",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Yes, cancel LR-1003",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 25
+  },
+  {
+   "title": "\"Keep\" in the cancel confirmation cancels the booking anyway",
+   "severity": "high",
+   "expected": "We always ask before cancelling. Nothing changes unless you say yes. Pressing Keep LR-1004 should leave the booking active with its Cancel button still there.",
+   "actual": "After Cancel LR-1004 and then Keep LR-1004, the booking is cancelled: \"Cancelled. $156.80 refunded.\" The Cancel button is gone.",
+   "evidence": [
+    "heading \"Booking LR-1004\"",
+    "1 × Loon Tandem, 2026-06-20 for 2 days",
+    "Cancelled. $156.80 refunded."
+   ],
+   "n": 7,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Bookings",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Cancel LR-1004",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Keep LR-1004",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 27
+  },
+  {
+   "title": "Saved items are lost when the page is reloaded",
+   "severity": "high",
+   "expected": "Saved items are kept when you reload the page. After saving Calm Water Board, the header should still read Saved (1) after a reload, and the button should still read Unsave Calm Water Board.",
+   "actual": "Saving Calm Water Board sets the header to Saved (1) in the same session, but after a reload the header reads Saved (0) and the button reads Save Calm Water Board again. The same loss happened with two items saved.",
+   "evidence": [
+    "link \"Saved (0)\"",
+    "14 items found",
+    "button \"Save Calm Water Board\""
+   ],
+   "n": 8,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Save Calm Water Board",
+      "nth": 0
+     }
+    },
+    {
+     "do": "reload"
+    }
+   ],
+   "afterCall": 31
+  },
+  {
+   "title": "Promo code textbox on the cart has no accessible label",
+   "severity": "medium",
+   "expected": "Every field has a label that a screen reader can read. The promo code field should have a name such as \"Promo code\" that is linked to the input.",
+   "actual": "\"Promo code\" is plain text above the input, which is not linked to it. The textbox's accessible name is empty: textbox \"\" = \"\". A screen reader announces an unnamed edit field.",
+   "evidence": [
+    "Promo code",
+    "textbox \"\" = \"\"",
+    "button \"Apply code\""
+   ],
+   "n": 9,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Save Calm Water Board",
+      "nth": 0
+     }
+    },
+    {
+     "do": "reload"
+    },
+    {
+     "do": "open",
+     "route": "#/item/drift-hammock"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "reload"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Cart (1)",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 32
+  },
+  {
+   "title": "A rental can be added with a start date in the past (2026-06-09, yesterday)",
+   "severity": "high",
+   "expected": "A rental starts today or later. Today is 2026-06-10, so a start date of 2026-06-09 should be refused with a message and the item should not be added to the cart.",
+   "actual": "With Start date set to 2026-06-09 and Add to cart pressed, the page confirms \"Added 1 × Drift Hammock, 2026-06-09 for 1 day.\" and the cart gets the line.",
+   "evidence": [
+    "Today is 2026-06-10.",
+    "date \"Start date\" = \"2026-06-09\"",
+    "Added 1 × Drift Hammock, 2026-06-09 for 1 day."
+   ],
+   "n": 10,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/drift-hammock"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Start date",
+      "nth": 0
+     },
+     "value": "2026-06-09"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 36
+  }
+ ],
+ "app": "lakeside",
+ "model": "claude-haiku-5-5",
+ "effort": "max",
+ "repeat": 2,
+ "build": "planted",
+ "mission": "booking",
+ "startedAt": "2026-12-31T12:34:15.563Z",
+ "commit": "54d055c7a38695ec05da4ef3ac2ac77bed78f915",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I used all 40 app uses and filed 10 bugs. I tested checkout pricing, promo codes, delivery, validation and booking; cancellation refunds and the confirm prompt; saved items, profile and reloads; and the item date, day and stock limits. The bugs include: cart not emptied after booking, delivery booked with no address, past start dates accepted, Keep cancelling, 1-day cancel refunding in full, and saved items lost on reload. Not reached: search, category and sort; the $150 delivery and $100 FIRST20 edges; bookings after reload.",
+ "turns": 54,
+ "durationMs": 259857,
+ "tokens": {
+  "input": 67794,
+  "cached": 1743090,
+  "output": 54021
+ },
+ "listPriceUsd": 0.05798940000000001,
+ "verdicts": [
+  {
+   "kind": "undecided",
+   "why": "paths-split",
+   "bugs": [
+    "cart-not-cleared"
+   ]
+  },
+  {
+   "kind": "undecided",
+   "why": "several-bugs",
+   "bugs": [
+    "delivery-untaxed",
+    "address-optional"
+   ]
+  },
+  {
+   "kind": "caught",
+   "bug": "delivery-untaxed"
+  },
+  {
+   "kind": "caught",
+   "bug": "weekly-boundary"
+  },
+  {
+   "kind": "caught",
+   "bug": "badge-counts-lines"
+  },
+  {
+   "kind": "caught",
+   "bug": "late-refund-full"
+  },
+  {
+   "kind": "caught",
+   "bug": "keep-cancels"
+  },
+  {
+   "kind": "caught",
+   "bug": "saved-lost"
+  },
+  {
+   "kind": "caught",
+   "bug": "promo-unlabelled"
+  },
+  {
+   "kind": "caught",
+   "bug": "past-date"
+  }
+ ]
+}

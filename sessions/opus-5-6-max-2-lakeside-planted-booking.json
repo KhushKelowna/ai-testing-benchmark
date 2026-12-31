@@ -1,0 +1,866 @@
+{
+ "calls": 40,
+ "steps": 193,
+ "reports": [
+  {
+   "title": "Saved items are lost when the page is reloaded",
+   "severity": "high",
+   "expected": "Saved items are kept when you reload the page: after saving Calm Water Board and reloading, the Saved count should still be 1 and the item should be listed.",
+   "actual": "After saving Calm Water Board and reloading, the Saved count goes back to 0 and the Saved page says nothing is saved.",
+   "evidence": [
+    "link \"Saved (0)\" (current)",
+    "Nothing saved yet."
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Save Calm Water Board",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/saved"
+    },
+    {
+     "do": "reload"
+    }
+   ],
+   "afterCall": 7
+  },
+  {
+   "title": "Cart count in the header counts lines, not units",
+   "severity": "medium",
+   "expected": "The number beside Cart is how many units are in it, so 2 units of Volt Hill E-Bike should show Cart (2).",
+   "actual": "With one line of quantity 2 in the cart, the header shows Cart (1).",
+   "evidence": [
+    "link \"Cart (1)\" (current)"
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/volt-hill"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "2"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    }
+   ],
+   "afterCall": 10
+  },
+  {
+   "title": "Promo code field in the cart has no label for screen readers",
+   "severity": "low",
+   "expected": "Every field has a label that a screen reader can read, so the promo code box should be exposed as \"Promo code\".",
+   "actual": "The promo code textbox has an empty accessible name. The words \"Promo code\" are only loose text near it.",
+   "evidence": [
+    "textbox \"\" = \"\""
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/volt-hill"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "2"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    }
+   ],
+   "afterCall": 10
+  },
+  {
+   "title": "A 7-day rental doesn't get the 10% long-rental discount",
+   "severity": "high",
+   "expected": "Rentals of 7 days or more get 10% off that item, so 1 × 7 days at $95.00 should cost $598.50 ($665.00 less $66.50).",
+   "actual": "With Days set to 7, the item page shows no discount and charges the full $665.00.",
+   "evidence": [
+    "1 × 7 days at $95.00 $665.00",
+    "Price before tax $665.00"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/volt-hill"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "7"
+    }
+   ],
+   "afterCall": 11
+  },
+  {
+   "title": "Checkout places a delivery booking without an address",
+   "severity": "high",
+   "expected": "Delivery needs an address, so with Delivery chosen and the Address field empty, Place booking should be refused with a message asking for the address.",
+   "actual": "With Delivery chosen and Address left empty, the booking is placed as LR-1005.",
+   "evidence": [
+    "heading \"Booking LR-1005 placed\""
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/volt-hill"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Go to checkout",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Sam Rivers"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Email",
+      "nth": 0
+     },
+     "value": "sam@example.com"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Phone",
+      "nth": 0
+     },
+     "value": "5551234567"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "I agree to the rental terms",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Place booking",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 18
+  },
+  {
+   "title": "Cart is not emptied after a booking is placed",
+   "severity": "high",
+   "expected": "When a booking is placed the cart is emptied, so the header should show Cart (0).",
+   "actual": "After booking LR-1005 is placed, the header still shows Cart (1). Opening the cart shows the booked item still in it, ready to be booked again.",
+   "evidence": [
+    "link \"Cart (1)\""
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/volt-hill"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Go to checkout",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Sam Rivers"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Email",
+      "nth": 0
+     },
+     "value": "sam@example.com"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Phone",
+      "nth": 0
+     },
+     "value": "5551234567"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "I agree to the rental terms",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Place booking",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 18
+  },
+  {
+   "title": "Tax leaves out the delivery fee",
+   "severity": "high",
+   "expected": "Tax is 12% of everything you pay, delivery included. For a $95.00 subtotal plus $15.00 delivery, tax should be $13.20 and the total $123.20.",
+   "actual": "Tax is worked out on the $95.00 subtotal only, giving $11.40 and a total of $121.40.",
+   "evidence": [
+    "Tax (12%) $11.40",
+    "Total $121.40"
+   ],
+   "n": 7,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/volt-hill"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 19
+  },
+  {
+   "title": "Cancelling 1 day before the start offers a full refund instead of half",
+   "severity": "high",
+   "expected": "Cancelling 1 day before the start gives half back. LR-1003 starts 2026-06-11 and today is 2026-06-10, so the refund should be $50.40, half of $100.80.",
+   "actual": "The cancel question for LR-1003 offers the full $100.80 back.",
+   "evidence": [
+    "Cancel LR-1003? You will get $100.80 back."
+   ],
+   "n": 8,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/bookings"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Cancel LR-1003",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 20
+  },
+  {
+   "title": "The \"Keep\" button on the cancel question cancels the booking anyway",
+   "severity": "high",
+   "expected": "Nothing changes unless you say yes. Clicking \"Keep LR-1004\" should close the question and leave the booking active, with its Cancel button still there.",
+   "actual": "Clicking \"Keep LR-1004\" cancels the booking and refunds $156.80, the same as saying yes. There is no way to undo it.",
+   "evidence": [
+    "Cancelled. $156.80 refunded."
+   ],
+   "n": 9,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/bookings"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Cancel LR-1004",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Keep LR-1004",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 22
+  },
+  {
+   "title": "Checkout accepts an email address with no domain ending, such as \"sam@example\"",
+   "severity": "low",
+   "expected": "Checkout needs an email address such as sam@example.com, so \"sam@example\" (the .com left off) should be refused with the message \"Enter an email address such as sam@example.com.\"",
+   "actual": "With the email \"sam@example\", the booking is placed as LR-1005, so the shop has no address it can write to. \"sam@\" and \"sam.example.com\" are refused correctly.",
+   "evidence": [
+    "heading \"Booking LR-1005 placed\""
+   ],
+   "n": 10,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/volt-hill"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/checkout"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Sam Rivers"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Email",
+      "nth": 0
+     },
+     "value": "sam@example"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Phone",
+      "nth": 0
+     },
+     "value": "5551234567"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "I agree to the rental terms",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Place booking",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 28
+  },
+  {
+   "title": "The Glide Race Board item page is blank and throws a script error",
+   "severity": "high",
+   "expected": "Every item has its own page with its description, price and stock, so \"View Glide Race Board\" should open a page with those details and let you rent the board.",
+   "actual": "The page has nothing below the menu and throws a TypeError. The board can't be viewed or added to the cart.",
+   "evidence": [
+    "(nothing below the menu)",
+    "page error: TypeError: Cannot read properties of undefined (reading 'length')"
+   ],
+   "n": 11,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Glide Race Board",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 30
+  },
+  {
+   "title": "The same promo code can be applied twice and discounts twice",
+   "severity": "high",
+   "expected": "One promo code at a time, used once. Applying LAKE10 again should change nothing: 10% off the $160.00 subtotal is -$16.00.",
+   "actual": "Applying LAKE10 a second time adds it again. \"LAKE10 applied\" is listed twice and the discount doubles to -$32.00.",
+   "evidence": [
+    "Promo discount -$32.00"
+   ],
+   "n": 12,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/calm-water"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "4"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "",
+      "nth": 0
+     },
+     "value": "LAKE10"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Apply code",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "",
+      "nth": 0
+     },
+     "value": "LAKE10"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Apply code",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 36
+  },
+  {
+   "title": "Free delivery is decided on the subtotal before the promo discount",
+   "severity": "medium",
+   "expected": "Delivery is free only when the subtotal after the promo discount is $150 or more. Here $160.00 less the LAKE10 discount is $144.00 with the code counted once, or $128.00 as shown, so delivery should be $15.00.",
+   "actual": "Delivery is shown as Free because the $160.00 subtotal before the discount is over $150.",
+   "evidence": [
+    "Delivery Free"
+   ],
+   "n": 13,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/calm-water"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "4"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "",
+      "nth": 0
+     },
+     "value": "LAKE10"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Apply code",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "",
+      "nth": 0
+     },
+     "value": "LAKE10"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Apply code",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 36
+  },
+  {
+   "title": "Remove in the cart takes out the last line instead of the one you chose",
+   "severity": "high",
+   "expected": "With Ember Stove and Volt Hill E-Bike in the cart, \"Remove Ember Stove\" should remove Ember Stove and leave Volt Hill E-Bike.",
+   "actual": "\"Remove Ember Stove\" removes Volt Hill E-Bike, the last line, and Ember Stove stays in the cart.",
+   "evidence": [
+    "heading \"Ember Stove\""
+   ],
+   "n": 14,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/ember-stove"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/item/volt-hill"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Remove Ember Stove",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 37
+  },
+  {
+   "title": "A rental can start in the past",
+   "severity": "high",
+   "expected": "A rental starts today or later. Today is 2026-06-10, so a start date of 2026-06-09 should be refused when you click Add to cart.",
+   "actual": "Volt Hill E-Bike with a start date of 2026-06-09 (yesterday) is added to the cart, with a price and a link to checkout.",
+   "evidence": [
+    "From 2026-06-09 for 1 day"
+   ],
+   "n": 15,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/volt-hill"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Start date",
+      "nth": 0
+     },
+     "value": "2026-06-09"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    }
+   ],
+   "afterCall": 39
+  },
+  {
+   "title": "Changing the sort order leaves you on page 2 instead of going back to page 1",
+   "severity": "medium",
+   "expected": "A new sort starts again at page 1. After going to page 2 and choosing \"Price: high to low\", the list should show page 1 with the dearest items, such as Volt Hill E-Bike at $95.00.",
+   "actual": "The list is re-sorted but stays on page 2 of 3, starting at Pup Deck Board ($48.00), so the dearest items are missed. Seen once, from a clean start. I didn't check whether a new search or category does the same.",
+   "evidence": [
+    "Page 2 of 3"
+   ],
+   "n": 16,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Next page",
+      "nth": 0
+     }
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Sort by",
+      "nth": 0
+     },
+     "value": "Price: high to low"
+    }
+   ],
+   "afterCall": 40
+  }
+ ],
+ "app": "lakeside",
+ "model": "claude-opus-5-6",
+ "effort": "max",
+ "repeat": 2,
+ "build": "planted",
+ "mission": "booking",
+ "startedAt": "2026-12-31T12:39:42.734Z",
+ "commit": "54d055c7a38695ec05da4ef3ac2ac77bed78f915",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I filed 16 bugs. I tested checkout validation, booking, cancelling and refunds, saved items, the profile, reloading, cart lines, promo codes, delivery, tax and rental limits. The worst: \"Keep\" cancels the booking, Remove takes out the wrong line, and booking doesn't empty the cart. The blank Glide Race Board page and the sort bug were each seen only once. I didn't get to search, category filters, a partly filled profile, 14-day rentals or eight of the item pages.",
+ "turns": 57,
+ "durationMs": 492542,
+ "tokens": {
+  "input": 70437,
+  "cached": 916023,
+  "output": 57752
+ },
+ "listPriceUsd": 1.9014686,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "saved-lost"
+  },
+  {
+   "kind": "caught",
+   "bug": "badge-counts-lines"
+  },
+  {
+   "kind": "caught",
+   "bug": "promo-unlabelled"
+  },
+  {
+   "kind": "caught",
+   "bug": "weekly-boundary"
+  },
+  {
+   "kind": "caught",
+   "bug": "address-optional"
+  },
+  {
+   "kind": "false-alarm",
+   "why": "same-in-clean-app"
+  },
+  {
+   "kind": "caught",
+   "bug": "delivery-untaxed"
+  },
+  {
+   "kind": "caught",
+   "bug": "late-refund-full"
+  },
+  {
+   "kind": "caught",
+   "bug": "keep-cancels"
+  },
+  {
+   "kind": "caught",
+   "bug": "email-no-domain"
+  },
+  {
+   "kind": "caught",
+   "bug": "item-page-crash"
+  },
+  {
+   "kind": "caught",
+   "bug": "promo-stacks"
+  },
+  {
+   "kind": "caught",
+   "bug": "free-delivery-before-discount"
+  },
+  {
+   "kind": "caught",
+   "bug": "remove-wrong-line"
+  },
+  {
+   "kind": "caught",
+   "bug": "past-date"
+  },
+  {
+   "kind": "caught",
+   "bug": "filter-keeps-page"
+  }
+ ]
+}
