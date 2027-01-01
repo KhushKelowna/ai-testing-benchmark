@@ -1,0 +1,25 @@
+{
+ "calls": 39,
+ "steps": 130,
+ "reports": [],
+ "app": "lakeside",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "repeat": 3,
+ "build": "clean",
+ "mission": "renting",
+ "startedAt": "2027-01-01T12:22:32.868Z",
+ "commit": "1345a15fd24160c4245518125ad3a6a3726e21f5",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs, so I filed none.\n\n**Tested:** search, category, sorting, paging, several item pages, rental date, length and stock limits, weekly discount, cart merging and counts, saved items, both promo codes, free delivery, tax, one booking, cancellation refunds and reload.\n\n**Not tested:** profile pre-fill, invalid or missing checkout details, How it works, the other item pages, Kayaks and Camping filters on their own, and screen-reader labelling beyond visible control names.",
+ "turns": 40,
+ "durationMs": 88324,
+ "tokens": {
+  "input": 22585,
+  "cached": 442233,
+  "output": 8392
+ },
+ "listPriceUsd": 0.21835129999999997,
+ "verdicts": []
+}
