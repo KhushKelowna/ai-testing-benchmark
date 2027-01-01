@@ -1,0 +1,25 @@
+{
+ "calls": 39,
+ "steps": 120,
+ "reports": [],
+ "app": "fairshare",
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "repeat": 3,
+ "build": "clean",
+ "mission": "expenses",
+ "startedAt": "2027-01-01T12:28:34.693Z",
+ "commit": "1bcb059b967cac6300a0173550fc076f3261636d",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "Summary: I tested the expense list (sort order, totals, category and person filters), adding expenses in Canadian and US dollars, all three split modes (equal, by shares, exact amounts) including cent leftovers and half-cent rounding, validation limits, editing, delete with confirm/keep, and undo. Also checked duplicate-name and remove-in-use rules on People. Every result matched the rules, so I filed no bugs. Not covered: balances, settle-up, payments, summary, and reload persistence, because I ran out of the 40-use budget.",
+ "turns": 40,
+ "durationMs": 61011,
+ "tokens": {
+  "input": 27363,
+  "cached": 554981,
+  "output": 10336
+ },
+ "listPriceUsd": 0.016183209999999996,
+ "verdicts": []
+}

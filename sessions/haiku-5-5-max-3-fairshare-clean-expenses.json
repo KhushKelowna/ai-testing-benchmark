@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 208,
+ "reports": [],
+ "app": "fairshare",
+ "model": "claude-haiku-5-5",
+ "effort": "max",
+ "repeat": 3,
+ "build": "clean",
+ "mission": "expenses",
+ "startedAt": "2027-01-01T12:28:34.699Z",
+ "commit": "1bcb059b967cac6300a0173550fc076f3261636d",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "All 40 uses are spent, and I confirmed no bugs. Tested: adding (amount, date, description, share and exact-sum validation; US$ conversion), all three splits with leftover cents, list order, filters, editing, delete/keep/undo, balances, settling, payments, summary and month filter, names, removal, reload. Not reached: payment deletion, equal split with no sharers (my last try left a fifth person ticked), exact split after a category edit, 1-cent exact tolerance, edit-date validation, undo after two deletes, the \"How it works\" link.",
+ "turns": 41,
+ "durationMs": 483866,
+ "tokens": {
+  "input": 114454,
+  "cached": 1726294,
+  "output": 109117
+ },
+ "listPriceUsd": 0.16174996,
+ "verdicts": []
+}

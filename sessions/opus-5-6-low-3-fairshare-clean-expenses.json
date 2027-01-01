@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 148,
+ "reports": [],
+ "app": "fairshare",
+ "model": "claude-opus-5-6",
+ "effort": "low",
+ "repeat": 3,
+ "build": "clean",
+ "mission": "expenses",
+ "startedAt": "2027-01-01T12:31:12.387Z",
+ "commit": "1bcb059b967cac6300a0173550fc076f3261636d",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs and filed none.\n\n**Tested:**\n- List order, totals and filters\n- Adding expenses, including amount, date and share limits\n- US dollar conversion\n- All three splits and leftover cents\n- Editing, deleting and undo\n- Whether changes survive a reload\n\nI worked out the balances, all-months summary and settle-up amounts myself, and they matched.\n\n**Not tested:**\n- Blank descriptions or dates\n- Decimal or negative entries\n- \"Keep\"\n- Undo expiring after leaving the page\n- Recording or deleting payments\n- People page\n- Single-month summaries",
+ "turns": 41,
+ "durationMs": 60353,
+ "tokens": {
+  "input": 20676,
+  "cached": 98614,
+  "output": 6903
+ },
+ "listPriceUsd": 0.32311080000000003,
+ "verdicts": []
+}
