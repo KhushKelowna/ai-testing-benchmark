@@ -1,0 +1,326 @@
+{
+ "calls": 40,
+ "steps": 134,
+ "reports": [
+  {
+   "title": "Settle up ignores recorded payments",
+   "severity": "high",
+   "expected": "Settle up starts from the balances. Dev owes $2.61 on Balances (after the $10.00 payment to Ana), so it should say Dev pays Ana $2.61.",
+   "actual": "It says Dev pays Ana $12.61, as if the $10.00 payment had not been made. The suggestions total $136.08 while Ana is owed $126.08.",
+   "evidence": [
+    "Dev pays Ana $12.61"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/balances"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Settle up",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 13
+  },
+  {
+   "title": "Summary for one month takes percentages of the all-months total",
+   "severity": "medium",
+   "expected": "Percentages are of the spending shown. Lodging is all of the $240.00 spent in 2026-07, so 100%.",
+   "actual": "Lodging shows 50%, which is $240.00 of the all-months total $480.65.",
+   "evidence": [
+    "Lodging: $240.00, 50%"
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/summary"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Month",
+      "nth": 0
+     },
+     "value": "2026-07"
+    }
+   ],
+   "afterCall": 14
+  },
+  {
+   "title": "People: a name differing only in capitals is accepted as a second person",
+   "severity": "medium",
+   "expected": "No two people have the same name whatever the capitals, so \"ana\" is refused because Ana is in the group.",
+   "actual": "\"ana\" is added next to \"Ana\".",
+   "evidence": [
+    "ana added.",
+    "heading \"ana\""
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "ana"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 22
+  },
+  {
+   "title": "People: someone who paid an expense without sharing it can be removed",
+   "severity": "high",
+   "expected": "Eve paid the expense Wine, so removing her is refused, with \"Eve is in an expense or a payment.\"",
+   "actual": "Eve is removed although she paid Wine and is still owed $200.00 for it.",
+   "evidence": [
+    "Eve removed."
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Eve"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Wine"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "200"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Paid by",
+      "nth": 0
+     },
+     "value": "Eve"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "Eve shares it",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/settle"
+    },
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Remove Eve",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 30
+  },
+  {
+   "title": "Expenses: choosing a person leaves out expenses they paid but don't share",
+   "severity": "medium",
+   "expected": "Choosing Dev shows every expense Dev paid or shares, including Canoe rental ($75.00, paid by Dev): 4 expenses, total $419.45.",
+   "actual": "Canoe rental is missing. The list shows 3 expenses, total $344.45.",
+   "evidence": [
+    "3 expenses",
+    "Total $344.45"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Dev"
+    }
+   ],
+   "afterCall": 35
+  },
+  {
+   "title": "Summary for one month leaves out an expense on the last day of the month",
+   "severity": "high",
+   "expected": "The summary covers the whole month. A $100.00 expense dated 2026-06-30 should give $100.00 spent in 2026-06 (Food $100.00, 100%) and $25.00 for each person.",
+   "actual": "2026-06 is offered as a month, but it shows $0.00 spent, no categories and $0.00 for everyone.",
+   "evidence": [
+    "The group spent $0.00"
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Tent"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "100"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Date",
+      "nth": 0
+     },
+     "value": "2026-06-30"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/summary"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Month",
+      "nth": 0
+     },
+     "value": "2026-06"
+    }
+   ],
+   "afterCall": 40
+  }
+ ],
+ "app": "fairshare",
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "repeat": 2,
+ "build": "planted",
+ "mission": "balances",
+ "startedAt": "2027-01-01T07:20:08.467Z",
+ "commit": "f1eb57308cd6f607fbd6ac78820976c3ff528ae4",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I tested balances, payments, settling up, people and the summary, and filed six bugs.\n\nI saw two more once each but ran out of uses to repeat and file them:\n- **Undo:** deleting Gas and undoing it changed its category from Travel to Other.\n- **By shares:** $100.00 split 0/1/2/4 gave Ana, with 0 shares, the leftover cent.\n\nNot tested: saving edits, exact-amount checks, amount and date limits, category filtering, list order on the same date, and removing someone who only shares an expense.",
+ "turns": 47,
+ "durationMs": 71273,
+ "tokens": {
+  "input": 20149,
+  "cached": 147424,
+  "output": 8471
+ },
+ "listPriceUsd": 0.3599928,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "settle-skips-payments"
+  },
+  {
+   "kind": "caught",
+   "bug": "percent-of-everything"
+  },
+  {
+   "kind": "caught",
+   "bug": "name-twice-case"
+  },
+  {
+   "kind": "caught",
+   "bug": "payer-removable"
+  },
+  {
+   "kind": "caught",
+   "bug": "person-filter-payer"
+  },
+  {
+   "kind": "caught",
+   "bug": "month-last-day"
+  }
+ ]
+}

@@ -1,0 +1,175 @@
+{
+ "calls": 29,
+ "steps": 82,
+ "reports": [
+  {
+   "title": "Settle up ignores recorded payments; asks Dev to pay $12.61 though Dev owes $2.61",
+   "severity": "high",
+   "expected": "Settle up starts from the current balances, which include the recorded payment. After Dev paid Ana $10.00, Dev owes $2.61, so the plan should be Ben pays Ana $66.46, Cleo pays Ana $57.01, Dev pays Ana $2.61.",
+   "actual": "Settle up still plans Dev paying Ana $12.61, the balance from before the $10.00 payment. Paying the plan would overpay Ana by $10.00.",
+   "evidence": [
+    "Settle up",
+    "Ben pays Ana $66.46",
+    "Cleo pays Ana $57.01",
+    "Dev pays Ana $12.61"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Settle up",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/balances"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "From",
+      "nth": 0
+     },
+     "value": "Dev"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "To",
+      "nth": 0
+     },
+     "value": "Ana"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount paid",
+      "nth": 0
+     },
+     "value": "10.00"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Record payment",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Settle up",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 9
+  },
+  {
+   "title": "People: a name differing only by capitals and surrounding spaces is added as a duplicate of Ana",
+   "severity": "medium",
+   "expected": "No two people have the same name, whatever the capitals or spaces at either end. Adding \"  ana \" while Ana exists should be refused.",
+   "actual": "Adding \"  ana \" showed \"ana added.\" and the list now has both Ana and ana as separate people.",
+   "evidence": [
+    "ana added.",
+    "heading \"Ana\"",
+    "heading \"ana\""
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "  ana "
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 17
+  },
+  {
+   "title": "Expenses: Person filter for Dev leaves out Canoe rental, which Dev paid",
+   "severity": "high",
+   "expected": "Choosing a person shows every expense they paid or share. Dev paid Canoe rental ($75.00), so it should be listed and counted in the total.",
+   "actual": "With Person = Dev, the list shows 3 expenses and Total $344.45. Canoe rental, paid by Dev, is missing.",
+   "evidence": [
+    "3 expenses",
+    "Total $344.45",
+    "heading \"Firewood\"",
+    "heading \"Cabin deposit\""
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Dev"
+    }
+   ],
+   "afterCall": 22
+  }
+ ],
+ "app": "fairshare",
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "repeat": 2,
+ "build": "planted",
+ "mission": "balances",
+ "startedAt": "2027-01-01T07:16:49.000Z",
+ "commit": "f1eb57308cd6f607fbd6ac78820976c3ff528ae4",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "Summary: I tested balances against hand-worked figures, payments (validation, recording, deleting, the 0.01 minimum), settle-up, adding and removing people, and the summary totals, percentages and month filter. Three bugs filed: settle-up ignores recorded payments, a capitals/spaces duplicate name is accepted, and the Person filter drops expenses Dev paid. Not reached: shares-by-ratio and exact-amount splits, editing and undo, the reload-persistence check, the \"ana\" cleanup, and the \"How it works\" page.",
+ "turns": 36,
+ "durationMs": 42245,
+ "tokens": {
+  "input": 19442,
+  "cached": 271917,
+  "output": 8023
+ },
+ "listPriceUsd": 0.01061407,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "settle-skips-payments"
+  },
+  {
+   "kind": "caught",
+   "bug": "name-twice-case"
+  },
+  {
+   "kind": "caught",
+   "bug": "person-filter-payer"
+  }
+ ]
+}

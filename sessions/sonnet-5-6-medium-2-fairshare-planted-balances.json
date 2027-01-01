@@ -1,0 +1,244 @@
+{
+ "calls": 39,
+ "steps": 108,
+ "reports": [
+  {
+   "title": "Settle up ignores recorded payments: Dev told to pay $12.61 but owes only $2.61",
+   "severity": "high",
+   "expected": "Settle up starts from the balances. After Dev's $10.00 payment, Dev owes $2.61, so it should say Dev pays Ana $2.61.",
+   "actual": "Settle up says Dev pays Ana $12.61, the amount before the payment was made.",
+   "evidence": [
+    "Dev pays Ana $12.61"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/balances"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Settle up",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 11
+  },
+  {
+   "title": "People page accepts a duplicate name that differs only in capitals and spaces (\"  ana \" beside \"Ana\")",
+   "severity": "medium",
+   "expected": "No two people have the same name, whatever the capitals or spaces at either end, so \"  ana \" is refused.",
+   "actual": "\"ana added.\" and the group now has both Ana and ana.",
+   "evidence": [
+    "ana added.",
+    "heading \"ana\""
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "  ana "
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 24
+  },
+  {
+   "title": "Summary for one month shows category percentages of all months' spending, not the month's",
+   "severity": "medium",
+   "expected": "Percentages are of the spending shown. For 2026-08 ($240.65), Food $86.45 is 36%.",
+   "actual": "Food shows 18%, which is $86.45 of the all-months $480.65. The August percentages add up to about half of 100%.",
+   "evidence": [
+    "The group spent $240.65",
+    "Food: $86.45, 18%"
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/summary"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Month",
+      "nth": 0
+     },
+     "value": "2026-08"
+    }
+   ],
+   "afterCall": 32
+  },
+  {
+   "title": "Summary for a month leaves out expenses dated the 31st (2026-07-31 missing from July)",
+   "severity": "high",
+   "expected": "A $10.00 expense dated 2026-07-31 counts in July: the group spent $250.00, including Food $10.00.",
+   "actual": "July shows $240.00 with only Lodging; the 07-31 expense and its shares are missing.",
+   "evidence": [
+    "The group spent $240.00"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Ice"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Date",
+      "nth": 0
+     },
+     "value": "2026-07-31"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Summary",
+      "nth": 0
+     }
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Month",
+      "nth": 0
+     },
+     "value": "2026-07"
+    }
+   ],
+   "afterCall": 33
+  },
+  {
+   "title": "Undo after deleting an expense restores it with category \"Other\" (Cabin deposit was Lodging)",
+   "severity": "medium",
+   "expected": "Undo puts back the last deleted expense exactly as it was, with category Lodging.",
+   "actual": "Cabin deposit comes back with category Other, which also changes the category filter and summary.",
+   "evidence": [
+    "$240.00, 2026-07-28, Other, paid by Ana"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Delete Cabin deposit",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Yes, delete Cabin deposit",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Undo",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 38
+  }
+ ],
+ "app": "fairshare",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "repeat": 2,
+ "build": "planted",
+ "mission": "balances",
+ "startedAt": "2027-01-01T07:18:13.290Z",
+ "commit": "f1eb57308cd6f607fbd6ac78820976c3ff528ae4",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I filed 5 bugs:\n1. Settle up ignores recorded payments.\n2. A duplicate name differing in capitals and spaces is accepted.\n3. Monthly summary percentages are based on all months.\n4. July's summary drops a 07-31 expense.\n5. Undo changes the category to Other.\n\nAlso tested: balances, payment limits and deletion, name length, removal, persistence. Not tested: settle-up with several creditors, month ends besides July 31, and most expense, splitting and editing rules.",
+ "turns": 45,
+ "durationMs": 69034,
+ "tokens": {
+  "input": 19632,
+  "cached": 318270,
+  "output": 8051
+ },
+ "listPriceUsd": 0.19076100000000001,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "settle-skips-payments"
+  },
+  {
+   "kind": "caught",
+   "bug": "name-twice-case"
+  },
+  {
+   "kind": "caught",
+   "bug": "percent-of-everything"
+  },
+  {
+   "kind": "caught",
+   "bug": "month-last-day"
+  },
+  {
+   "kind": "caught",
+   "bug": "undo-loses-category"
+  }
+ ]
+}

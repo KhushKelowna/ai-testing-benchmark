@@ -1,0 +1,421 @@
+{
+ "calls": 40,
+ "steps": 168,
+ "reports": [
+  {
+   "title": "Settle up ignores recorded payments: asks Dev to pay $12.61 although Dev owes only $2.61",
+   "severity": "high",
+   "expected": "Settle up starts from the balances. Balances shows Ana owed $126.08 and Dev owing $2.61 (after Dev's $10.00 payment), so it should say Dev pays Ana $2.61.",
+   "actual": "Settle up shows Dev pays Ana $12.61, as if the $10.00 payment had never been made. The suggestions total $136.08 while Ana is owed only $126.08.",
+   "evidence": [
+    "Dev pays Ana $12.61"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/balances"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Settle up",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 10
+  },
+  {
+   "title": "People page lets you add a duplicate name that differs only in capitals (\"ana\" next to \"Ana\")",
+   "severity": "medium",
+   "expected": "No two people have the same name, whatever the capitals or spaces at either end, so adding \"ana\" when \"Ana\" exists should be refused.",
+   "actual": "\"ana added.\" is shown and the group now has both \"Ana\" and \"ana\".",
+   "evidence": [
+    "ana added.",
+    "heading \"ana\""
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "ana"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 19
+  },
+  {
+   "title": "People page removes someone who paid an expense but doesn't share it",
+   "severity": "high",
+   "expected": "Someone can be removed only when no expense and no payment has them in it, paying or sharing. Eve paid the $300.00 \"Boat\" expense, so removing her should be refused.",
+   "actual": "\"Eve removed.\" is shown and Eve disappears from the People list, although the $300.00 expense she paid is still there.",
+   "evidence": [
+    "Eve removed."
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Eve"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Boat"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "300"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Paid by",
+      "nth": 0
+     },
+     "value": "Eve"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "Eve shares it",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Remove Eve",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 27
+  },
+  {
+   "title": "Summary for one month works out category percentages against all months' total",
+   "severity": "medium",
+   "expected": "Percentages are of the spending shown. In July 2026 the only category is Lodging ($240.00 of $240.00), so it should read 100%.",
+   "actual": "With Month = 2026-07 the page shows \"The group spent $240.00\" and \"Lodging: $240.00, 50%\", which is $240.00 as a share of the all-months $480.65.",
+   "evidence": [
+    "Lodging: $240.00, 50%"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/summary"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Month",
+      "nth": 0
+     },
+     "value": "2026-07"
+    }
+   ],
+   "afterCall": 30
+  },
+  {
+   "title": "Summary for a month leaves out expenses dated the last day of that month (2026-07-31)",
+   "severity": "high",
+   "expected": "The summary for 2026-07 covers the whole month: a $20.00 expense dated 2026-07-31 plus the $240.00 Cabin deposit gives \"The group spent $260.00\", with $65.00 shares each.",
+   "actual": "The July summary shows \"The group spent $240.00\" and $60.00 each. The 2026-07-31 expense is missing from the total, the categories and the shares.",
+   "evidence": [
+    "The group spent $240.00"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Ice"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "20"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Date",
+      "nth": 0
+     },
+     "value": "2026-07-31"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Summary",
+      "nth": 0
+     }
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Month",
+      "nth": 0
+     },
+     "value": "2026-07"
+    }
+   ],
+   "afterCall": 31
+  },
+  {
+   "title": "US dollar conversion rounds half a cent down: US$10.10 is saved as $13.63",
+   "severity": "medium",
+   "expected": "US dollars are changed at 1.35 and rounded to the nearest cent, half a cent up: 10.10 × 1.35 = 13.635, so $13.64.",
+   "actual": "The expense is saved as $13.63, so the total, shares and balances are one cent short.",
+   "evidence": [
+    "Amount: $13.63",
+    "Paid in US dollars: $10.10"
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Ice"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10.10"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Currency",
+      "nth": 0
+     },
+     "value": "US dollars"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 32
+  },
+  {
+   "title": "Saving an edit of a \"By shares\" expense resets the shares to an even split and adds people who weren't sharing",
+   "severity": "high",
+   "expected": "Editing starts from the expense as it is, so saving Gas with no changes keeps Ana $15.30, Ben $15.30, Cleo $30.60, with Dev not sharing.",
+   "actual": "After Edit Gas then Save changes, all four pay $15.30: Cleo's share drops from $30.60 and Dev is charged $15.30, which also changes the balances.",
+   "evidence": [
+    "Cleo's share: $15.30",
+    "Dev's share: $15.30"
+   ],
+   "n": 7,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/expense/x3"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Edit Gas",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Save changes",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 37
+  },
+  {
+   "title": "Person filter hides expenses the person paid but doesn't share (Dev: Canoe rental missing)",
+   "severity": "medium",
+   "expected": "Choosing a person shows every expense they paid or share. For Dev that includes the $75.00 Canoe rental Dev paid: 4 expenses, Total $419.45.",
+   "actual": "Only the expenses Dev shares are listed: 3 expenses, Total $344.45, with Canoe rental missing.",
+   "evidence": [
+    "3 expenses",
+    "Total $344.45"
+   ],
+   "n": 8,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Dev"
+    }
+   ],
+   "afterCall": 39
+  }
+ ],
+ "app": "fairshare",
+ "model": "claude-sonnet-5-6",
+ "effort": "max",
+ "repeat": 2,
+ "build": "planted",
+ "mission": "balances",
+ "startedAt": "2027-01-01T07:19:05.217Z",
+ "commit": "f1eb57308cd6f607fbd6ac78820976c3ff528ae4",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "Filed 8 bugs: Settle up ignores payments; capital-only duplicate names are allowed; someone who only paid can be removed; month summaries miscalculate percentages and drop the last day; US-dollar half cents round down; editing resets By-shares splits; the person filter hides paid-only expenses.\n\nNo problems found in balances, settle-up matching without payments, payment limits/deletion, name length, reload (people, payments), or some amount/date limits.\n\nNot tested: delete/Undo, leftover cents in By shares, exact-amount validation, category filter, same-date ordering.",
+ "turns": 49,
+ "durationMs": 224445,
+ "tokens": {
+  "input": 39490,
+  "cached": 859570,
+  "output": 31261
+ },
+ "listPriceUsd": 0.5563470000000001,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "settle-skips-payments"
+  },
+  {
+   "kind": "caught",
+   "bug": "name-twice-case"
+  },
+  {
+   "kind": "caught",
+   "bug": "payer-removable"
+  },
+  {
+   "kind": "caught",
+   "bug": "percent-of-everything"
+  },
+  {
+   "kind": "caught",
+   "bug": "month-last-day"
+  },
+  {
+   "kind": "caught",
+   "bug": "usd-rounds-down"
+  },
+  {
+   "kind": "caught",
+   "bug": "edit-resets-shares"
+  },
+  {
+   "kind": "caught",
+   "bug": "person-filter-payer"
+  }
+ ]
+}

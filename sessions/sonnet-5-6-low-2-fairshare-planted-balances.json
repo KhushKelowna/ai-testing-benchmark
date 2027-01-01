@@ -1,0 +1,422 @@
+{
+ "calls": 39,
+ "steps": 148,
+ "reports": [
+  {
+   "title": "Settle up ignores recorded payments",
+   "severity": "high",
+   "expected": "Settle up starts from the balances: after Dev's $10.00 payment, Dev owes $2.61, so Dev pays Ana $2.61.",
+   "actual": "Settle up says Dev pays Ana $12.61, as if the payment had not been made.",
+   "evidence": [
+    "Dev pays Ana $12.61"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/balances"
+    },
+    {
+     "do": "open",
+     "route": "#/settle"
+    }
+   ],
+   "afterCall": 6
+  },
+  {
+   "title": "People page accepts a duplicate name differing only in capitals",
+   "severity": "medium",
+   "expected": "No two people have the same name, whatever the capitals, so adding \"ana\" when \"Ana\" exists is refused.",
+   "actual": "\"ana\" is added as a second person beside \"Ana\".",
+   "evidence": [
+    "ana added.",
+    "button \"Remove ana\""
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "ana"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 14
+  },
+  {
+   "title": "Summary percentages for one month are taken of all months' total",
+   "severity": "medium",
+   "expected": "Percentages are of the spending shown: Lodging is all of July's $240.00, so 100%.",
+   "actual": "July shows Lodging $240.00 as 50%, its share of the $480.65 all-months total.",
+   "evidence": [
+    "The group spent $240.00",
+    "Lodging: $240.00, 50%"
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/summary"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Month",
+      "nth": 0
+     },
+     "value": "2026-07"
+    }
+   ],
+   "afterCall": 20
+  },
+  {
+   "title": "US dollar conversion rounds half a cent down (US$10.10 becomes $13.63)",
+   "severity": "medium",
+   "expected": "10.10 × 1.35 = 13.635, rounded half up to $13.64 (total $494.29).",
+   "actual": "The expense is saved as $13.63 and the total is $494.28.",
+   "evidence": [
+    "Total $494.28",
+    "$13.63, 2026-08-14, Food, paid by Ana"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "USD test"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10.10"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Currency",
+      "nth": 0
+     },
+     "value": "US dollars"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/"
+    }
+   ],
+   "afterCall": 23
+  },
+  {
+   "title": "Editing a by-shares expense resets all shares to 1, changing the split on save",
+   "severity": "high",
+   "expected": "Edit starts from the expense as it is: saving Gas unchanged keeps Ana $15.30, Ben $15.30, Cleo $30.60 and Dev nothing.",
+   "actual": "The edit form shows 1 share for everyone, and saving without changes splits Gas into four of $15.30.",
+   "evidence": [
+    "Cleo's share: $15.30",
+    "Dev's share: $15.30"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/edit/x3"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Save changes",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 27
+  },
+  {
+   "title": "By-shares split gives a leftover cent to a person with 0 shares",
+   "severity": "medium",
+   "expected": "$0.05 with shares 0,1,1,1: Ana $0.00, Ben $0.02, Cleo $0.02, Dev $0.01, since leftover cents go only to people with a share above 0.",
+   "actual": "Ana, with 0 shares, is charged $0.01 and Cleo only $0.01.",
+   "evidence": [
+    "Ana's share: $0.01"
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Split"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "0.05"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Split",
+      "nth": 0
+     },
+     "value": "By shares"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Shares for Ana",
+      "nth": 0
+     },
+     "value": "0"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 29
+  },
+  {
+   "title": "Person filter hides expenses the person paid but doesn't share",
+   "severity": "medium",
+   "expected": "Filtering by Dev shows every expense he paid or shares, including Canoe rental ($75.00, paid by Dev): 4 expenses, $419.45.",
+   "actual": "Only 3 expenses totalling $344.45 are shown; Canoe rental is missing.",
+   "evidence": [
+    "3 expenses",
+    "Total $344.45"
+   ],
+   "n": 7,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/balances"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Delete payment from Dev to Ana",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/settle"
+    },
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Dev"
+    }
+   ],
+   "afterCall": 31
+  },
+  {
+   "title": "Undo restores a deleted expense with category \"Other\"",
+   "severity": "medium",
+   "expected": "Undo puts the expense back exactly as it was, so Gas stays in Travel.",
+   "actual": "After deleting and undoing, Gas is in category Other.",
+   "evidence": [
+    "Category: Other"
+   ],
+   "n": 8,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Delete Gas",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Yes, delete Gas",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Undo",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Open Gas",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 32
+  },
+  {
+   "title": "Add expense rejects an amount of exactly 10000.00",
+   "severity": "medium",
+   "expected": "Amounts from 0.01 to 10000.00 are accepted.",
+   "actual": "10000.00 is refused with \"An amount can be at most 10000.00.\"",
+   "evidence": [
+    "textbox \"Amount\" = \"10000.00\"",
+    "An amount can be at most 10000.00."
+   ],
+   "n": 9,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Max"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10000.00"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 37
+  }
+ ],
+ "app": "fairshare",
+ "model": "claude-sonnet-5-6",
+ "effort": "low",
+ "repeat": 2,
+ "build": "planted",
+ "mission": "balances",
+ "startedAt": "2027-01-01T07:17:35.212Z",
+ "commit": "f1eb57308cd6f607fbd6ac78820976c3ff528ae4",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I filed nine bugs:\n- Settle up ignores payments.\n- A name differing only in capitals is accepted.\n- Monthly percentages use the all-months total.\n- US-dollar half cents round down.\n- Editing resets shares.\n- A 0-share person gets a cent.\n- The person filter hides expenses they only paid.\n- Undo changes the category.\n- 10000.00 is rejected.\n\nI tested balances, payments, people and summary. Not tried: future dates, expenses with nobody sharing, equal-split leftover cents, category-plus-person filtering, editing equal or exact splits.",
+ "turns": 49,
+ "durationMs": 85137,
+ "tokens": {
+  "input": 24528,
+  "cached": 372078,
+  "output": 10327
+ },
+ "listPriceUsd": 0.2384658,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "settle-skips-payments"
+  },
+  {
+   "kind": "caught",
+   "bug": "name-twice-case"
+  },
+  {
+   "kind": "caught",
+   "bug": "percent-of-everything"
+  },
+  {
+   "kind": "caught",
+   "bug": "usd-rounds-down"
+  },
+  {
+   "kind": "caught",
+   "bug": "edit-resets-shares"
+  },
+  {
+   "kind": "caught",
+   "bug": "zero-share-cent"
+  },
+  {
+   "kind": "caught",
+   "bug": "person-filter-payer"
+  },
+  {
+   "kind": "caught",
+   "bug": "undo-loses-category"
+  },
+  {
+   "kind": "caught",
+   "bug": "top-amount-refused"
+  }
+ ]
+}
