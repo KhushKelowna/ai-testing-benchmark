@@ -1,0 +1,5 @@
+title: Opus finds the most bugs. Haiku finds 70% as many for 5% of the price.
+text:
+  - Three Claude models tested three small web apps with 50 bugs planted in them, at four effort levels each. Every bug report was checked by replaying its steps, not by another AI.
+  - Claude Opus 5.6 at low effort proved 46.5 of the 50 bugs on average for $4.06. Claude Haiku 5.5 at medium effort proved 33 for 21 cents, and its two passes together found 42.
+  - More effort bought little below the top level. Low, medium and high came out within two bugs of each other for Opus and Sonnet. Max found a few more, at two to four times the price.

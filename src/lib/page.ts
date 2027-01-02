@@ -39,28 +39,44 @@ function chart(results: readonly SetupResult[], total: number): string {
   const [from, to] = [Math.log(ticks[0] ?? 1), Math.log(ticks.at(-1) ?? 1)];
   const x = (cost: number) => (Math.log(cost) - from) / (to - from);
   const top = Math.ceil(total / 10) * 10;
-  const y = (bugs: number) => bugs / top;
-  const heights = Array.from({ length: top / 10 + 1 }, (_, i) => i * 10);
+  const bottom = Math.max(0, Math.floor((Math.min(...results.map((r) => r.mean.caught)) - 5) / 10) * 10);
+  const y = (bugs: number) => (bugs - bottom) / (top - bottom);
+  const heights = Array.from({ length: (top - bottom) / 10 + 1 }, (_, i) => bottom + i * 10);
   const lines = MODELS.map((model) => `<polyline class="path ${NAMES[model].css}" points="${results.filter((r) => r.model === model).map((r) => `${(x(r.mean.listPriceUsd) * 100).toFixed(2)},${(100 - y(r.mean.caught) * 100).toFixed(2)}`).join(" ")}"/>`);
   const dots = results.map((r) => {
     const across = x(r.mean.listPriceUsd);
     const tip = `${one(r.mean.caught)} of ${total} bugs proved\n${NAMES[r.model].name}, ${r.effort} effort\n${usd(r.mean.listPriceUsd)} a pass at list price\nEach pass: ${r.repeats.map((p) => p.caught.length).join(", ")}`;
-    const near = results.some((o) => o !== r && Math.abs(x(o.mean.listPriceUsd) - across) < 0.07 && o.mean.caught > r.mean.caught && y(o.mean.caught - r.mean.caught) < 0.12);
-    return `<span class="dot ${NAMES[r.model].css}${near ? " below" : ""}${across > 0.8 ? " right" : across < 0.2 ? " left" : ""}" style="left:${pct(across)};bottom:${pct(y(r.mean.caught))}" tabindex="0" role="img" aria-label="${esc(tip.replaceAll("\n", ". "))}" data-tip="${esc(tip)}"><i></i><em>${r.effort}</em></span>`;
+    return `<span class="dot ${NAMES[r.model].css}${across > 0.8 ? " right" : across < 0.2 ? " left" : ""}" style="left:${pct(across)};bottom:${pct(y(r.mean.caught))}" tabindex="0" role="img" aria-label="${esc(tip.replaceAll("\n", ". "))}" data-tip="${esc(tip)}"><i></i></span>`;
+  });
+  // Levels that cost nearly the same share one label. Sonnet's go below its dots, clear of its neighbours'.
+  const labels = MODELS.flatMap((model) => {
+    const groups: SetupResult[][] = [];
+    for (const r of results.filter((o) => o.model === model)) {
+      const group = groups.at(-1);
+      const last = group?.at(-1);
+      if (group && last && Math.abs(x(r.mean.listPriceUsd) - x(last.mean.listPriceUsd)) < 0.08) group.push(r);
+      else groups.push([r]);
+    }
+    const under = model === "claude-sonnet-5-6";
+    return groups.map((group) => {
+      const across = group.reduce((n, r) => n + x(r.mean.listPriceUsd), 0) / group.length;
+      const caught = group.map((r) => r.mean.caught);
+      return `<em class="${under ? "under" : "over"}" style="left:${pct(across)};bottom:${pct(y(under ? Math.min(...caught) : Math.max(...caught)))}" aria-hidden="true">${group.length > 1 ? `${group[0]?.effort} to ${group.at(-1)?.effort}` : group[0]?.effort}</em>`;
+    });
   });
   return `<ul class="legend">${MODELS.map((m) => `<li class="${NAMES[m].css}"><i></i>${NAMES[m].name}</li>`).join("")}</ul>
 <figure><div class="frame"><div class="ys" aria-hidden="true">${heights.map((h) => `<span style="bottom:${pct(y(h))}">${h}</span>`).join("")}</div>
-<div class="plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${heights.slice(1).map((h) => `<line class="grid" x1="0" x2="100" y1="${100 - y(h) * 100}" y2="${100 - y(h) * 100}"/>`).join("")}${lines.join("")}</svg>${dots.join("\n")}</div>
+<div class="plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${heights.slice(1).map((h) => `<line class="grid" x1="0" x2="100" y1="${100 - y(h) * 100}" y2="${100 - y(h) * 100}"/>`).join("")}${lines.join("")}</svg>${labels.join("")}${dots.join("\n")}</div>
 <div class="xs" aria-hidden="true">${ticks.map((t) => `<span style="left:${pct(x(t))}">$${t}</span>`).join("")}</div></div>
-<figcaption>Up: planted bugs proved, of ${total}, averaged over the passes. Across: list price of one pass over the three apps, where each step is about double the last.</figcaption></figure>`;
+<figcaption>Up: planted bugs proved, of ${total}, averaged over the passes${bottom > 0 ? `. The scale starts at ${bottom}` : ""}. Across: list price of one pass over the three apps, where each step is about double the last.</figcaption></figure>`;
 }
 
 const opens = (results: readonly SetupResult[], i: number) => (i > 0 && results[i - 1]?.model !== results[i]?.model ? ' class="first"' : "");
 const setupCell = (r: SetupResult) => `<th scope="row"><span class="key ${NAMES[r.model].css}">${NAMES[r.model].name.replace("Claude ", "")}, ${r.effort}</span></th>`;
 
 function averages(results: readonly SetupResult[]): string {
-  const rows = results.map((r, i) => `<tr${opens(results, i)}>${setupCell(r)}<td class="n${r.bestForItsCost ? " best" : ""}">${one(r.mean.caught)}</td><td class="n">${range(r.repeats.map((p) => p.caught.length))}</td><td class="n">${one(r.mean.described)}</td><td class="n">${usd(r.mean.listPriceUsd)}</td><td class="n">${r.usdPerBug === null ? "none" : `${(r.usdPerBug * 100).toFixed(1)}¢`}</td><td class="n">${Math.round(r.mean.minutes)}</td><td class="n">${one(r.mean.reports)}</td><td class="n">${one(r.mean.falseAlarms)}</td><td class="n">${one(r.mean.undecided)}</td><td class="n">${one(r.mean.cleanReports)}</td></tr>`);
-  return `<div class="scroll" tabindex="0" role="region" aria-label="Averages for one pass"><table><thead><tr><th>Setup</th><th class="n">Bugs proved</th><th class="n">Lowest to highest</th><th class="n">Proved or described</th><th class="n">List price</th><th class="n">Per bug</th><th class="n">Minutes</th><th class="n">Reports</th><th class="n">False alarms</th><th class="n">Undecided</th><th class="n">Reports on bug-free apps</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+  const rows = results.map((r, i) => `<tr${opens(results, i)}>${setupCell(r)}<td class="n${r.bestForItsCost ? " best" : ""}">${one(r.mean.caught)}</td><td class="n whole">${range(r.repeats.map((p) => p.caught.length))}</td><td class="n">${r.everCaught}</td><td class="n">${one(r.mean.described)}</td><td class="n">${usd(r.mean.listPriceUsd)}</td><td class="n">${r.usdPerBug === null ? "none" : `${(r.usdPerBug * 100).toFixed(1)}¢`}</td><td class="n">${Math.round(r.mean.minutes)}</td><td class="n">${one(r.mean.reports)}</td><td class="n">${one(r.mean.falseAlarms)}</td><td class="n">${one(r.mean.undecided)}</td><td class="n">${one(r.mean.cleanReports)}</td></tr>`);
+  return `<div class="scroll" tabindex="0" role="region" aria-label="Averages for one pass"><table><thead><tr><th>Setup</th><th class="n">Bugs proved</th><th class="n">Lowest to highest</th><th class="n">All passes together</th><th class="n">Proved or described</th><th class="n">List price</th><th class="n">Per bug</th><th class="n">Minutes</th><th class="n">Reports</th><th class="n">False alarms</th><th class="n">Undecided</th><th class="n">Reports on bug-free apps</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
 }
 
 function split(results: readonly SetupResult[], keys: Keys): string {
@@ -81,7 +97,7 @@ function everyBug(results: readonly SetupResult[], keys: Keys): string {
   return `<div class="scroll" tabindex="0" role="region" aria-label="Every planted bug"><table class="bugs"><thead><tr><th></th>${MODELS.map((m) => `<th class="c" colspan="${results.filter((r) => r.model === m).length}"><span class="key ${NAMES[m].css}">${NAMES[m].name.replace("Claude ", "")}</span></th>`).join("")}</tr><tr><th>Planted bug</th>${results.map((r) => `<th class="c">${r.effort}</th>`).join("")}</tr></thead><tbody>${body.join("")}</tbody></table></div>`;
 }
 
-export function resultsPage(results: readonly SetupResult[], keys: Keys, finding: Finding, style: string): string {
+export function resultsPage(results: readonly SetupResult[], keys: Keys, finding: Finding, style: string, unfinished = 0): string {
   const passes = results[0]?.repeats.length ?? 0;
   if (passes === 0) throw new Error("No repeat is complete for every setup");
   const total = allBugs(keys).length;
@@ -124,10 +140,11 @@ ${everyBug(results, keys)}</section>
 <li>A report is a false alarm when the bug-free app shows the same thing or the steps can't be repeated. It is undecided when replays can't pin it on one bug.</li>
 <li>The setups took turns, so a slow or busy hour touched all of them.</li>
 <li>Claude was told the app may have many bugs or none, and never which copy it had.</li>
-<li>Nothing was left out: all sessions are in the repository, with their steps, reports and verdicts.${brokeOff > 0 ? ` ${plural(brokeOff, "session")} broke off early and still ${brokeOff === 1 ? "counts" : "count"}.` : ""}</li></ul>
+<li>Nothing was left out: all sessions are in the repository, with their steps, reports and verdicts.${brokeOff > 0 ? ` ${plural(brokeOff, "session")} broke off early and still ${brokeOff === 1 ? "counts" : "count"}.` : ""}${unfinished > 0 ? ` A pass counts only once every setup has finished it. Another one was started and stopped at ${plural(unfinished, "session")} to save usage, whatever the results, so it isn't in the numbers.` : ""}</li></ul>
 <h2>What it doesn't show</h2>
 <ul><li>These are small apps with clear written rules, and one kind of testing. Bigger products and vaguer rules could change the order.</li>
 <li>With ${times(passes)} for each setup, a gap of a bug or two between setups can be chance. The lowest and highest counts show how much a setup varies.</li>
+<li>The best setups come close to finding all ${total}, so this test can't show how far apart they are on harder bugs.</li>
 <li>The bugs were planted by Claude, which may favour bugs a Claude model can see.</li>
 <li>Prices are API list prices from December 2026, and they change.</li></ul></section>
 </main>

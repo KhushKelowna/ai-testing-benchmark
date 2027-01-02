@@ -57,6 +57,8 @@ export interface SetupResult extends Setup {
   byDifficulty: Record<Difficulty, number>;
   /** In how many repeats each planted bug was caught. */
   caughtIn: Record<string, number>;
+  /** Planted bugs proved in at least one repeat. */
+  everCaught: number;
   /** Cost of one more pass over all three apps, for each bug it proves. */
   usdPerBug: number | null;
   /** No other setup proves at least as many bugs for the same money or less. */
@@ -128,6 +130,7 @@ export function compareSetups(sessions: readonly SessionFile[], keys: Keys, titl
       byApp: Object.fromEntries(APP_IDS.map((app) => [app, caughtOf(bugs.filter((b) => b.app === app))])) as Record<AppId, number>,
       byDifficulty: Object.fromEntries(DIFFICULTIES.map((d) => [d, caughtOf(bugs.filter((b) => b.difficulty === d))])) as Record<Difficulty, number>,
       caughtIn: Object.fromEntries(bugs.map((b) => [bugKey(b.app, b.id), repeats.filter((r) => r.caught.includes(bugKey(b.app, b.id))).length])),
+      everCaught: new Set(repeats.flatMap((r) => r.caught)).size,
       usdPerBug: caught === 0 ? null : listPriceUsd / caught,
     };
   });
@@ -143,10 +146,10 @@ export function resultsText(results: readonly SetupResult[], total: number): str
   return [
     `# ${results[0]?.repeats.length} complete repeat(s), ${total} planted bugs`,
     "",
-    "| Setup | Bugs proved (each repeat) | Average | Proved or described | Easy, medium, hard | List price | Per bug | Minutes | False alarms | Undecided | Reports on bug-free copies | Broke off |",
-    "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+    "| Setup | Bugs proved (each repeat) | Average | In any repeat | Proved or described | Easy, medium, hard | List price | Per bug | Minutes | False alarms | Undecided | Reports on bug-free copies | Broke off |",
+    "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ...results.map((r) =>
-      `| ${r.name}${r.bestForItsCost ? " *" : ""} | ${r.repeats.map((x) => x.caught.length).join(", ")} | ${r.mean.caught.toFixed(1)} | ${r.mean.described.toFixed(1)} | ${DIFFICULTIES.map((d) => r.byDifficulty[d].toFixed(1)).join(", ")} | $${r.mean.listPriceUsd.toFixed(2)} | ${r.usdPerBug === null ? "none" : `$${r.usdPerBug.toFixed(3)}`} | ${r.mean.minutes.toFixed(0)} | ${r.mean.falseAlarms.toFixed(1)} | ${r.mean.undecided.toFixed(1)} | ${r.mean.cleanReports.toFixed(1)} | ${sum(r.repeats.map((x) => x.brokeOff))} |`),
+      `| ${r.name}${r.bestForItsCost ? " *" : ""} | ${r.repeats.map((x) => x.caught.length).join(", ")} | ${r.mean.caught.toFixed(1)} | ${r.everCaught} | ${r.mean.described.toFixed(1)} | ${DIFFICULTIES.map((d) => r.byDifficulty[d].toFixed(1)).join(", ")} | $${r.mean.listPriceUsd.toFixed(2)} | ${r.usdPerBug === null ? "none" : `$${r.usdPerBug.toFixed(3)}`} | ${r.mean.minutes.toFixed(0)} | ${r.mean.falseAlarms.toFixed(1)} | ${r.mean.undecided.toFixed(1)} | ${r.mean.cleanReports.toFixed(1)} | ${sum(r.repeats.map((x) => x.brokeOff))} |`),
     "",
     "\\* No other setup proves as many bugs for the same money or less.",
     "",

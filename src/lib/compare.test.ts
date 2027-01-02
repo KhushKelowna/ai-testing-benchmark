@@ -68,6 +68,7 @@ describe("the comparison", () => {
     expect(first.repeats.map((r) => r.caught)).toEqual([["lakeside/a"], ["lakeside/a"]]);
     expect(last.repeats.map((r) => r.caught.length)).toEqual([3, 2]);
     expect(last.mean.caught).toBe(2.5);
+    expect([first.everCaught, last.everCaught]).toEqual([1, 3]);
   });
 
   it("REQ-RESULT-001: keeps apart bugs with the same id in two apps", () => {
@@ -104,6 +105,6 @@ describe("the comparison", () => {
   it("REQ-RUN-005: has no result until a repeat is complete", () => {
     expect(compareSetups(sessions.slice(1, 100), keys, titles)).toEqual([]);
     expect(resultsText([], 4)).toContain("No repeat is complete");
-    expect(resultsText(results, 4)).toContain("| 3, 2 | 2.5 |");
+    expect(resultsText(results, 4)).toContain("| 3, 2 | 2.5 | 3 |");
   });
 });

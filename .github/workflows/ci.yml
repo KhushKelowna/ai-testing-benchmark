@@ -30,6 +30,7 @@ jobs:
       # REQ-KEY-003: the scorer must pin every planted bug's proof on exactly that bug.
       - name: Prove every planted bug
         run: npm run validate
+      - run: npm run site
 
   # REQ-RUN-007: the saved verdicts must be what the replays show.
   verdicts:
