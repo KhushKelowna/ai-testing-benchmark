@@ -86,7 +86,7 @@ How the apps, the answer keys, the runs and the scoring must behave. Test names 
 - **REQ-RUN-005** Only repeats that every setup finished are compared. All of those are reported.
 - **REQ-RUN-006** A pilot under `pilot/` checks the harness and the cost. Its sessions aren't part of the result.
 - **REQ-RUN-009** Three repeats are planned. How many get done depends on how much of the plan is left, never on what
-  the results show. Two were finished. The third was stopped on January 2, 2027, when the week's usage had passed 75%.
+  the results show. Two were finished. The third was stopped on January 2, 2027, after 26 sessions, when the week's usage had passed 75%.
 - **REQ-RUN-008** A run never uses paid extra usage: a session is stopped as soon as Claude Code reports it. When the
   plan is close to a limit, the run finishes the sessions it has open and pauses, to leave the rest to its owner.
 - **REQ-RUN-007** CI replays every saved report and fails if a verdict no longer holds. When the scorer changes, every
