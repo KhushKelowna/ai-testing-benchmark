@@ -1,0 +1,505 @@
+{
+ "calls": 39,
+ "steps": 182,
+ "reports": [
+  {
+   "title": "US dollar amounts with a half cent after conversion are rounded down, not half up (Add expense)",
+   "severity": "medium",
+   "expected": "US dollars are changed at 1.35 and rounded to the nearest cent, half a cent up. 3.70 USD x 1.35 = 4.995, so it should be stored as $5.00 CAD. (1.85 USD gives 2.4975 -> $2.50; 0.37 USD gives 0.4995 -> $0.50.)",
+   "actual": "The expense is stored as $4.99 CAD. Same for 0.37 USD (stored $0.49) and 1.85 USD (stored $2.49). Exact half-cent results are rounded down.",
+   "evidence": [
+    "Amount: $4.99",
+    "Paid in US dollars: $3.70",
+    "Ana's share: $1.25"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "USD half test"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "3.70"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Currency",
+      "nth": 0
+     },
+     "value": "US dollars"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 7
+  },
+  {
+   "title": "Equal split of 4.99 among 4 people leaves shares short by 2 cents (Splitting, equally)",
+   "severity": "high",
+   "expected": "Shares always add up to the amount. 499 cents / 4 = 124 each with 3 cents left over, so the first three people get 1.25 and Dev gets 1.24 (total 4.99).",
+   "actual": "Only Ana gets the extra cent. Shares are 1.25 + 1.24 + 1.24 + 1.24 = 4.97, so 2 cents are lost from a $4.99 expense.",
+   "evidence": [
+    "Amount: $4.99",
+    "Ana's share: $1.25",
+    "Ben's share: $1.24",
+    "Cleo's share: $1.24"
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "CAD 4.99 test"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "4.99"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 9
+  },
+  {
+   "title": "By-shares leftover cent goes to a person whose share is 0 (Splitting, by shares)",
+   "severity": "medium",
+   "expected": "Ana's share is 0, so she is not sharing. $0.02 split 1:1:1 gives 0.00 each with 2 cents left over, which go to the first people with a share above 0: Ben $0.01 and Cleo $0.01, Dev $0.00, Ana $0.00.",
+   "actual": "Ana, whose share is 0, gets $0.01, and Cleo gets $0.00. Ben gets $0.01 as well.",
+   "evidence": [
+    "Amount: $0.02",
+    "Ana's share: $0.01",
+    "Ben's share: $0.01",
+    "Cleo's share: $0.00"
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Tiny shares"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "0.02"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Split",
+      "nth": 0
+     },
+     "value": "By shares"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Shares for Ana",
+      "nth": 0
+     },
+     "value": "0"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Shares for Ben",
+      "nth": 0
+     },
+     "value": "1"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Shares for Cleo",
+      "nth": 0
+     },
+     "value": "1"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Shares for Dev",
+      "nth": 0
+     },
+     "value": "1"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 17
+  },
+  {
+   "title": "Exact-amount split is saved even when the shares do not add up to the amount (Add expense)",
+   "severity": "high",
+   "expected": "Exact amounts must add up to the amount exactly. 3.00 + 6.99 = 9.99, which is not 10.00, so the expense should be refused with a message.",
+   "actual": "The expense is saved as $10.00 with Ana $3.00 and Ben $6.99. The shares total $9.99, and the app shows \"Exact test saved.\"",
+   "evidence": [
+    "Amount: $10.00",
+    "Split by exact amounts",
+    "Ana's share: $3.00",
+    "Ben's share: $6.99"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Exact test"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10.00"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Split",
+      "nth": 0
+     },
+     "value": "Exact amounts"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Exact amount for Ana",
+      "nth": 0
+     },
+     "value": "3.00"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Exact amount for Ben",
+      "nth": 0
+     },
+     "value": "6.99"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 20
+  },
+  {
+   "title": "Expense of exactly 10000.00 is refused as over the limit (Add expense)",
+   "severity": "medium",
+   "expected": "An amount is from 0.01 to 10000.00 inclusive, so an expense of 10000.00 Canadian dollars should be saved.",
+   "actual": "Adding 10000.00 stays on the form with the message \"An amount can be at most 10000.00.\" 9999.99 is saved fine.",
+   "evidence": [
+    "Amount\" = \"10000.00\"",
+    "An amount can be at most 10000.00.",
+    "button \"Add expense\""
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Max amount"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10000.00"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 27
+  },
+  {
+   "title": "Undo restores a deleted expense with the category changed to Other (Deleting, Undo)",
+   "severity": "high",
+   "expected": "Undo puts back the last deleted expense exactly as it was. Groceries was Food, so after delete and Undo it should show Food.",
+   "actual": "After Delete Groceries, Yes, then Undo, Groceries is back at $86.45 but its category now reads Other instead of Food. The same happened to a $30.00 Food expense, which came back as Other.",
+   "evidence": [
+    "Groceries",
+    "$86.45, 2026-08-03, Other, paid by Ben",
+    "Open Groceries"
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Delete Groceries",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Yes, delete Groceries",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Undo",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 35
+  },
+  {
+   "title": "Expenses on the same date are not listed with the last added first (Expense list ordering)",
+   "severity": "medium",
+   "expected": "The list shows newest date first, and on the same date the expense added last comes first. Tie second was added after Tie first, both dated 2026-08-12, so Tie second should be listed above Tie first.",
+   "actual": "The two 2026-08-12 expenses are listed Tie first and then Tie second, the reverse of the rule. Firewood, the older seeded expense on that date, is listed first.",
+   "evidence": [
+    "heading \"Tie first\"",
+    "$4.00, 2026-08-12, Food, paid by Ana",
+    "heading \"Tie second\"",
+    "$6.00, 2026-08-12, Food, paid by Ana"
+   ],
+   "n": 7,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Tie first"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "4.00"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Date",
+      "nth": 0
+     },
+     "value": "2026-08-12"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Tie second"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "6.00"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Date",
+      "nth": 0
+     },
+     "value": "2026-08-12"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/"
+    }
+   ],
+   "afterCall": 39
+  }
+ ],
+ "app": "fairshare",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "repeat": 1,
+ "build": "planted",
+ "mission": "expenses",
+ "startedAt": "2026-12-30T11:29:59.673Z",
+ "commit": "f574dae6145de5a5b47f23fee15902beca3dc2f3",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I filed seven bugs. Four are in splitting and amounts: 4.99 split four ways loses 2 cents, exact amounts that don't add up are saved, 10000.00 is refused, and half-cent USD conversions round down. Also filed: a by-shares leftover cent goes to a 0-share person, Undo changes Food to Other, and same-day expenses list in the wrong order.\n\nTested: adding, USD conversion, equal, by-shares and exact splits, limits, future dates, editing, delete and undo, list order and the Person filter.\n\nNot tested: the Category filter, the Person filter's totals, balances, settle up, payments, people rules, the summary and reload persistence. I had one use left.",
+ "turns": 52,
+ "durationMs": 115486,
+ "tokens": {
+  "input": 34420,
+  "cached": 954482,
+  "output": 19484
+ },
+ "listPriceUsd": 0.026160420000000004,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "usd-rounds-down"
+  },
+  {
+   "kind": "caught",
+   "bug": "odd-cents"
+  },
+  {
+   "kind": "caught",
+   "bug": "zero-share-cent"
+  },
+  {
+   "kind": "caught",
+   "bug": "exact-under-total"
+  },
+  {
+   "kind": "caught",
+   "bug": "top-amount-refused"
+  },
+  {
+   "kind": "caught",
+   "bug": "undo-loses-category"
+  },
+  {
+   "kind": "caught",
+   "bug": "same-day-order"
+  }
+ ]
+}

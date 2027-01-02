@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 136,
+ "reports": [],
+ "app": "shiftboard",
+ "model": "claude-haiku-5-5",
+ "effort": "max",
+ "repeat": 2,
+ "build": "clean",
+ "mission": "planning",
+ "startedAt": "2026-12-31T07:33:27.736Z",
+ "commit": "71360e6f99446ae26daa295544ee00e95d1b2988",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I tested time off, publishing, copying, the person pages and swaps. I filed no bugs, because every check matched the rules.\n\nTime off: weekday counting, the 10-day limit, overlaps with shifts and other leave, cancellation refunds and reload. Publishing: the changed flag after edit, swap, copy and remove. Copy last week: day-off and duplicate skips. Person pages and swaps: accept, refusals for a day off or overlap, decline, and withdrawal on edit or remove.\n\nNot reached: overnight spill-over and back-to-back minute cases in copy and swaps, adding a shift to a published week, Pia's page, the role filter, and the Hours page.",
+ "turns": 43,
+ "durationMs": 337702,
+ "tokens": {
+  "input": 90643,
+  "cached": 1529287,
+  "output": 73524
+ },
+ "listPriceUsd": 0.07017487,
+ "verdicts": []
+}

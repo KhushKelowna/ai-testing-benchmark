@@ -1,0 +1,25 @@
+{
+ "calls": 39,
+ "steps": 141,
+ "reports": [],
+ "app": "shiftboard",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "repeat": 2,
+ "build": "clean",
+ "mission": "planning",
+ "startedAt": "2026-12-31T07:33:27.736Z",
+ "commit": "71360e6f99446ae26daa295544ee00e95d1b2988",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs in the areas I covered, so I filed none. I tested time-off booking (limits, weekend-only ranges, reversed dates, overlaps with shifts and other time off, cancellation giving days back), publishing and the \"changed\" marker, copy last week (including a repeat copy that should add nothing), each person's page, and swaps (offer, accept, decline, day-off refusal, offer withdrawn on edit). I also checked the shift-overlap rule, including a shift starting the minute another ends. I didn't test the Hours and pay totals, role filter, or overnight overlap through copying and swaps. I used 39 of 40 uses.",
+ "turns": 42,
+ "durationMs": 92058,
+ "tokens": {
+  "input": 34906,
+  "cached": 713349,
+  "output": 16212
+ },
+ "listPriceUsd": 0.02221309,
+ "verdicts": []
+}

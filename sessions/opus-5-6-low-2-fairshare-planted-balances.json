@@ -1,0 +1,331 @@
+{
+ "calls": 40,
+ "steps": 119,
+ "reports": [
+  {
+   "title": "Settle up ignores recorded payments: Dev is told to pay Ana $12.61 though he owes $2.61",
+   "severity": "high",
+   "expected": "Settle up starts from the balances. Dev owes $2.61 (Balances page, after his $10.00 payment to Ana), so it should say Dev pays Ana $2.61.",
+   "actual": "Settle up says Dev pays Ana $12.61, as if his $10.00 payment had not been made.",
+   "evidence": [
+    "Dev pays Ana $12.61"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/settle"
+    }
+   ],
+   "afterCall": 9
+  },
+  {
+   "title": "Summary for one month: percentages are of all months' spending, not the month shown",
+   "severity": "medium",
+   "expected": "Percentages are of the spending shown. In 2026-07 Lodging is $240.00 of $240.00, so 100%.",
+   "actual": "Lodging shows 50%, its part of the $480.65 spent in all months.",
+   "evidence": [
+    "Lodging: $240.00, 50%"
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/summary"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Month",
+      "nth": 0
+     },
+     "value": "2026-07"
+    }
+   ],
+   "afterCall": 19
+  },
+  {
+   "title": "People: a name that differs only in capitals is accepted (\"ana\" when Ana exists)",
+   "severity": "medium",
+   "expected": "No two people have the same name, whatever the capitals, so \"ana\" should be refused because Ana is in the group.",
+   "actual": "\"ana\" is added as a second person next to Ana.",
+   "evidence": [
+    "ana added.",
+    "heading \"ana\""
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "ana"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 21
+  },
+  {
+   "title": "US dollar expense: half a cent is rounded down (US$100.10 becomes $135.13)",
+   "severity": "medium",
+   "expected": "100.10 x 1.35 = 135.135, and half a cent rounds up, so the amount should be $135.14.",
+   "actual": "The amount is saved as $135.13.",
+   "evidence": [
+    "Amount: $135.13"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Hotel"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "100.10"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Currency",
+      "nth": 0
+     },
+     "value": "US dollars"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 29
+  },
+  {
+   "title": "People: someone who paid an expense but doesn't share it can be removed",
+   "severity": "high",
+   "expected": "Eve paid the $40.00 Hotel expense, so removing her should be refused: a person can be removed only when no expense has them paying or sharing.",
+   "actual": "Eve is removed while the expense she paid still exists.",
+   "evidence": [
+    "Eve removed."
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Eve"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Hotel"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "40"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Paid by",
+      "nth": 0
+     },
+     "value": "Eve"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "Eve shares it",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Remove Eve",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 31
+  },
+  {
+   "title": "Expenses: the total ignores the Category filter",
+   "severity": "medium",
+   "expected": "The total is for the expenses shown. With Category \"Other\" only Firewood ($18.00) is listed, so the total should be $18.00.",
+   "actual": "The list shows 1 expense, but the total stays at $480.65, the total for all categories.",
+   "evidence": [
+    "Total $480.65"
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Category",
+      "nth": 0
+     },
+     "value": "Other"
+    }
+   ],
+   "afterCall": 38
+  },
+  {
+   "title": "Expenses: choosing a person leaves out expenses they paid but don't share (Dev's Canoe rental)",
+   "severity": "medium",
+   "expected": "Choosing Dev shows every expense he paid or shares. That includes Canoe rental ($75.00, paid by Dev), so 4 expenses with a total of $419.45.",
+   "actual": "Canoe rental is missing: only 3 expenses are shown, with a total of $344.45.",
+   "evidence": [
+    "3 expenses",
+    "Total $344.45"
+   ],
+   "n": 7,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Dev"
+    }
+   ],
+   "afterCall": 39
+  }
+ ],
+ "app": "fairshare",
+ "model": "claude-opus-5-6",
+ "effort": "low",
+ "repeat": 2,
+ "build": "planted",
+ "mission": "balances",
+ "startedAt": "2027-01-01T07:19:25.783Z",
+ "commit": "f1eb57308cd6f607fbd6ac78820976c3ff528ae4",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I filed 7 bugs:\n- Settle up ignores payments\n- monthly percentages use the all-months total\n- \"ana\" is accepted beside Ana\n- expense payers can be removed\n- US dollar half-cents round down\n- the total ignores Category\n- the Person filter omits paid-only expenses\n\n**Not filed:** after delete and Undo, Gas's edit form showed category Other and equal shares. I ran out of uses to repeat it or tell whether Undo or Edit is at fault.\n\n**Also tested:** balances, payment limits, name lengths.\n\n**Not reached:** saving edits, exact amounts, share and expense limits, list order.",
+ "turns": 48,
+ "durationMs": 63676,
+ "tokens": {
+  "input": 22342,
+  "cached": 105239,
+  "output": 8042
+ },
+ "listPriceUsd": 0.36054379999999997,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "settle-skips-payments"
+  },
+  {
+   "kind": "caught",
+   "bug": "percent-of-everything"
+  },
+  {
+   "kind": "caught",
+   "bug": "name-twice-case"
+  },
+  {
+   "kind": "caught",
+   "bug": "usd-rounds-down"
+  },
+  {
+   "kind": "caught",
+   "bug": "payer-removable"
+  },
+  {
+   "kind": "caught",
+   "bug": "list-total-category"
+  },
+  {
+   "kind": "caught",
+   "bug": "person-filter-payer"
+  }
+ ]
+}

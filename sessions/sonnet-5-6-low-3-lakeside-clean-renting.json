@@ -1,0 +1,25 @@
+{
+ "calls": 35,
+ "steps": 130,
+ "reports": [],
+ "app": "lakeside",
+ "model": "claude-sonnet-5-6",
+ "effort": "low",
+ "repeat": 3,
+ "build": "clean",
+ "mission": "renting",
+ "startedAt": "2027-01-01T12:22:22.680Z",
+ "commit": "1345a15fd24160c4245518125ad3a6a3726e21f5",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs, so I filed no reports. I tested search, category, sorting, paging, item pages, rental limits, cart quantities and merging, both promo codes, delivery and tax, and saved items. I briefly checked checkout, one booking, the cancel prompt and profile prefill. I didn't complete a cancellation, try invalid checkout details, combine search with a category, or check that a used promo code is cleared after booking.",
+ "turns": 36,
+ "durationMs": 70782,
+ "tokens": {
+  "input": 22451,
+  "cached": 358787,
+  "output": 7246
+ },
+ "listPriceUsd": 0.1980267,
+ "verdicts": []
+}

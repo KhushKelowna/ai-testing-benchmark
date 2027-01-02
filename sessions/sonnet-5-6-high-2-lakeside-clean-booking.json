@@ -1,0 +1,25 @@
+{
+ "calls": 38,
+ "steps": 163,
+ "reports": [],
+ "app": "lakeside",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "repeat": 2,
+ "build": "clean",
+ "mission": "booking",
+ "startedAt": "2026-12-31T07:18:23.973Z",
+ "commit": "d1ac991dc0ece2791a563454519ff37d8bf2ec49",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs, so I filed none.\n\n**Tested:** checkout validation and totals, delivery at $150, promo removal and reset after booking, full and half refunds, Keep, saved items, profile prefill and clearing, reload persistence, and stock and date limits.\n\n**Not tested:** FIRST20 at exactly $100, search matching, a 1-day or 14-day booking limit pair (only 1-day booked, 15 rejected), phone numbers with punctuation, and the How it works page.",
+ "turns": 39,
+ "durationMs": 91625,
+ "tokens": {
+  "input": 22531,
+  "cached": 433441,
+  "output": 9581
+ },
+ "listPriceUsd": 0.22913410000000003,
+ "verdicts": []
+}

@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 185,
+ "reports": [],
+ "app": "shiftboard",
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "repeat": 1,
+ "build": "clean",
+ "mission": "shifts",
+ "startedAt": "2026-12-30T06:50:33.398Z",
+ "commit": "69bd5de84cd776a0dd260ec83388947fe9bf7544",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs and filed none; all 40 uses are spent.\n\n**Tested:**\n- Adding, editing and removing shifts: length limits, overnight overlaps, role filter, reload.\n- Breaks, overtime, night extra and pay, recalculated by hand.\n- Week status, copying, and one person's page.\n- Swaps: accept, refusal, withdrawal.\n- Time off: booking, cancelling, refusals.\n\n**Not tested:**\n- Booking more days than are left, or over other time off.\n- Copying into overlaps.\n- Declining swaps, or accepting on a day off.\n- Drafts on personal pages.\n- Invalid times.",
+ "turns": 41,
+ "durationMs": 72786,
+ "tokens": {
+  "input": 30352,
+  "cached": 218348,
+  "output": 8462
+ },
+ "listPriceUsd": 0.45562160000000007,
+ "verdicts": []
+}

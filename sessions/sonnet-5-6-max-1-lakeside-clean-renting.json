@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 138,
+ "reports": [],
+ "app": "lakeside",
+ "model": "claude-sonnet-5-6",
+ "effort": "max",
+ "repeat": 1,
+ "build": "clean",
+ "mission": "renting",
+ "startedAt": "2026-12-30T06:28:01.750Z",
+ "commit": "ff661b661dca46f87923ddb913f3329fa077df66",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs, so I filed none. All 40 uses are spent.\n\n**Tested:** search, three categories, sorting, paging, eight item pages, rental limits, stock caps, line merging, weekly discount, promo codes, delivery fee, tax, checkout totals, cart and saved counts, and reload. Amounts matched my own calculations, including at the $100 promo and $150 delivery limits.\n\n**Not tested:** the other six item pages, the Bikes category, some later sorted pages, booking, cancelling and profile.",
+ "turns": 41,
+ "durationMs": 149936,
+ "tokens": {
+  "input": 31625,
+  "cached": 648884,
+  "output": 18461
+ },
+ "listPriceUsd": 0.37583440000000007,
+ "verdicts": []
+}

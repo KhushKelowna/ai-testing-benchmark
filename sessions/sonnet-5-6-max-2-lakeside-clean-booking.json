@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 149,
+ "reports": [],
+ "app": "lakeside",
+ "model": "claude-sonnet-5-6",
+ "effort": "max",
+ "repeat": 2,
+ "build": "clean",
+ "mission": "booking",
+ "startedAt": "2026-12-31T07:19:17.169Z",
+ "commit": "d1ac991dc0ece2791a563454519ff37d8bf2ec49",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I filed no bugs, and all 40 uses are spent.\n\n**Passed:** checkout validation and totals, profile pre-fill, booking, cancelling and refunds, saved items, reload persistence and the stock limit.\n\n**Not a bug:** booking LR-1008 went through after I entered junk profile details. They apparently weren't saved, so checkout used the earlier valid ones.\n\n**Not checked:** delivery just below $150 after a discount, entering a code twice, date and day limits, search, sort, paging and profile error messages.",
+ "turns": 41,
+ "durationMs": 186956,
+ "tokens": {
+  "input": 34210,
+  "cached": 550183,
+  "output": 24619
+ },
+ "listPriceUsd": 0.43788830000000006,
+ "verdicts": []
+}

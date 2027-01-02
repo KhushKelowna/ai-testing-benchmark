@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 177,
+ "reports": [],
+ "app": "lakeside",
+ "model": "claude-haiku-5-5",
+ "effort": "max",
+ "repeat": 2,
+ "build": "clean",
+ "mission": "booking",
+ "startedAt": "2026-12-31T07:16:52.945Z",
+ "commit": "d1ac991dc0ece2791a563454519ff37d8bf2ec49",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "No bugs filed: nothing I checked broke a rule. Tested: gear search (padded, mixed case, description match, page reset); item pages; cart pricing and tax; 6/7/14-day rentals; LAKE10 and FIRST20 (thresholds, replacement, no stacking); delivery at $55, $130 and $150; checkout validation; booking; full, half and refused cancels; saved items, profile and persistence after reload. Not reached: category, sort and paging counts, quantity 0, letters in the phone field, and whether FIRST20 reuse across bookings breaks \"used once\".",
+ "turns": 42,
+ "durationMs": 295473,
+ "tokens": {
+  "input": 70782,
+  "cached": 1234925,
+  "output": 63328
+ },
+ "listPriceUsd": 0.05816144999999999,
+ "verdicts": []
+}

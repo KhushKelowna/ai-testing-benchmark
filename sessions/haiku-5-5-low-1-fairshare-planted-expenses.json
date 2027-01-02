@@ -1,0 +1,471 @@
+{
+ "calls": 35,
+ "steps": 126,
+ "reports": [
+  {
+   "title": "Equal split of $13.50 gives shares totalling $13.49 (leftover cent lost)",
+   "severity": "high",
+   "expected": "Shares add up to the amount ($13.50). With 4 sharers, 2 leftover cents go to the first two in People order: Ana $3.38, Ben $3.38, Cleo $3.37, Dev $3.37.",
+   "actual": "Ana $3.38, Ben $3.37, Cleo $3.37, Dev $3.37 = $13.49. One cent is lost.",
+   "evidence": [
+    "Amount: $13.50",
+    "Ana's share: $3.38",
+    "Ben's share: $3.37"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "USD test"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10.00"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Currency",
+      "nth": 0
+     },
+     "value": "US dollars"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 4
+  },
+  {
+   "title": "Exact-amount split saved although shares don't add up to the amount",
+   "severity": "high",
+   "expected": "Exact amounts must add up to the amount exactly. $4.00 + $5.99 = $9.99 against $10.00, so the expense should be refused.",
+   "actual": "Expense saved with Amount $10.00, Ana $4.00, Ben $5.99 (total $9.99).",
+   "evidence": [
+    "Amount: $10.00",
+    "Split by exact amounts",
+    "Ana's share: $4.00",
+    "Ben's share: $5.99"
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Exact test"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10.00"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Split",
+      "nth": 0
+     },
+     "value": "Exact amounts"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Exact amount for Ana",
+      "nth": 0
+     },
+     "value": "4.00"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Exact amount for Ben",
+      "nth": 0
+     },
+     "value": "5.99"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 9
+  },
+  {
+   "title": "US$0.10 converted to $0.13 instead of $0.14 (half cent not rounded up)",
+   "severity": "medium",
+   "expected": "US$0.10 × 1.35 = 0.135, rounded half a cent up to $0.14 CAD.",
+   "actual": "Amount saved as $0.13.",
+   "evidence": [
+    "Amount: $0.13",
+    "Paid in US dollars: $0.10"
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Round test"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "0.10"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Currency",
+      "nth": 0
+     },
+     "value": "US dollars"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 14
+  },
+  {
+   "title": "Same-date expenses listed oldest-added first, not newest-added first",
+   "severity": "medium",
+   "expected": "Newest date first; on the same date, the expense added last comes first. \"Second\" (added last, 2026-08-10) should be above \"First\".",
+   "actual": "\"First\" is listed above \"Second\", both dated 2026-08-10.",
+   "evidence": [
+    "heading \"First\"",
+    "$3.00, 2026-08-10, Food, paid by Ana",
+    "heading \"Second\"",
+    "$4.00, 2026-08-10, Food, paid by Ana"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "First"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "3.00"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Date",
+      "nth": 0
+     },
+     "value": "2026-08-10"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Second"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "4.00"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Date",
+      "nth": 0
+     },
+     "value": "2026-08-10"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/"
+    }
+   ],
+   "afterCall": 19
+  },
+  {
+   "title": "Undo restores a deleted expense with the wrong category (Food becomes Other)",
+   "severity": "high",
+   "expected": "Undo puts back the last deleted expense exactly as it was. Groceries was Food, so it should return as Food.",
+   "actual": "After delete and Undo, Groceries shows category Other.",
+   "evidence": [
+    "heading \"Groceries\"",
+    "$86.45, 2026-08-03, Other, paid by Ben"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Delete Groceries",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Yes, delete Groceries",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Undo",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 26
+  },
+  {
+   "title": "Expenses list total ignores filter when no expenses match (shows $480.65 with 0 expenses)",
+   "severity": "medium",
+   "expected": "The number and total above the list are for the expenses shown. With 0 expenses shown the total should be $0.00.",
+   "actual": "Category Food and Person Ben: \"0 expenses\" but \"Total $480.65\".",
+   "evidence": [
+    "0 expenses",
+    "Total $480.65"
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Delete Groceries",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Yes, delete Groceries",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Undo",
+      "nth": 0
+     }
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Ben"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Category",
+      "nth": 0
+     },
+     "value": "Food"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Category",
+      "nth": 0
+     },
+     "value": "All"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Everyone"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Ben"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Category",
+      "nth": 0
+     },
+     "value": "Food"
+    }
+   ],
+   "afterCall": 29
+  }
+ ],
+ "app": "fairshare",
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "repeat": 1,
+ "build": "planted",
+ "mission": "expenses",
+ "startedAt": "2026-12-30T11:29:59.668Z",
+ "commit": "f574dae6145de5a5b47f23fee15902beca3dc2f3",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "Summary: I tested the expense list (ordering, totals, category and person filters), adding expenses in CAD and USD, equal, by-shares and exact splits, share and amount limits, date limits, editing, deleting with confirmation, and undo. I filed six bugs. The main ones: leftover cents are lost in equal splits, exact amounts that don't reach the total are saved, US$0.10 rounds to $0.13, same-date ordering is wrong, undo restores the wrong category, and an empty filtered list shows the unfiltered total. Not tested: by-shares edits, the Balances, Settle up, Summary and People pages, and reload persistence. I had 5 uses left.",
+ "turns": 53,
+ "durationMs": 92407,
+ "tokens": {
+  "input": 30172,
+  "cached": 774258,
+  "output": 15144
+ },
+ "listPriceUsd": 0.02133938,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "odd-cents"
+  },
+  {
+   "kind": "caught",
+   "bug": "exact-under-total"
+  },
+  {
+   "kind": "caught",
+   "bug": "usd-rounds-down"
+  },
+  {
+   "kind": "caught",
+   "bug": "same-day-order"
+  },
+  {
+   "kind": "caught",
+   "bug": "undo-loses-category"
+  },
+  {
+   "kind": "undecided",
+   "why": "several-bugs",
+   "bugs": [
+    "list-total-category",
+    "undo-loses-category"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 145,
+ "reports": [],
+ "app": "fairshare",
+ "model": "claude-sonnet-5-6",
+ "effort": "max",
+ "repeat": 3,
+ "build": "clean",
+ "mission": "expenses",
+ "startedAt": "2027-01-01T12:30:49.431Z",
+ "commit": "1bcb059b967cac6300a0173550fc076f3261636d",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I filed no bugs and used all 40 turns.\n\n**Tested:** list order, totals and filters; adding and input limits; dollar rounding; all three splits; editing; delete and undo; reload.\n\n**Not tested:** the 0.01 minimum, Balances or Summary after changes, split order with newly added people.\n\n**Your call:** when editing, switching to \"Equally\" or \"By shares\" includes everyone, even non-sharers (Dev on Gas), so saving would charge them. If that breaks \"changes only what you change\", it's a bug.",
+ "turns": 41,
+ "durationMs": 153441,
+ "tokens": {
+  "input": 31003,
+  "cached": 611527,
+  "output": 18897
+ },
+ "listPriceUsd": 0.37397470000000005,
+ "verdicts": []
+}

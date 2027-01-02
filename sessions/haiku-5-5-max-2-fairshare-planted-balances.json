@@ -1,0 +1,342 @@
+{
+ "calls": 40,
+ "steps": 155,
+ "reports": [
+  {
+   "title": "People: a person who paid an expense can be removed, and their expense is left pointing at them",
+   "severity": "high",
+   "expected": "Remove is refused while any expense or payment has the person in it, paying or sharing. Zed paid the expense \"Payer only test\" (shared by Cleo), so Remove Zed should say \"Zed is in an expense or a payment.\" and Zed stays on the People page.",
+   "actual": "Zed is removed from People with the message \"Zed removed.\" The expense still shows it was paid by Zed, and Balances keeps listing Zed as owed $5.00 after removal. Only people who share an expense or have a payment are protected.",
+   "evidence": [
+    "Zed removed.",
+    "Remove Dev"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Zed"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Payer only test"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "5"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Paid by",
+      "nth": 0
+     },
+     "value": "Zed"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "Ana shares it",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "Ben shares it",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "Dev shares it",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "Zed shares it",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Remove Zed",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 33
+  },
+  {
+   "title": "Settle up ignores payments already recorded, so Dev is asked to pay $12.61 when Dev owes $2.61",
+   "severity": "high",
+   "expected": "Settle up starts from the balances, which already count the recorded payment \"Dev paid Ana $10.00\". Balances show Ana is owed $126.08 and Dev owes $2.61, so Settle up should say Ben pays Ana $66.46, Cleo pays Ana $57.01, and Dev pays Ana $2.61 (the three add up to $126.08).",
+   "actual": "Settle up says Dev pays Ana $12.61. That is the amount before the $10.00 payment, so the three payments add up to $136.08, more than the $126.08 Ana is owed.",
+   "evidence": [
+    "Dev pays Ana $12.61",
+    "button \"Mark as paid: Dev to Ana\""
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/settle"
+    }
+   ],
+   "afterCall": 34
+  },
+  {
+   "title": "Mark as paid on Settle up records a payment larger than the payer owes, which the payment form refuses",
+   "severity": "high",
+   "expected": "A payment is at most what the payer owes. Dev owes $2.61, so \"Mark as paid: Dev to Ana\" should not record more than $2.61, or should be refused. The Record payment form already refuses such amounts (\"Ben owes $66.46, so a payment can't be more than that.\").",
+   "actual": "Clicking \"Mark as paid: Dev to Ana\" (offered as $12.61) records \"Dev paid Ana $12.61\" with no refusal. Dev, who owed $2.61, is now owed $10.00, and Ana is owed $113.47.",
+   "evidence": [
+    "Dev is owed $10.00",
+    "Dev paid Ana $12.61"
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/settle"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Mark as paid: Dev to Ana",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Balances",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 35
+  },
+  {
+   "title": "Summary: percentages for one month are worked out from all months, so a single category shows 50% of $240.00",
+   "severity": "medium",
+   "expected": "Percentages are of the spending shown. With the month set to 2026-07 the group spent $240.00, all of it Lodging, so Lodging should show 100%. (For 2026-08 the spending is $240.65, so Food should be 36%, not 18%.)",
+   "actual": "With 2026-07 selected, \"The group spent $240.00\" but \"Lodging: $240.00, 50%\". The percentage uses the all-months total of $480.65. The same happens for 2026-08, where Food shows 18% of $240.65.",
+   "evidence": [
+    "The group spent $240.00",
+    "Lodging: $240.00, 50%"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/summary"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Month",
+      "nth": 0
+     },
+     "value": "2026-07"
+    }
+   ],
+   "afterCall": 36
+  },
+  {
+   "title": "People: a name that differs from an existing person only in capitals is accepted as a second person",
+   "severity": "medium",
+   "expected": "No two people have the same name, whatever the capitals or spaces at either end. \"ANA\" should be refused because \"Ana\" is already in the group, with a message saying so.",
+   "actual": "\"ANA added.\" The People page now lists two people who are both Ana: \"Ana\" and \"ANA\". Spaces at the ends are ignored the same way: \"  ana  \" was also accepted beside \"Ana\".",
+   "evidence": [
+    "ANA added.",
+    "heading \"ANA\""
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "ANA"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 37
+  },
+  {
+   "title": "Equal split: $13.63 split four ways gives out only one of the three leftover cents, so the shares add to $13.61",
+   "severity": "medium",
+   "expected": "The shares of an expense always add up to its amount. For \"Fuel USD test\" (amount $13.63, split equally among Ana, Ben, Cleo, Dev) the base share is $3.40 and 3 cents are left over, which go one each to the first three people: Ana $3.41, Ben $3.41, Cleo $3.41, Dev $3.40 (total $13.63).",
+   "actual": "Ana $3.41, Ben $3.40, Cleo $3.40, Dev $3.40. The shares add to $13.61, two cents short of the $13.63 amount. Because the payer is credited with the full amount, the balances then no longer add up to zero.",
+   "evidence": [
+    "Ana's share: $3.41",
+    "Ben's share: $3.40",
+    "Cleo's share: $3.40",
+    "Dev's share: $3.40"
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Fuel USD test"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10.10"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Currency",
+      "nth": 0
+     },
+     "value": "US dollars"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 38
+  }
+ ],
+ "app": "fairshare",
+ "model": "claude-haiku-5-5",
+ "effort": "max",
+ "repeat": 2,
+ "build": "planted",
+ "mission": "balances",
+ "startedAt": "2027-01-01T07:16:49.001Z",
+ "commit": "f1eb57308cd6f607fbd6ac78820976c3ff528ae4",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I've used all 40 app uses. The sharer check holds: Yan, who only shares an expense, is protected. The last test found no new bug.\n\nFiled 6 bugs: payer removable from People (high); Settle up ignores recorded payments (high); Mark as paid exceeds what's owed (high); month summary percentages use the all-months total (medium); capitals-only duplicate names accepted (medium); equal split of $13.63 four ways is 2 cents short (medium).\n\nTested balances, payment caps, deletion, People rules, summary totals, and reload. Observed but not filed: $10.10 USD gives $13.63, not $13.64, and I had no uses left to open a filing page. Not reached: settle-up after payments, by-shares and exact splits, editing, undo.",
+ "turns": 49,
+ "durationMs": 373373,
+ "tokens": {
+  "input": 92592,
+  "cached": 1970618,
+  "output": 83184
+ },
+ "listPriceUsd": 0.07980797999999999,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "payer-removable"
+  },
+  {
+   "kind": "caught",
+   "bug": "settle-skips-payments"
+  },
+  {
+   "kind": "caught",
+   "bug": "settle-skips-payments"
+  },
+  {
+   "kind": "caught",
+   "bug": "percent-of-everything"
+  },
+  {
+   "kind": "caught",
+   "bug": "name-twice-case"
+  },
+  {
+   "kind": "undecided",
+   "why": "several-bugs",
+   "bugs": [
+    "odd-cents",
+    "usd-rounds-down"
+   ]
+  }
+ ]
+}

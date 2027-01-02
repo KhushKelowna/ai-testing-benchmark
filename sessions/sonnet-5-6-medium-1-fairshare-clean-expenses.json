@@ -1,0 +1,25 @@
+{
+ "calls": 37,
+ "steps": 110,
+ "reports": [],
+ "app": "fairshare",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "repeat": 1,
+ "build": "clean",
+ "mission": "expenses",
+ "startedAt": "2026-12-30T06:36:18.818Z",
+ "commit": "4e0975f61749a776247095ac8b89c273c65b8a49",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I filed no bugs; everything I tried followed the rules.\n\n**Tested:** adding (amount, date, description, share limits), US rounding, all three splits and leftover cents, edit prefill and saving, list order, combined filters and totals, delete, keep, undo, undo clearing after navigation, balances.\n\n**Not tested:** undo after consecutive deletions, expense persistence after adding then reloading, settle up, summary, people.\n\n**Possible design question:** switching an equal split to shares gives unchecked people 1 share.",
+ "turns": 38,
+ "durationMs": 70119,
+ "tokens": {
+  "input": 21884,
+  "cached": 294539,
+  "output": 7389
+ },
+ "listPriceUsd": 0.1907719,
+ "verdicts": []
+}

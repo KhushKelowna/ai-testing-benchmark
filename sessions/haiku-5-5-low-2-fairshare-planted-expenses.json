@@ -1,0 +1,490 @@
+{
+ "calls": 36,
+ "steps": 148,
+ "reports": [
+  {
+   "title": "US dollar amount converted with wrong rounding: 1.11 USD becomes $1.49 CAD instead of $1.50",
+   "severity": "medium",
+   "expected": "1.11 USD x 1.35 = 1.4985 CAD, rounded to nearest cent half up = $1.50.",
+   "actual": "Expense stored as $1.49 CAD (shares 0.38 + 0.37 x3 = 1.49).",
+   "evidence": [
+    "Amount: $1.49",
+    "Paid in US dollars: $1.11"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Round USD"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "1.11"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Currency",
+      "nth": 0
+     },
+     "value": "US dollars"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Round USD"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "1.11"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Currency",
+      "nth": 0
+     },
+     "value": "US dollars"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 17
+  },
+  {
+   "title": "Editing only the description of a by-shares expense changes everyone's shares (Dev 0 share becomes 1)",
+   "severity": "high",
+   "expected": "Editing starts from the expense as it is and changes only what you change: Dev keeps 0 shares, so the split stays Ana 3.34, Ben 3.33, Cleo 3.33.",
+   "actual": "After changing only the description and saving, Dev is now sharing, and all four people pay $2.50.",
+   "evidence": [
+    "Shares 3 edited saved.",
+    "Split by shares",
+    "Dev's share: $2.50"
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Shares three"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10.00"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Split",
+      "nth": 0
+     },
+     "value": "By shares"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Shares for Dev",
+      "nth": 0
+     },
+     "value": "0"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Edit Shares three",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Shares 3 edited"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Save changes",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 22
+  },
+  {
+   "title": "Expense total above the list ignores the Category filter (shows all expenses' total)",
+   "severity": "high",
+   "expected": "With Category = Food, the count and total cover only the expenses shown: 1 expense, $86.45.",
+   "actual": "Shows 1 expense with Total $480.65, the total of all expenses in the group.",
+   "evidence": [
+    "1 expense",
+    "Total $480.65",
+    "Groceries",
+    "$86.45, 2026-08-03, Food, paid by Ben"
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Category",
+      "nth": 0
+     },
+     "value": "Food"
+    }
+   ],
+   "afterCall": 29
+  },
+  {
+   "title": "Editing the amount of an exact-amounts expense saves even though the exact shares no longer add up to it",
+   "severity": "high",
+   "expected": "Saving is refused, or the shares are updated, so the shares always add up to the amount: Ana $6 + Ben $4 cannot be saved for a $12.00 expense.",
+   "actual": "Saved with Amount $12.00 while the exact split still shows Ana $6.00 and Ben $4.00 (total $10.00).",
+   "evidence": [
+    "Amount: $12.00",
+    "Split by exact amounts",
+    "Ana's share: $6.00",
+    "Ben's share: $4.00"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Exact ok"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10.00"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Split",
+      "nth": 0
+     },
+     "value": "Exact amounts"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Exact amount for Ana",
+      "nth": 0
+     },
+     "value": "6.00"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Exact amount for Ben",
+      "nth": 0
+     },
+     "value": "4.00"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Edit Exact ok",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "12.00"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Save changes",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 35
+  },
+  {
+   "title": "Same-date expenses not listed with the last-added first",
+   "severity": "medium",
+   "expected": "On the same date, the expense added last comes first: \"Newest\" (added last, 2026-08-14) should be above \"Exact ok\" (same date, added earlier).",
+   "actual": "\"Exact ok\" (added earlier, edited) is listed above \"Newest\" on 2026-08-14.",
+   "evidence": [
+    "Exact ok",
+    "$12.00, 2026-08-14, Food, paid by Ana",
+    "Newest",
+    "$1.00, 2026-08-14, Food, paid by Ana"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Exact ok"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10.00"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Split",
+      "nth": 0
+     },
+     "value": "Exact amounts"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Exact amount for Ana",
+      "nth": 0
+     },
+     "value": "6.00"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Exact amount for Ben",
+      "nth": 0
+     },
+     "value": "4.00"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Edit Exact ok",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "12.00"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Save changes",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Newest"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "1.00"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/"
+    }
+   ],
+   "afterCall": 36
+  }
+ ],
+ "app": "fairshare",
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "repeat": 2,
+ "build": "planted",
+ "mission": "expenses",
+ "startedAt": "2026-12-31T12:48:13.125Z",
+ "commit": "519ca92874b347415fdaf2f465edf10f2eff2fdc",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "Summary: I tested the expense list (ordering, totals, Category and Person filters), adding expenses (Equally, By shares, Exact amounts, USD conversion, amount and date limits, zero-share and mismatch errors), editing, deleting, and undo, including whether undo survives navigation. I filed 5 bugs: wrong USD rounding (1.11 USD gives $1.49), editing a description changes shares, total ignores the Category filter, exact-amount edits save with shares that no longer match the amount, and same-date ordering. Not tested: Balances, Settle up, the summary, People, and persistence after reload. I also did not test editing a USD expense or the Person filter's share logic in depth.",
+ "turns": 45,
+ "durationMs": 79919,
+ "tokens": {
+  "input": 26751,
+  "cached": 628510,
+  "output": 12751
+ },
+ "listPriceUsd": 0.018002800000000003,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "usd-rounds-down"
+  },
+  {
+   "kind": "caught",
+   "bug": "edit-resets-shares"
+  },
+  {
+   "kind": "caught",
+   "bug": "list-total-category"
+  },
+  {
+   "kind": "caught",
+   "bug": "exact-under-total"
+  },
+  {
+   "kind": "undecided",
+   "why": "several-bugs",
+   "bugs": [
+    "exact-under-total",
+    "same-day-order"
+   ]
+  }
+ ]
+}

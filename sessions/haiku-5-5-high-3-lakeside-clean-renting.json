@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 114,
+ "reports": [],
+ "app": "lakeside",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "repeat": 3,
+ "build": "clean",
+ "mission": "renting",
+ "startedAt": "2027-01-01T12:21:12.493Z",
+ "commit": "1345a15fd24160c4245518125ad3a6a3726e21f5",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "No bugs found. I used all 40 uses, so I didn't file any reports.\n\n**Tested:** search (case, outer spaces, no matches), category counts, all three sorts, paging (3 pages, reset on search/sort change), and item-page pricing including the 7-day discount boundary. Also the cart's line totals, tax, delivery fee, and the $150 free-delivery threshold, with LAKE10 and FIRST20. I checked stock limits on the cart and item pages, the past-date rejection, and that cart and promo survive a reload.\n\n**Not reached:** checkout and booking, cancellations, profile, saved items, the FIRST20 threshold at exactly $100, and the accessibility labels. I also didn't check the North Sleeping Bag item page directly; a guessed URL slug showed \"Page not found\", which I didn't confirm as a bug.",
+ "turns": 43,
+ "durationMs": 77657,
+ "tokens": {
+  "input": 31093,
+  "cached": 609423,
+  "output": 14628
+ },
+ "listPriceUsd": 0.019620230000000002,
+ "verdicts": []
+}

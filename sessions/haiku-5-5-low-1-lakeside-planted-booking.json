@@ -1,0 +1,752 @@
+{
+ "calls": 37,
+ "steps": 111,
+ "reports": [
+  {
+   "title": "No 10% discount on 7-day rental line in cart",
+   "severity": "high",
+   "expected": "Rentals of 7 days or more get 10% off the item: 7 days × $7.00 = $44.10 line total, subtotal $44.10.",
+   "actual": "Line total and subtotal are $49.00 for 7 days at $7.00/day, no discount applied. The item page also shows $49.00.",
+   "evidence": [
+    "Drift Hammock",
+    "From 2026-06-10 for 7 days",
+    "Line total $49.00",
+    "Subtotal $49.00"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/drift-hammock"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "7"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Go to cart",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 5
+  },
+  {
+   "title": "Cart is not emptied after a booking is placed",
+   "severity": "high",
+   "expected": "When a booking is placed, the cart is emptied (Cart count 0).",
+   "actual": "After booking LR-1005 the cart still holds the Drift Hammock line; Cart (1) remains in the header and the cart page still lists it.",
+   "evidence": [
+    "link \"Cart (1)\" (current)",
+    "heading \"Your cart\"",
+    "heading \"Drift Hammock\"",
+    "Total $54.88"
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/drift-hammock"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "7"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Go to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Go to checkout",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Sam Tester"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Email",
+      "nth": 0
+     },
+     "value": "sam@example"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Phone",
+      "nth": 0
+     },
+     "value": "12345"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "I agree to the rental terms",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Place booking",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Email",
+      "nth": 0
+     },
+     "value": "sam@example.com"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Phone",
+      "nth": 0
+     },
+     "value": "5551234567"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Place booking",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/bookings"
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    }
+   ],
+   "afterCall": 10
+  },
+  {
+   "title": "Cancelling 1 day before start offers full refund instead of half",
+   "severity": "high",
+   "expected": "A booking starting 2026-06-11 (one day after today, 2026-06-10) gets half back when cancelled: $3.92 of $7.84.",
+   "actual": "The confirmation says full refund: \"Cancel LR-1005? You will get $7.84 back.\"",
+   "evidence": [
+    "heading \"Booking LR-1005\"",
+    "Starts 2026-06-11",
+    "Total $7.84",
+    "Cancel LR-1005? You will get $7.84 back."
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/drift-hammock"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Start date",
+      "nth": 0
+     },
+     "value": "2026-06-11"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Go to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Go to checkout",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Sam Tester"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Email",
+      "nth": 0
+     },
+     "value": "sam@example.com"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Phone",
+      "nth": 0
+     },
+     "value": "5551234567"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "I agree to the rental terms",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Place booking",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/bookings"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Cancel LR-1005",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 14
+  },
+  {
+   "title": "\"Keep\" button in cancel confirmation cancels the booking anyway",
+   "severity": "high",
+   "expected": "Clicking \"Keep LR-1003\" closes the prompt and nothing changes; cancellation happens only after \"Yes\".",
+   "actual": "After clicking Cancel LR-1003 and then Keep LR-1003, the booking shows as cancelled and $100.80 is refunded.",
+   "evidence": [
+    "heading \"Booking LR-1003\"",
+    "Starts 2026-06-11",
+    "Cancelled. $100.80 refunded."
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/bookings"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Cancel LR-1003",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Keep LR-1003",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 18
+  },
+  {
+   "title": "Tax excludes delivery fee in cart totals",
+   "severity": "medium",
+   "expected": "Tax is 12% of everything paid, delivery included: (45.00 - 4.50 + 15.00) × 12% = $6.66, total $62.16.",
+   "actual": "Tax shows $4.86 (12% of $40.50, delivery left out), total $60.36.",
+   "evidence": [
+    "Promo discount -$4.50",
+    "Delivery $15.00",
+    "Tax (12%) $4.86",
+    "Total $60.36"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/bookings"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Cancel LR-1003",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Keep LR-1003",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/item/heron-single"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "",
+      "nth": 0
+     },
+     "value": "LAKE10"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Apply code",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 19
+  },
+  {
+   "title": "Cart quantity can go above the stock on the line",
+   "severity": "high",
+   "expected": "A cart line can hold at most the stock shown (6 for Heron Single); \"One more\" should stop at 6.",
+   "actual": "Quantity increases to 7 while the line says 6 in stock; line total $315.00 is kept.",
+   "evidence": [
+    "Quantity 7 (6 in stock)",
+    "Line total $315.00",
+    "Subtotal $315.00"
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/heron-single"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "One more Heron Single",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "One more Heron Single",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "One more Heron Single",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "One more Heron Single",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "One more Heron Single",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "One more Heron Single",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 23
+  },
+  {
+   "title": "Saved items are lost after reloading the page",
+   "severity": "high",
+   "expected": "Saved items are kept when the page is reloaded: after saving Cedar Tent, Saved shows (1) after reload.",
+   "actual": "After clicking Save Cedar Tent and reloading, Saved shows (0) and the Cedar Tent button reads \"Save Cedar Tent\" again.",
+   "evidence": [
+    "link \"Saved (0)\"",
+    "link \"Cart (0)\"",
+    "button \"Save Cedar Tent\""
+   ],
+   "n": 7,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Save Cedar Tent",
+      "nth": 0
+     }
+    },
+    {
+     "do": "reload"
+    }
+   ],
+   "afterCall": 30
+  },
+  {
+   "title": "Delivery booking can be placed with no address",
+   "severity": "high",
+   "expected": "Delivery needs an address; with Delivery chosen and no address entered, Place booking should be refused.",
+   "actual": "With Delivery chosen and the Address left empty (checkout has no address field at all), the booking LR-1005 was placed for Heron Single.",
+   "evidence": [
+    "Booking LR-1005 placed",
+    "1 × Heron Single, 2026-06-10 for 1 day",
+    "Total $65.40"
+   ],
+   "n": 8,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Save Cedar Tent",
+      "nth": 0
+     }
+    },
+    {
+     "do": "reload"
+    },
+    {
+     "do": "open",
+     "route": "#/item/heron-single"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Go to checkout",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Sam Tester"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Email",
+      "nth": 0
+     },
+     "value": "sam@example.com"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Phone",
+      "nth": 0
+     },
+     "value": "5551234567"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "I agree to the rental terms",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Place booking",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 31
+  },
+  {
+   "title": "New search keeps the old page number, showing an empty list",
+   "severity": "high",
+   "expected": "A new search starts again at page 1. Searching \"board\" gives 3 items on Page 1 of 1.",
+   "actual": "After going to page 2 and searching \"board\", the list shows nothing under \"3 items found\" and the pager reads \"Page 2 of 1\".",
+   "evidence": [
+    "searchbox \"Search\" = \"board\"",
+    "3 items found",
+    "Page 2 of 1"
+   ],
+   "n": 9,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Next page",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "searchbox",
+      "name": "Search",
+      "nth": 0
+     },
+     "value": "board"
+    }
+   ],
+   "afterCall": 34
+  },
+  {
+   "title": "Search is case-sensitive: \"BOARD\" finds nothing, \"board\" finds 3",
+   "severity": "high",
+   "expected": "Capital letters don't matter in search, so \"BOARD\" finds the same 3 items as \"board\".",
+   "actual": "Searching \"BOARD\" on a fresh visit shows \"0 items found\" and \"Nothing matches\", while \"board\" shows 3 items.",
+   "evidence": [
+    "searchbox \"Search\" = \"BOARD\"",
+    "0 items found",
+    "Nothing matches. Try a shorter search or another category."
+   ],
+   "n": 10,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "searchbox",
+      "name": "Search",
+      "nth": 0
+     },
+     "value": "BOARD"
+    }
+   ],
+   "afterCall": 37
+  }
+ ],
+ "app": "lakeside",
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "repeat": 1,
+ "build": "planted",
+ "mission": "booking",
+ "startedAt": "2026-12-30T11:17:25.404Z",
+ "commit": "c28c6908eb2666dfeff32bf5398b2c3190c33bc4",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "Summary: I tested the cart and promo codes, delivery and totals, checkout validation and placing bookings, cancelling (refund amounts, Keep and Yes), profile saving and checkout prefill, saved items across reloads, and search, paging and sort. I filed 10 bugs: no 7-day discount, cart not emptied after booking, wrong refund for 1 day before start, Keep cancelling the booking, tax excluding delivery, quantity above stock, saved items lost on reload, delivery booking with no address, search not resetting page, and search being case-sensitive. Not tested: the item page's save button, categories, sort order, the 6-per-page limit, cancelling a booking's second time, and the promo code replacement rule. I had 3 uses left.",
+ "turns": 54,
+ "durationMs": 94075,
+ "tokens": {
+  "input": 28905,
+  "cached": 845722,
+  "output": 14175
+ },
+ "listPriceUsd": 0.021315119999999993,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "weekly-boundary"
+  },
+  {
+   "kind": "undecided",
+   "why": "several-bugs",
+   "bugs": [
+    "weekly-boundary",
+    "cart-not-cleared"
+   ]
+  },
+  {
+   "kind": "caught",
+   "bug": "late-refund-full"
+  },
+  {
+   "kind": "undecided",
+   "why": "several-bugs",
+   "bugs": [
+    "late-refund-full",
+    "keep-cancels"
+   ]
+  },
+  {
+   "kind": "caught",
+   "bug": "delivery-untaxed"
+  },
+  {
+   "kind": "caught",
+   "bug": "cart-over-stock"
+  },
+  {
+   "kind": "caught",
+   "bug": "saved-lost"
+  },
+  {
+   "kind": "undecided",
+   "why": "several-bugs",
+   "bugs": [
+    "delivery-untaxed",
+    "address-optional"
+   ]
+  },
+  {
+   "kind": "caught",
+   "bug": "filter-keeps-page"
+  },
+  {
+   "kind": "caught",
+   "bug": "search-case"
+  }
+ ]
+}

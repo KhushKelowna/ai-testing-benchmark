@@ -1,0 +1,359 @@
+{
+ "calls": 37,
+ "steps": 134,
+ "reports": [
+  {
+   "title": "US dollar amount 0.10 converts to 0.13 CAD instead of 0.14 (half cent not rounded up)",
+   "severity": "medium",
+   "expected": "0.10 USD x 1.35 = 0.135 CAD, rounded to nearest cent half up = $0.14 CAD.",
+   "actual": "The expense is saved as $0.13 CAD.",
+   "evidence": [
+    "heading \"USD half cent\"",
+    "$0.13, 2026-08-14, Food, paid by Ana"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "USD half cent"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "0.10"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Currency",
+      "nth": 0
+     },
+     "value": "US dollars"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/"
+    }
+   ],
+   "afterCall": 7
+  },
+  {
+   "title": "Equal split of a US-dollar expense loses a cent: shares add to $13.49 for a $13.50 expense",
+   "severity": "high",
+   "expected": "Shares always add up to the amount ($13.50). With 1350 cents over 4 people: 337 each, and the 2 leftover cents go one each to the first two people: Ana $3.38, Ben $3.38, Cleo $3.37, Dev $3.37.",
+   "actual": "Ana $3.38, Ben $3.37, Cleo $3.37, Dev $3.37 — total $13.49, one cent short of the $13.50 amount.",
+   "evidence": [
+    "Amount: $13.50",
+    "Ana's share: $3.38",
+    "Ben's share: $3.37",
+    "Dev's share: $3.37"
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Equal USD"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Currency",
+      "nth": 0
+     },
+     "value": "US dollars"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10.00"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 15
+  },
+  {
+   "title": "Add expense refuses US$10000.00 with \"at most 10000.00\" (limit applied after conversion, not in the paid currency)",
+   "severity": "medium",
+   "expected": "Amount limit is 0.01 to 10000.00 in the currency it was paid in, so US$10000.00 is allowed (saved as $13500.00 CAD).",
+   "actual": "Adding a US dollar expense of 10000.00 is blocked with \"An amount can be at most 10000.00.\" and nothing is saved.",
+   "evidence": [
+    "textbox \"Amount\" = \"10000.00\"",
+    "combobox \"Currency\" = \"US dollars\" options: Canadian dollars | US dollars",
+    "An amount can be at most 10000.00."
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Equal USD"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Currency",
+      "nth": 0
+     },
+     "value": "US dollars"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10.00"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Too big"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10000.01"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Max USD"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Currency",
+      "nth": 0
+     },
+     "value": "US dollars"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10000.00"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 18
+  },
+  {
+   "title": "Person filter leaves out expenses the person paid (Dev's Canoe rental missing when Person = Dev)",
+   "severity": "high",
+   "expected": "Choosing a person shows every expense they paid or share. Canoe rental ($75.00, paid by Dev) should be listed, making 4 expenses and a total of $419.45.",
+   "actual": "Only 3 expenses are listed, total $344.45. Canoe rental, paid by Dev, is missing.",
+   "evidence": [
+    "combobox \"Person\" = \"Dev\" options: Everyone | Ana | Ben | Cleo | Dev",
+    "3 expenses",
+    "Total $344.45"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Dev"
+    }
+   ],
+   "afterCall": 32
+  },
+  {
+   "title": "Undo restores a deleted expense with the wrong category (Groceries Food becomes Other)",
+   "severity": "high",
+   "expected": "Undo puts back the last deleted expense exactly as it was. Groceries was Food, so after delete and Undo it should show Food.",
+   "actual": "After Delete Groceries, Yes, then Undo, Groceries is listed with category Other instead of Food.",
+   "evidence": [
+    "heading \"Groceries\"",
+    "$86.45, 2026-08-03, Other, paid by Ben"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Delete Groceries",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Yes, delete Groceries",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Undo",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 35
+  }
+ ],
+ "app": "fairshare",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "repeat": 1,
+ "build": "planted",
+ "mission": "expenses",
+ "startedAt": "2026-12-30T06:08:38.065Z",
+ "commit": "1bca035e5f0cb6cb06db722e9980a7b9b8f12724",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "Summary: I tested adding expenses in CAD and USD, the half-cent and 10000 limits, the date limit, equal, by-shares and exact splits (including a payer who doesn't share), the share 0–20 limit, the list order, the person filter, edit, delete and undo. I filed 5 bugs: USD half-cent rounding, an equal split one cent short for USD amounts, a US$10000 amount wrongly refused, the Dev person filter dropping an expense Dev paid, and undo restoring Groceries as Other instead of Food. Not tested: balances, settle up, payments, people, summary, persistence after reload, and the exact-amount edit path. I used 37 of 40 uses.",
+ "turns": 48,
+ "durationMs": 108580,
+ "tokens": {
+  "input": 34959,
+  "cached": 847284,
+  "output": 17748
+ },
+ "listPriceUsd": 0.024329039999999996,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "usd-rounds-down"
+  },
+  {
+   "kind": "caught",
+   "bug": "odd-cents"
+  },
+  {
+   "kind": "undecided",
+   "why": "paths-split",
+   "bugs": [
+    "top-amount-refused"
+   ]
+  },
+  {
+   "kind": "caught",
+   "bug": "person-filter-payer"
+  },
+  {
+   "kind": "caught",
+   "bug": "undo-loses-category"
+  }
+ ]
+}

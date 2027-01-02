@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 139,
+ "reports": [],
+ "app": "lakeside",
+ "model": "claude-opus-5-6",
+ "effort": "low",
+ "repeat": 1,
+ "build": "clean",
+ "mission": "renting",
+ "startedAt": "2026-12-30T06:28:48.196Z",
+ "commit": "ff661b661dca46f87923ddb913f3329fa077df66",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I've used all 40 uses, so this is my summary: I found no bugs and filed none.\n\n**Tested:** search, categories, sorting, paging, rental limits, line merging, weekly discount, both promo codes, delivery and tax, including the exact $100 and $150 limits. Checkout, profile, bookings and cancelling got lighter checks.\n\n**Unclear rule:** FIRST20 worked again on a second booking. I didn't file it, because \"used once\" may only mean once per cart.\n\n**Not reached:** most item pages, no-result searches, unsaving, \"Keep\" when cancelling, and reloading saved items or bookings.",
+ "turns": 41,
+ "durationMs": 51136,
+ "tokens": {
+  "input": 22775,
+  "cached": 157147,
+  "output": 6122
+ },
+ "listPriceUsd": 0.3359734,
+ "verdicts": []
+}

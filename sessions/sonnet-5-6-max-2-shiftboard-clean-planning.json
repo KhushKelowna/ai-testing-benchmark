@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 145,
+ "reports": [],
+ "app": "shiftboard",
+ "model": "claude-sonnet-5-6",
+ "effort": "max",
+ "repeat": 2,
+ "build": "clean",
+ "mission": "planning",
+ "startedAt": "2026-12-31T07:35:47.721Z",
+ "commit": "71360e6f99446ae26daa295544ee00e95d1b2988",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs and filed none; all 40 uses are spent.\n\n**Tested:**\n- **Time off:** day limit, weekends, overlaps, shift days, cancelling\n- **Publishing:** published and changed status\n- **Copying:** days off, repeat copies, overnight clashes across weeks, role filter\n- **Personal pages:** drafts hidden, order\n- **Swaps:** clashes, back-to-back shifts, days off, re-offering, declining, edit/removal, reload\n\n**Not tested:** Hours and pay, rejection of shifts under 2 or over 12 hours, and yesterday's overnight shift on personal pages.",
+ "turns": 41,
+ "durationMs": 166884,
+ "tokens": {
+  "input": 43244,
+  "cached": 833504,
+  "output": 21840
+ },
+ "listPriceUsd": 0.47456640000000005,
+ "verdicts": []
+}

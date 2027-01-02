@@ -1,0 +1,25 @@
+{
+ "calls": 37,
+ "steps": 150,
+ "reports": [],
+ "app": "shiftboard",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "repeat": 1,
+ "build": "clean",
+ "mission": "shifts",
+ "startedAt": "2026-12-30T06:49:00.319Z",
+ "commit": "69bd5de84cd776a0dd260ec83388947fe9bf7544",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs, so I filed none.\n\n**Tested:** shift-length limits, overlaps (including overnight and across weeks), add, edit and remove, booked days off, role filter, break threshold, overtime, night pay, published/changed status, withdrawing offers, copy last week, and one accepted swap.\n\n**Not tested:** people's own pages, booking or cancelling time off, declining swaps, accepting clashing swaps. Reload was only checked after removing a shift.",
+ "turns": 38,
+ "durationMs": 91404,
+ "tokens": {
+  "input": 31297,
+  "cached": 559897,
+  "output": 10015
+ },
+ "listPriceUsd": 0.28119570000000005,
+ "verdicts": []
+}

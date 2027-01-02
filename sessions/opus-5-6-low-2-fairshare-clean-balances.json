@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 147,
+ "reports": [],
+ "app": "fairshare",
+ "model": "claude-opus-5-6",
+ "effort": "low",
+ "repeat": 2,
+ "build": "clean",
+ "mission": "balances",
+ "startedAt": "2026-12-31T07:26:21.332Z",
+ "commit": "256be1f4d56c808429ffdc924f5280791334ad46",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs and filed no reports; every amount I worked out matched the app.\n\n**Tested:**\n- balances\n- payment limits and deletion\n- settling up, including several creditors\n- adding and removing people\n- summary months and percentages\n- US dollar rounding\n- all three split types\n- editing, undo and reload\n\n**Not tested:**\n- expense amount, date and share limits\n- invalid exact splits\n- undo after leaving the page\n- most filter combinations and same-date ordering\n- blank names\n- removing someone with 0 shares\n- settling up with tied balances",
+ "turns": 41,
+ "durationMs": 56783,
+ "tokens": {
+  "input": 19513,
+  "cached": 101180,
+  "output": 6768
+ },
+ "listPriceUsd": 0.31162,
+ "verdicts": []
+}

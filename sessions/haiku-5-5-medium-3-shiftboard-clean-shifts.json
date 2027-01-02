@@ -1,0 +1,25 @@
+{
+ "calls": 38,
+ "steps": 150,
+ "reports": [],
+ "app": "shiftboard",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "repeat": 3,
+ "build": "clean",
+ "mission": "shifts",
+ "startedAt": "2027-01-02T07:16:10.134Z",
+ "commit": "b633508615237f637489b477b65ebbf7803de8e4",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs in what I tested. Checks I ran by hand on the week 09-14 rota and the copied weeks matched the rules: hours, breaks, overtime at 41.5 paid hours, night pay, the 2 to 12 hour limits, overlap rejection including overnight shifts, edits, removals, role filter, publish status, the person page, copy-last-week (including a repeat copy adding nothing), and time-off clashes with shifts. Not tested: swaps (offer, accept, and offer withdrawn on edit), cancelling time off, the 10-day allowance limit, and reload persistence. I used 38 of 40 uses.",
+ "turns": 45,
+ "durationMs": 107565,
+ "tokens": {
+  "input": 57638,
+  "cached": 1231992,
+  "output": 21464
+ },
+ "listPriceUsd": 0.034570519999999993,
+ "verdicts": []
+}

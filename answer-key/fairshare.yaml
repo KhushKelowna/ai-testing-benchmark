@@ -1,0 +1,192 @@
+# The planted bugs in Fair Share. The tester never sees this file (REQ-BLIND).
+#
+# `proof` is a scripted way to show the bug. CI replays every proof and checks that the scorer pins it on
+# exactly this bug (REQ-KEY-003). Difficulty was set before any live run: easy = seen by using the page once;
+# medium = needs a deliberate second step; hard = needs a boundary or a sum worked out by hand.
+
+- id: odd-cents
+  title: Only one leftover cent is given out when a cost is split equally
+  area: Splitting
+  difficulty: hard
+  rule: The shares of an expense always add up to its amount.
+  proof:
+    steps:
+      - open: "#/add"
+      - fill: [textbox, Description, Tea]
+      - fill: [textbox, Amount, "10.02"]
+      - click: [button, Add expense]
+    evidence: ["Ana's share: $2.51", "Ben's share: $2.50"]
+
+- id: zero-share-cent
+  title: Someone with 0 shares is charged a leftover cent
+  area: Splitting
+  difficulty: hard
+  rule: Cents left over go one each to the first people with a share above 0.
+  proof:
+    steps:
+      - open: "#/add"
+      - fill: [textbox, Description, Tea]
+      - fill: [textbox, Amount, "10.00"]
+      - choose: [combobox, Split, By shares]
+      - fill: [spinbutton, Shares for Ana, "0"]
+      - click: [button, Add expense]
+    evidence: ["Ana's share: $0.01"]
+
+- id: exact-under-total
+  title: Exact amounts that add up to less than the total are accepted
+  area: Splitting
+  difficulty: medium
+  rule: Exact amounts must add up to the amount exactly.
+  proof:
+    steps:
+      - open: "#/add"
+      - fill: [textbox, Description, Tea]
+      - fill: [textbox, Amount, "10.00"]
+      - choose: [combobox, Split, Exact amounts]
+      - fill: [textbox, Exact amount for Ana, "4.00"]
+      - click: [button, Add expense]
+    evidence: ["Tea saved.", "Ana's share: $4.00"]
+
+- id: same-day-order
+  title: Expenses of the same date are listed with the oldest entry first
+  area: Expenses
+  difficulty: medium
+  rule: On the same date, the one added last comes first.
+  proof:
+    steps:
+      - open: "#/add"
+      - fill: [textbox, Description, Tea]
+      - fill: [textbox, Amount, "8.00"]
+      - fill: [date, Date, "2026-08-12"]
+      - click: [button, Add expense]
+      - open: "#/"
+    evidence: ['heading "Firewood"', 'heading "Tea"']
+
+- id: person-filter-payer
+  title: Choosing a person leaves out expenses they paid but don't share
+  area: Expenses
+  difficulty: medium
+  rule: Choosing a person shows every expense they paid or share.
+  proof:
+    steps: [{ choose: [combobox, Person, Dev] }]
+    evidence: ["3 expenses"]
+
+- id: list-total-category
+  title: The total above the list ignores the chosen category
+  area: Expenses
+  difficulty: easy
+  rule: The number and the total above the list are for the expenses shown.
+  proof:
+    steps: [{ choose: [combobox, Category, Food] }]
+    evidence: ["Total $480.65"]
+
+- id: edit-resets-shares
+  title: Editing an expense split by shares sets everyone to 1 share
+  area: Changing and deleting
+  difficulty: medium
+  rule: Editing starts from the expense as it is.
+  proof:
+    steps: [{ open: "#/edit/x3" }]
+    evidence: ['spinbutton "Shares for Dev" = "1"']
+
+- id: undo-loses-category
+  title: Undo brings an expense back in the category Other
+  area: Changing and deleting
+  difficulty: medium
+  rule: Undo puts back the last expense you deleted exactly as it was.
+  proof:
+    steps:
+      - click: [button, Delete Gas]
+      - click: [button, "Yes, delete Gas"]
+      - click: [button, Undo]
+    evidence: ["$61.20, 2026-08-08, Other, paid by Cleo"]
+
+- id: settle-skips-payments
+  title: Settle up ignores the payments already made
+  area: Balances and settling up
+  difficulty: medium
+  rule: Settle up starts from the balances.
+  proof:
+    steps: [{ open: "#/settle" }]
+    evidence: ["Dev pays Ana $12.61"]
+
+- id: name-twice-case
+  title: A second person with the same name in other capitals can be added
+  area: People and summary
+  difficulty: medium
+  rule: No two people have the same name, whatever the capitals.
+  proof:
+    steps: [{ open: "#/people" }, { fill: [textbox, Name, ana] }, { click: [button, Add person] }]
+    evidence: ["ana added."]
+
+- id: payer-removable
+  title: Someone who paid for an expense but doesn't share it can be removed
+  area: People and summary
+  difficulty: hard
+  rule: Someone can be removed only when no expense has them in it, paying or sharing.
+  proof:
+    steps:
+      - open: "#/people"
+      - fill: [textbox, Name, Eve]
+      - click: [button, Add person]
+      - open: "#/add"
+      - fill: [textbox, Description, Tea]
+      - fill: [textbox, Amount, "8.00"]
+      - choose: [combobox, Paid by, Eve]
+      - click: [checkbox, Eve shares it]
+      - click: [button, Add expense]
+      - open: "#/people"
+      - click: [button, Remove Eve]
+    evidence: ["Eve removed."]
+
+- id: usd-rounds-down
+  title: US dollar amounts are always rounded down
+  area: Expenses
+  difficulty: hard
+  rule: US dollars are changed at 1.35 and rounded to the nearest cent, half a cent up.
+  proof:
+    steps:
+      - open: "#/add"
+      - fill: [textbox, Description, Tea]
+      - fill: [textbox, Amount, "10.02"]
+      - choose: [combobox, Currency, US dollars]
+      - click: [button, Add expense]
+    evidence: ["Amount: $13.52"]
+
+- id: month-last-day
+  title: The summary of a month leaves out its last day
+  area: People and summary
+  difficulty: hard
+  rule: The summary shows what the group spent for all months or one whole month.
+  proof:
+    steps:
+      - open: "#/add"
+      - fill: [textbox, Description, Tea]
+      - fill: [textbox, Amount, "8.00"]
+      - fill: [date, Date, "2026-07-31"]
+      - click: [button, Add expense]
+      - open: "#/summary"
+      - choose: [combobox, Month, "2026-07"]
+    evidence: ["The group spent $240.00"]
+
+- id: percent-of-everything
+  title: A month's percentages are of the spending of all months
+  area: People and summary
+  difficulty: medium
+  rule: Percentages are of the spending shown.
+  proof:
+    steps: [{ open: "#/summary" }, { choose: [combobox, Month, "2026-07"] }]
+    evidence: ["Lodging: $240.00, 50%"]
+
+- id: top-amount-refused
+  title: An amount of exactly 10000.00 is refused
+  area: Expenses
+  difficulty: hard
+  rule: An amount is from 0.01 to 10000.00.
+  proof:
+    steps:
+      - open: "#/add"
+      - fill: [textbox, Description, Tea]
+      - fill: [textbox, Amount, "10000.00"]
+      - click: [button, Add expense]
+    evidence: ["An amount can be at most 10000.00."]

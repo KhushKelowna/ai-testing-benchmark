@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 171,
+ "reports": [],
+ "app": "lakeside",
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "repeat": 3,
+ "build": "clean",
+ "mission": "renting",
+ "startedAt": "2027-01-01T12:24:02.531Z",
+ "commit": "1345a15fd24160c4245518125ad3a6a3726e21f5",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs and filed none. I used all 40 uses.\n\n**Tested, and matched the rules:**\n- Search, categories, sorting and paging\n- Two item pages in full\n- Date, length and stock limits\n- Weekly discount and cart line merging\n- Promo codes, delivery threshold and tax\n- Checkout checks, profile fill-in, booking, cancelling and reloads\n\n**Not covered:**\n- Most other item pages\n- The message for an unknown promo code (only seen after a reload)\n- Empty item fields\n- Unsaving items\n- Cancelling the same booking twice, beyond seeing its button disappear",
+ "turns": 41,
+ "durationMs": 62963,
+ "tokens": {
+  "input": 23309,
+  "cached": 202431,
+  "output": 7204
+ },
+ "listPriceUsd": 0.37091820000000003,
+ "verdicts": []
+}

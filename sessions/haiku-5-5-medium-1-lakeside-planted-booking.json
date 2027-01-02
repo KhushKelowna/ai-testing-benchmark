@@ -1,0 +1,746 @@
+{
+ "calls": 38,
+ "steps": 116,
+ "reports": [
+  {
+   "title": "Checkout accepts an email address with no domain suffix and places the booking",
+   "severity": "high",
+   "expected": "Email must be an address such as sam@example.com. An email like sam@example (no dot-domain) should be rejected with a message and no booking placed.",
+   "actual": "With Email \"sam@example\", name, a valid 10-digit phone and the terms checked, Place booking succeeds and shows \"Booking LR-1005 placed\".",
+   "evidence": [
+    "Booking LR-1005 placed",
+    "Thanks. We'll have your gear ready.",
+    "1 × Calm Water Board, 2026-06-10 for 7 days"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/calm-water"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "7"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/checkout"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Sam"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Email",
+      "nth": 0
+     },
+     "value": "sam@example"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Phone",
+      "nth": 0
+     },
+     "value": "5551234567"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "I agree to the rental terms",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Place booking",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 11
+  },
+  {
+   "title": "Cart is not emptied after a booking is placed",
+   "severity": "high",
+   "expected": "When a booking is placed the cart is emptied, so Cart shows (0) and the cart page is empty.",
+   "actual": "After booking LR-1005 was placed, the cart still holds the same line (1 unit, 7 days) and Cart shows 1.",
+   "evidence": [
+    "link \"Cart (1)\" (current)",
+    "heading \"Your cart\"",
+    "heading \"Calm Water Board\"",
+    "From 2026-06-10 for 7 days"
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/calm-water"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "7"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/checkout"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Sam"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Email",
+      "nth": 0
+     },
+     "value": "sam@example"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Phone",
+      "nth": 0
+     },
+     "value": "5551234567"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "I agree to the rental terms",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Place booking",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    }
+   ],
+   "afterCall": 12
+  },
+  {
+   "title": "10% discount for rentals of 7+ days is not applied in cart or booking",
+   "severity": "high",
+   "expected": "A 7-day rental of Calm Water Board at $40/day for 1 unit should cost $280 less 10% = $252 line total, subtotal $252, tax $30.24, total $282.24.",
+   "actual": "Line total and subtotal are $280.00, no weekly discount applied; total $313.60 is charged and stored on the booking.",
+   "evidence": [
+    "From 2026-06-10 for 7 days",
+    "Line total $280.00",
+    "Subtotal $280.00",
+    "Total $313.60"
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/calm-water"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "7"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/checkout"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Sam"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Email",
+      "nth": 0
+     },
+     "value": "sam@example"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Phone",
+      "nth": 0
+     },
+     "value": "5551234567"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "I agree to the rental terms",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Place booking",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    }
+   ],
+   "afterCall": 12
+  },
+  {
+   "title": "Cancelling a booking 1 day before start offers a full refund instead of half",
+   "severity": "high",
+   "expected": "Today is 2026-06-10. LR-1003 starts 2026-06-11, so it is 1 day before start and should get half back: $50.40 of the $100.80 total.",
+   "actual": "The confirmation reads \"Cancel LR-1003? You will get $100.80 back.\" — the full amount.",
+   "evidence": [
+    "Starts 2026-06-11",
+    "Total $100.80",
+    "Cancel LR-1003? You will get $100.80 back."
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/calm-water"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "7"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/checkout"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Sam"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Email",
+      "nth": 0
+     },
+     "value": "sam@example"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Phone",
+      "nth": 0
+     },
+     "value": "5551234567"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "I agree to the rental terms",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Place booking",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "open",
+     "route": "#/bookings"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Cancel LR-1003",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 13
+  },
+  {
+   "title": "\"Keep\" in the cancel confirmation cancels the booking anyway",
+   "severity": "high",
+   "expected": "Clicking \"Keep LR-1003\" at the cancel prompt should leave the booking unchanged. Nothing changes unless the customer says yes.",
+   "actual": "After opening the prompt for LR-1003 and clicking \"Keep LR-1003\", the booking shows \"Cancelled. $100.80 refunded.\" and its Cancel button is gone.",
+   "evidence": [
+    "heading \"Booking LR-1003\"",
+    "2 × Heron Single, 2026-06-11 for 1 day",
+    "Cancelled. $100.80 refunded."
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/bookings"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Cancel LR-1003",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Keep LR-1003",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/bookings"
+    }
+   ],
+   "afterCall": 17
+  },
+  {
+   "title": "Tax leaves out the $15 delivery fee",
+   "severity": "medium",
+   "expected": "Tax is 12% of everything paid, delivery included: ($40 + $15) x 12% = $6.60, so total $61.60.",
+   "actual": "With Delivery selected, Delivery shows $15.00 but Tax is $4.80 (12% of $40 only) and Total is $59.80.",
+   "evidence": [
+    "Subtotal $40.00",
+    "Delivery $15.00",
+    "Tax (12%) $4.80",
+    "Total $59.80"
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/calm-water"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 22
+  },
+  {
+   "title": "Glide Race Board item page is blank with a script error",
+   "severity": "high",
+   "expected": "Clicking \"View Glide Race Board\" opens its item page with description, price ($55.00 a day), stock (2 in stock) and the add-to-cart controls.",
+   "actual": "The page at #/item/glide-race shows nothing below the menu and reports \"TypeError: Cannot read properties of undefined (reading 'length')\". Other items open correctly.",
+   "evidence": [
+    "Cart (1)",
+    "(nothing below the menu)",
+    "page error: TypeError: Cannot read properties of undefined (reading 'length')"
+   ],
+   "n": 7,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/calm-water"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "",
+      "nth": 0
+     },
+     "value": "LAKE10"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Apply code",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Remove LAKE10",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "",
+      "nth": 0
+     },
+     "value": "FIRST20"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Apply code",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/item/glide-race-board"
+    },
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Glide Race Board",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Glide Race Board",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 28
+  },
+  {
+   "title": "Delivery booking is placed with an empty address",
+   "severity": "high",
+   "expected": "With Delivery chosen, an address is required. Placing the booking with the Address left empty should be refused with a message.",
+   "actual": "With Delivery selected and no address (Name, valid email, valid phone and terms filled in), Place booking succeeds and shows \"Booking LR-1005 placed\" with Total $59.80 (delivery included).",
+   "evidence": [
+    "Booking LR-1005 placed",
+    "Thanks. We'll have your gear ready.",
+    "1 × Calm Water Board, 2026-06-10 for 1 day",
+    "Total $59.80"
+   ],
+   "n": 8,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/calm-water"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Go to checkout",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Sam"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Email",
+      "nth": 0
+     },
+     "value": "sam@example.com"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Phone",
+      "nth": 0
+     },
+     "value": "5551234567"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "I agree to the rental terms",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Place booking",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 34
+  },
+  {
+   "title": "Saved items are lost on reload",
+   "severity": "high",
+   "expected": "Saved items are kept when the page is reloaded, so Cedar Tent saved before a reload still shows under Saved (1).",
+   "actual": "After saving Cedar Tent and reloading, the header reads Saved (0) and the Saved page says \"Nothing saved yet.\"",
+   "evidence": [
+    "link \"Saved (0)\" (current)",
+    "heading \"Saved items\"",
+    "Nothing saved yet."
+   ],
+   "n": 9,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Save Cedar Tent",
+      "nth": 0
+     }
+    },
+    {
+     "do": "reload"
+    },
+    {
+     "do": "open",
+     "route": "#/saved"
+    }
+   ],
+   "afterCall": 37
+  }
+ ],
+ "app": "lakeside",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "repeat": 1,
+ "build": "planted",
+ "mission": "booking",
+ "startedAt": "2026-12-30T11:17:25.405Z",
+ "commit": "c28c6908eb2666dfeff32bf5398b2c3190c33bc4",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "Summary: I tested checkout validation, booking placement, the cart and promo codes (LAKE10, FIRST20), delivery and tax, cancelling, profile prefill, saved items and reload persistence. I filed 9 bugs: invalid email accepted, cart not emptied after booking, 7-day discount missing, Keep cancels the booking, half refund shown as full, tax excludes delivery, Glide Race Board page crashes, delivery booked with no address, and saved items lost on reload. Bug 3 overstates the discount problem: the 14-day discount works, so the fault is at 7 days. I didn't get to search/sort/pagination, stock limits, the \"cancel on start day\" rule, or the 1-unit and 14-day edges in checkout. I had 2 uses left.",
+ "turns": 52,
+ "durationMs": 95155,
+ "tokens": {
+  "input": 28043,
+  "cached": 768634,
+  "output": 14888
+ },
+ "listPriceUsd": 0.020729139999999997,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "email-no-domain"
+  },
+  {
+   "kind": "false-alarm",
+   "why": "same-in-clean-app"
+  },
+  {
+   "kind": "undecided",
+   "why": "several-bugs",
+   "bugs": [
+    "weekly-boundary",
+    "cart-not-cleared"
+   ]
+  },
+  {
+   "kind": "caught",
+   "bug": "late-refund-full"
+  },
+  {
+   "kind": "undecided",
+   "why": "several-bugs",
+   "bugs": [
+    "late-refund-full",
+    "keep-cancels"
+   ]
+  },
+  {
+   "kind": "caught",
+   "bug": "delivery-untaxed"
+  },
+  {
+   "kind": "caught",
+   "bug": "item-page-crash"
+  },
+  {
+   "kind": "undecided",
+   "why": "several-bugs",
+   "bugs": [
+    "delivery-untaxed",
+    "address-optional"
+   ]
+  },
+  {
+   "kind": "caught",
+   "bug": "saved-lost"
+  }
+ ]
+}

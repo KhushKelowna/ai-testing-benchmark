@@ -1,0 +1,488 @@
+{
+ "calls": 39,
+ "steps": 124,
+ "reports": [
+  {
+   "title": "Settle up ignores the recorded payment: Dev is told to pay $12.61 but owes only $2.61",
+   "severity": "high",
+   "expected": "Settle up starts from the balances. Dev owes $2.61 (after paying Ana $10.00), so it should say Dev pays Ana $2.61, and the transfers to Ana should total $126.08.",
+   "actual": "It says Dev pays Ana $12.61, as if the $10.00 payment had not been made. The transfers to Ana total $136.08.",
+   "evidence": [
+    "Dev pays Ana $12.61"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Settle up",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 7
+  },
+  {
+   "title": "Summary for one month works out category percentages against all months' spending",
+   "severity": "medium",
+   "expected": "Percentages are of the spending shown ($240.65 for 2026-08): Food 36%, Fun 31%, Other 7%, Travel 25%.",
+   "actual": "It shows Food 18%, Fun 16%, Other 4%, Travel 13%, which are shares of the all-months $480.65.",
+   "evidence": [
+    "Food: $86.45, 18%",
+    "Fun: $75.00, 16%"
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Summary",
+      "nth": 0
+     }
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Month",
+      "nth": 0
+     },
+     "value": "2026-08"
+    }
+   ],
+   "afterCall": 8
+  },
+  {
+   "title": "People page accepts a duplicate name that differs only in capitals",
+   "severity": "medium",
+   "expected": "No two people have the same name, whatever the capitals or spaces at either end, so \"ana\" should be refused when Ana exists.",
+   "actual": "\"ana added.\" and the group now has both Ana and ana.",
+   "evidence": [
+    "ana added.",
+    "heading \"ana\""
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "People",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "ana"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 11
+  },
+  {
+   "title": "Split by shares gives the leftover cent to a person with 0 shares",
+   "severity": "medium",
+   "expected": "Cents left over go one each to the first people with a share above 0. For $10.00 with shares Ana 0, Ben 1, Cleo 1, Dev 1: Ana $0.00, Ben $3.34, Cleo $3.33, Dev $3.33.",
+   "actual": "Ana, with 0 shares, is charged $0.01 and Ben only $3.33.",
+   "evidence": [
+    "Ana's share: $0.01",
+    "Ben's share: $3.33"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Add an expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Ice"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Split",
+      "nth": 0
+     },
+     "value": "By shares"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Shares for Ana",
+      "nth": 0
+     },
+     "value": "0"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 30
+  },
+  {
+   "title": "US dollar conversion rounds half a cent down: US$0.10 is kept as $0.13",
+   "severity": "medium",
+   "expected": "US$0.10 × 1.35 = 13.5 cents, rounded half up to $0.14.",
+   "actual": "The expense is saved as $0.13, which flows into shares and balances.",
+   "evidence": [
+    "Amount: $0.13",
+    "Paid in US dollars: $0.10"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Add an expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Usd"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "0.10"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Currency",
+      "nth": 0
+     },
+     "value": "US dollars"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 31
+  },
+  {
+   "title": "Someone who paid an expense but doesn't share it can be removed from the group",
+   "severity": "high",
+   "expected": "Someone can be removed only when no expense or payment has them in it, paying or sharing. Eve paid \"Gift\", so removal should be refused.",
+   "actual": "After adding Eve and a $10.00 expense paid by Eve and shared by the other four, Remove Eve succeeds.",
+   "evidence": [
+    "Eve removed."
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "People",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Eve"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Add an expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Gift"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Paid by",
+      "nth": 0
+     },
+     "value": "Eve"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "Eve shares it",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "People",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Remove Eve",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 33
+  },
+  {
+   "title": "Expenses total ignores the Category filter when a person is also chosen",
+   "severity": "medium",
+   "expected": "The number and total are for the expenses shown. With Category Food and Person Ana, only Groceries is listed, so the total should be $86.45.",
+   "actual": "It shows \"1 expense\" but Total $462.65.",
+   "evidence": [
+    "1 expense",
+    "Total $462.65",
+    "$86.45, 2026-08-03, Food, paid by Ben"
+   ],
+   "n": 7,
+   "actions": [
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Ana"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Category",
+      "nth": 0
+     },
+     "value": "Food"
+    }
+   ],
+   "afterCall": 38
+  },
+  {
+   "title": "Person filter leaves out expenses the person paid but doesn't share",
+   "severity": "medium",
+   "expected": "Choosing a person shows every expense they paid or share. Ana paid \"Gift\" ($10.00, not sharing it) and \"Firewood\", so both should be listed: 6 expenses, $490.65.",
+   "actual": "With Person = Ana, neither Gift nor Firewood is listed. It shows 4 expenses totalling $462.65.",
+   "evidence": [
+    "4 expenses",
+    "Total $462.65"
+   ],
+   "n": 8,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Add an expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Gift"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "Ana shares it",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Expenses",
+      "nth": 0
+     }
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Ana"
+    }
+   ],
+   "afterCall": 39
+  }
+ ],
+ "app": "fairshare",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "repeat": 2,
+ "build": "planted",
+ "mission": "balances",
+ "startedAt": "2027-01-01T07:18:15.749Z",
+ "commit": "f1eb57308cd6f607fbd6ac78820976c3ff528ae4",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I filed 8 bugs:\n1. Settle up ignores recorded payments.\n2. Monthly summary percentages use all-month spending.\n3. Duplicate names differing in capitals are accepted.\n4. A 0-share person gets the leftover cent.\n5. US dollar half cents round down.\n6. A payer who isn't sharing can be removed.\n7. Filtered total ignores category.\n8. Person filter omits non-sharing payers.\n\nRelated to 1: \"Mark as paid\" allowed paying twice.\n\nNot fully tested: settle-up ties, editing.",
+ "turns": 48,
+ "durationMs": 107727,
+ "tokens": {
+  "input": 24100,
+  "cached": 529211,
+  "output": 12186
+ },
+ "listPriceUsd": 0.2710250999999999,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "settle-skips-payments"
+  },
+  {
+   "kind": "caught",
+   "bug": "percent-of-everything"
+  },
+  {
+   "kind": "caught",
+   "bug": "name-twice-case"
+  },
+  {
+   "kind": "caught",
+   "bug": "zero-share-cent"
+  },
+  {
+   "kind": "caught",
+   "bug": "usd-rounds-down"
+  },
+  {
+   "kind": "caught",
+   "bug": "payer-removable"
+  },
+  {
+   "kind": "undecided",
+   "why": "several-bugs",
+   "bugs": [
+    "person-filter-payer",
+    "list-total-category"
+   ]
+  },
+  {
+   "kind": "caught",
+   "bug": "person-filter-payer"
+  }
+ ]
+}

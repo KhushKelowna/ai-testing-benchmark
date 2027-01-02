@@ -1,0 +1,25 @@
+{
+ "calls": 37,
+ "steps": 122,
+ "reports": [],
+ "app": "fairshare",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "repeat": 1,
+ "build": "clean",
+ "mission": "expenses",
+ "startedAt": "2026-12-30T06:36:33.842Z",
+ "commit": "4e0975f61749a776247095ac8b89c273c65b8a49",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I filed no bugs. I tested list order and totals, both filters, adding with all three splits, rounding and US conversion, amount, date and share limits, edits, delete and undo. After one reload, an undone deletion was still there. Balances and summary matched my calculations.\n\nNot tested: amount 0.00, the \"Keep\" button, changing currency or split method while editing, or reload right after deleting.\n\nMinor observation, not filed: a \"saved\" message can linger on the list after visiting other pages.",
+ "turns": 38,
+ "durationMs": 94988,
+ "tokens": {
+  "input": 22444,
+  "cached": 418297,
+  "output": 9840
+ },
+ "listPriceUsd": 0.2298697,
+ "verdicts": []
+}

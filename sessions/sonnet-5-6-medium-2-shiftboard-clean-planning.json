@@ -1,0 +1,25 @@
+{
+ "calls": 39,
+ "steps": 149,
+ "reports": [],
+ "app": "shiftboard",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "repeat": 2,
+ "build": "clean",
+ "mission": "planning",
+ "startedAt": "2026-12-31T07:35:01.966Z",
+ "commit": "71360e6f99446ae26daa295544ee00e95d1b2988",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs and filed none. I tested time-off limits, overlaps, weekend counting and cancelling; publishing and changed status; copying with days off, overlaps and repeats; personal pages; swap offers, accepting, declining, removal and time edits; and persistence after reload.\n\nNot tried: offering the same shift twice, taking back an offer by editing only its person or role, booking over part-overlapping overnight copies, and hours and pay (outside my mission).",
+ "turns": 40,
+ "durationMs": 93543,
+ "tokens": {
+  "input": 31474,
+  "cached": 441263,
+  "output": 10039
+ },
+ "listPriceUsd": 0.27029230000000004,
+ "verdicts": []
+}

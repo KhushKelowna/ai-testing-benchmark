@@ -1,0 +1,25 @@
+{
+ "calls": 36,
+ "steps": 136,
+ "reports": [],
+ "app": "shiftboard",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "repeat": 1,
+ "build": "clean",
+ "mission": "shifts",
+ "startedAt": "2026-12-30T06:48:16.560Z",
+ "commit": "69bd5de84cd776a0dd260ec83388947fe9bf7544",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "No bugs found, so I filed none.\n\nTested: adding, editing and removing shifts, length limits, overlaps (overnight and across weeks), days off, sorting, role filter, pay, breaks, night hours, overtime, copying a week, changed status and reload.\n\nNot covered: accepting swaps, booking or cancelling time off, days-off allowance, and drafts staying hidden on personal pages beyond one quick check.",
+ "turns": 37,
+ "durationMs": 81507,
+ "tokens": {
+  "input": 28070,
+  "cached": 474416,
+  "output": 8682
+ },
+ "listPriceUsd": 0.24642159999999996,
+ "verdicts": []
+}

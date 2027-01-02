@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 170,
+ "reports": [],
+ "app": "shiftboard",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "repeat": 1,
+ "build": "clean",
+ "mission": "shifts",
+ "startedAt": "2026-12-30T06:46:29.349Z",
+ "commit": "69bd5de84cd776a0dd260ec83388947fe9bf7544",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs; I ran out of uses (40 of 40) before finishing.\n\n**Tested:** shift add/edit/remove validation (1h and 13h rejected, 2h, 5h, 12h accepted, touching shifts allowed, overnight overlaps rejected), hours and pay (breaks, overtime, night hours, drafts counted), time-off booking, limits and cancellation, publishing and the \"changed\" status, copy last week, the person page, the role filter, and a swap offer and accept.\n\n**Not reached:** declining swaps, accepting a swap onto a day off or an overlap, offers cancelled by edit or remove, copy skipping conflicts, reload persistence, and night-hour edge cases such as 5:00–7:00.",
+ "turns": 44,
+ "durationMs": 147711,
+ "tokens": {
+  "input": 56692,
+  "cached": 1078503,
+  "output": 28594
+ },
+ "listPriceUsd": 0.03641303000000001,
+ "verdicts": []
+}

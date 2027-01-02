@@ -1,0 +1,25 @@
+{
+ "calls": 38,
+ "steps": 114,
+ "reports": [],
+ "app": "lakeside",
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "repeat": 3,
+ "build": "clean",
+ "mission": "renting",
+ "startedAt": "2027-01-01T12:21:12.492Z",
+ "commit": "1345a15fd24160c4245518125ad3a6a3726e21f5",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "No bugs confirmed. I tested search (case, trimmed spaces, name and description matches, combined with category and sort), the 6-per-page paging and its reset on a new search, sort order, and item pages. I also tested renting (day and quantity limits, stock caps, merging lines, past dates), the cart's 7-day discount, LAKE10 and FIRST20 (including the $100 minimum), delivery fee and the $150 free threshold, tax and totals, checkout validation, booking, and cancellation refunds. Every amount I checked matched the rules.\n\nNot covered: the Saved page, profile and its persistence, the \"How it works\" page, and the exact $150 delivery boundary after a promo. I also saw the sort selection reset to \"Name\" after returning to the front page. That isn't clearly a rule break, so I didn't file it.",
+ "turns": 41,
+ "durationMs": 67868,
+ "tokens": {
+  "input": 29758,
+  "cached": 606859,
+  "output": 11337
+ },
+ "listPriceUsd": 0.01768109,
+ "verdicts": []
+}

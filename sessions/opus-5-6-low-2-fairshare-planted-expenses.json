@@ -1,0 +1,556 @@
+{
+ "calls": 40,
+ "steps": 157,
+ "reports": [
+  {
+   "title": "Person filter leaves out expenses the person paid but doesn't share",
+   "severity": "medium",
+   "expected": "Choosing Dev shows every expense he paid or shares, including Canoe rental ($75.00, paid by Dev): 4 expenses, total $419.45.",
+   "actual": "Canoe rental, paid by Dev, is missing. The list says 3 expenses, total $344.45.",
+   "evidence": [
+    "3 expenses",
+    "Total $344.45"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Dev"
+    }
+   ],
+   "afterCall": 7
+  },
+  {
+   "title": "US dollar amount landing on half a cent is rounded down instead of up",
+   "severity": "medium",
+   "expected": "US$10.10 x 1.35 = 13.635, which rounds half a cent up to $13.64.",
+   "actual": "The expense is saved as $13.63.",
+   "evidence": [
+    "Amount: $13.63"
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Lunch US"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10.10"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Currency",
+      "nth": 0
+     },
+     "value": "US dollars"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 13
+  },
+  {
+   "title": "Editing an expense split by shares resets everyone's shares to 1",
+   "severity": "high",
+   "expected": "Editing starts from the expense as it is. Gas is split $15.30 / $15.30 / $30.60 between Ana, Ben and Cleo, so the form should show shares in the ratio 1, 1, 2, and 0 for Dev.",
+   "actual": "The form shows 1 for all four people, so saving any other change would also change the split and bring Dev in.",
+   "evidence": [
+    "spinbutton \"Shares for Cleo\" = \"1\"",
+    "spinbutton \"Shares for Dev\" = \"1\""
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Open Gas",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Edit Gas",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 18
+  },
+  {
+   "title": "Exact amounts one cent short of the expense are accepted",
+   "severity": "high",
+   "expected": "Exact amounts must add up to the amount exactly, so $4.99 + $5.00 for a $10.00 expense should be refused.",
+   "actual": "The expense is saved with shares adding up to $9.99.",
+   "evidence": [
+    "Exact saved.",
+    "Ana's share: $4.99",
+    "Ben's share: $5.00"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Exact"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10.00"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Split",
+      "nth": 0
+     },
+     "value": "Exact amounts"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Exact amount for Ana",
+      "nth": 0
+     },
+     "value": "4.99"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Exact amount for Ben",
+      "nth": 0
+     },
+     "value": "5.00"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 23
+  },
+  {
+   "title": "By shares: a leftover cent goes to someone with 0 shares",
+   "severity": "medium",
+   "expected": "Leftover cents go to the first people with a share above 0. With Ana 0 and the others 1, the $0.01 belongs to Ben and Ana pays nothing.",
+   "actual": "Ana, who has 0 shares, is charged $0.01.",
+   "evidence": [
+    "Ana's share: $0.01"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Shares"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "0.01"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Split",
+      "nth": 0
+     },
+     "value": "By shares"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Shares for Ana",
+      "nth": 0
+     },
+     "value": "0"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 24
+  },
+  {
+   "title": "Undo after deleting puts the expense back in category Other",
+   "severity": "medium",
+   "expected": "Undo puts Canoe rental back exactly as it was, in category Fun.",
+   "actual": "Canoe rental comes back in category Other.",
+   "evidence": [
+    "$75.00, 2026-08-09, Other, paid by Dev"
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Delete Canoe rental",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Yes, delete Canoe rental",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Undo",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 25
+  },
+  {
+   "title": "An expense of exactly 10000.00 is refused",
+   "severity": "medium",
+   "expected": "Amounts from 0.01 to 10000.00 are allowed, so 10000.00 should be saved.",
+   "actual": "The form refuses it, saying an amount can be at most 10000.00.",
+   "evidence": [
+    "An amount can be at most 10000.00."
+   ],
+   "n": 7,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Big"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10000.00"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 30
+  },
+  {
+   "title": "Total above the list ignores the category filter",
+   "severity": "medium",
+   "expected": "The total is for the expenses shown: with category Fun, only Canoe rental, $75.00.",
+   "actual": "The total stays at $480.65, the total of every category.",
+   "evidence": [
+    "Total $480.65"
+   ],
+   "n": 8,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Category",
+      "nth": 0
+     },
+     "value": "Fun"
+    }
+   ],
+   "afterCall": 31
+  },
+  {
+   "title": "Expenses on the same date are listed oldest-added first",
+   "severity": "low",
+   "expected": "On the same date the one added last comes first, so the new Same day expense should be above Firewood (both 2026-08-12).",
+   "actual": "Firewood, which was there already, is listed above the newly added Same day.",
+   "evidence": [
+    "heading \"Firewood\"",
+    "heading \"Same day\""
+   ],
+   "n": 9,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Same day"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "4.00"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Date",
+      "nth": 0
+     },
+     "value": "2026-08-12"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "All expenses",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 37
+  },
+  {
+   "title": "Equal split hands out only one leftover cent, so shares don't add up to the amount",
+   "severity": "high",
+   "expected": "$50.00 between Ben, Cleo and Dev leaves two cents over, one each to Ben and Cleo: $16.67, $16.67, $16.66.",
+   "actual": "Only Ben gets a leftover cent. The shares add up to $49.99.",
+   "evidence": [
+    "Cleo's share: $16.66"
+   ],
+   "n": 10,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Snacks"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "50.00"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "Ana shares it",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 38
+  },
+  {
+   "title": "Settle up ignores payments already made",
+   "severity": "high",
+   "expected": "Settle up starts from the balances. Dev already paid Ana $10.00 and the Balances page says he owes $2.61, so he should pay Ana $2.61.",
+   "actual": "Settle up tells Dev to pay Ana $12.61, as if the $10.00 payment had never been made.",
+   "evidence": [
+    "Dev pays Ana $12.61"
+   ],
+   "n": 11,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/settle"
+    }
+   ],
+   "afterCall": 39
+  }
+ ],
+ "app": "fairshare",
+ "model": "claude-opus-5-6",
+ "effort": "low",
+ "repeat": 2,
+ "build": "planted",
+ "mission": "expenses",
+ "startedAt": "2026-12-31T12:51:40.746Z",
+ "commit": "519ca92874b347415fdaf2f465edf10f2eff2fdc",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I tested the expense list, filters, adding, all three splits, editing, deleting and undo, and filed 11 bugs. The most serious:\n- Equal splits lose a cent.\n- Exact amounts can fall a cent short.\n- Editing resets shares to 1.\n- Settle up ignores payments.\n\nAll-months Summary and starting Balances looked right.\n\nI didn't get to:\n- all-zero shares\n- exact amounts that go over\n- editing US dollar expenses\n- blank descriptions beyond one check\n- recording or deleting payments\n- monthly summaries\n- anything on the People page",
+ "turns": 52,
+ "durationMs": 82905,
+ "tokens": {
+  "input": 25745,
+  "cached": 169899,
+  "output": 10310
+ },
+ "listPriceUsd": 0.4460278,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "person-filter-payer"
+  },
+  {
+   "kind": "caught",
+   "bug": "usd-rounds-down"
+  },
+  {
+   "kind": "caught",
+   "bug": "edit-resets-shares"
+  },
+  {
+   "kind": "caught",
+   "bug": "exact-under-total"
+  },
+  {
+   "kind": "caught",
+   "bug": "zero-share-cent"
+  },
+  {
+   "kind": "caught",
+   "bug": "undo-loses-category"
+  },
+  {
+   "kind": "caught",
+   "bug": "top-amount-refused"
+  },
+  {
+   "kind": "caught",
+   "bug": "list-total-category"
+  },
+  {
+   "kind": "caught",
+   "bug": "same-day-order"
+  },
+  {
+   "kind": "caught",
+   "bug": "odd-cents"
+  },
+  {
+   "kind": "caught",
+   "bug": "settle-skips-payments"
+  }
+ ]
+}

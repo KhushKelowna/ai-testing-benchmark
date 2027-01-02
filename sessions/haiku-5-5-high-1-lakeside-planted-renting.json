@@ -1,0 +1,248 @@
+{
+ "calls": 39,
+ "steps": 81,
+ "reports": [
+  {
+   "title": "Sort \"Price: low to high\" puts $110 item first and skips $7 and $9 items to later pages",
+   "severity": "high",
+   "expected": "With Price: low to high, all 14 items are ordered by daily price ascending across pages: Drift Hammock $7, Ember Stove $9, North Sleeping Bag $12, ... Volt Hill E-Bike $95, Osprey Touring $110 last.",
+   "actual": "Page 1 starts with Osprey Touring ($110) then $12-$40 items; Drift Hammock ($7) and Ember Stove ($9) are not on page 1. Page 2 has Drift Hammock $7 after $65; page 3 has Ember Stove $9 and Volt Hill $95.",
+   "evidence": [
+    "heading \"Osprey Touring\"",
+    "$110.00 a day",
+    "heading \"North Sleeping Bag\"",
+    "$12.00 a day"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Sort by",
+      "nth": 0
+     },
+     "value": "Price: low to high"
+    }
+   ],
+   "afterCall": 12
+  },
+  {
+   "title": "Sort \"Price: high to low\" does not order the list by price (page 1 mixes $95, $9, $70, $7)",
+   "severity": "high",
+   "expected": "With Price: high to low, the first page starts with the most expensive item, Osprey Touring $110, then Volt Hill E-Bike $95, Loon Tandem $70, and prices fall down the list to Drift Hammock $7 and Ember Stove $9 at the end.",
+   "actual": "Page 1 lists Volt Hill $95, Ember Stove $9, Loon Tandem $70, Drift Hammock $7, Ridge Runner $65, Glide Race Board $55. Prices jump up and down, and Osprey Touring $110 is not first.",
+   "evidence": [
+    "heading \"Volt Hill E-Bike\"",
+    "$95.00 a day",
+    "heading \"Ember Stove\"",
+    "$9.00 a day"
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Sort by",
+      "nth": 0
+     },
+     "value": "Price: high to low"
+    }
+   ],
+   "afterCall": 15
+  },
+  {
+   "title": "Search for a product name's first word (e.g. \"osprey\", \"volt\", \"cedar\", \"heron\") returns no items",
+   "severity": "high",
+   "expected": "Search looks in names and descriptions, so \"osprey\" should show Osprey Touring (1 item found).",
+   "actual": "Searching \"osprey\" shows 0 items. Searching \"volt\", \"cedar\", \"drift\" and \"heron\" also gives 0, although those are names of items; \"Cedar Tent\" and \"Ember\" do find items.",
+   "evidence": [
+    "searchbox \"Search\" = \"osprey\"",
+    "0 items found",
+    "Nothing matches. Try a shorter search or another category."
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "fill",
+     "target": {
+      "role": "searchbox",
+      "name": "Search",
+      "nth": 0
+     },
+     "value": "osprey"
+    }
+   ],
+   "afterCall": 32
+  },
+  {
+   "title": "7-day rental gets no 10% discount in cart (Drift Hammock 7 days shows $49.00)",
+   "severity": "high",
+   "expected": "Rentals of 7 days or more get 10% off that item: 7 × $7.00 = $49.00 less 10% = $44.10 line total; subtotal $44.10, tax $5.29, total $49.39.",
+   "actual": "Line total stays at $49.00 for the 7-day rental, with subtotal $49.00, tax $5.88 and total $54.88. The discount is not applied (the item page also says $49.00 before tax).",
+   "evidence": [
+    "From 2026-06-10 for 7 days",
+    "Line total $49.00",
+    "Subtotal $49.00",
+    "Total $54.88"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/drift-hammock"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "7"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Go to cart",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 35
+  },
+  {
+   "title": "Cart tax leaves out the $15 delivery fee (tax is 12% of the subtotal only)",
+   "severity": "high",
+   "expected": "Tax is 12% of everything you pay, delivery included: (49.00 − 4.90 LAKE10 + 15.00 delivery) × 12% = $7.09, so the total is $66.19.",
+   "actual": "Tax shows $5.29 (12% of 44.10 only, delivery not included), and the total shows $64.39, which is $1.80 less than the rule gives.",
+   "evidence": [
+    "Promo discount -$4.90",
+    "Delivery $15.00",
+    "Tax (12%) $5.29",
+    "Total $64.39"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/item/drift-hammock"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "7"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Go to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "",
+      "nth": 0
+     },
+     "value": "LAKE10"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Apply code",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 38
+  }
+ ],
+ "app": "lakeside",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "repeat": 1,
+ "build": "planted",
+ "mission": "renting",
+ "startedAt": "2026-12-30T11:02:30.363Z",
+ "commit": "f28951398286605d368e94b5f376fa6900614e1a",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I filed five bugs. Four are about the mission, one is a search bug, and the cart tax is the fifth.\n\n- **Sort:** both price sorts put items in the wrong order, and sorting doesn't go across pages (two reports).\n- **Search:** names such as \"osprey\", \"volt\", \"cedar\" and \"heron\" return 0 items.\n- **Pricing:** a 7-day rental gets no 10% discount, and tax leaves out the delivery fee.\n\nI didn't get to: the stock limit on quantity, the Days 1–14 limits, the Quantity limit, the \"Next page\" reset after a search, category filtering, saved items, checkout validation, bookings and cancellation. The promo textbox has no accessible label, which I noticed but did not file.",
+ "turns": 47,
+ "durationMs": 87508,
+ "tokens": {
+  "input": 32018,
+  "cached": 607065,
+  "output": 15055
+ },
+ "listPriceUsd": 0.01999455,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "price-sort-text"
+  },
+  {
+   "kind": "caught",
+   "bug": "price-sort-text"
+  },
+  {
+   "kind": "caught",
+   "bug": "search-case"
+  },
+  {
+   "kind": "caught",
+   "bug": "weekly-boundary"
+  },
+  {
+   "kind": "undecided",
+   "why": "several-bugs",
+   "bugs": [
+    "weekly-boundary",
+    "delivery-untaxed"
+   ]
+  }
+ ]
+}

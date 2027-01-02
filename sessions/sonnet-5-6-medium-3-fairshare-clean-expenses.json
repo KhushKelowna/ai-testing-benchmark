@@ -1,0 +1,84 @@
+{
+ "calls": 36,
+ "steps": 131,
+ "reports": [
+  {
+   "title": "\"… saved.\" message stays and appears on another expense's page",
+   "severity": "low",
+   "expected": "The save confirmation shows once, for the expense just saved, and is gone after moving to other pages.",
+   "actual": "After editing Gas, going to Expenses and opening Firewood, Firewood's page says \"Gas saved.\"",
+   "evidence": [
+    "Gas saved."
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Open Gas",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Edit Gas",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Save changes",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Expenses",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Open Firewood",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 32
+  }
+ ],
+ "app": "fairshare",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "repeat": 3,
+ "build": "clean",
+ "mission": "expenses",
+ "startedAt": "2027-01-01T12:29:50.195Z",
+ "commit": "1bcb059b967cac6300a0173550fc076f3261636d",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I filed one low-severity bug: after saving Gas, \"Gas saved.\" also appeared on Firewood's page. Everything else behaved correctly in what I tried: adding, validation limits, all three splits, US dollar rounding, editing, delete/undo, ordering and filters.\n\nNot tried: the \"Keep\" button, undo after reload, editing a split into a different type, Balances, Settle up and Summary.",
+ "turns": 38,
+ "durationMs": 80515,
+ "tokens": {
+  "input": 22581,
+  "cached": 336854,
+  "output": 8389
+ },
+ "listPriceUsd": 0.20778339999999998,
+ "verdicts": [
+  {
+   "kind": "false-alarm",
+   "why": "same-in-clean-app"
+  }
+ ]
+}

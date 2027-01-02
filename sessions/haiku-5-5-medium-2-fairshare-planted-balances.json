@@ -1,0 +1,392 @@
+{
+ "calls": 35,
+ "steps": 100,
+ "reports": [
+  {
+   "title": "Settle up ignores recorded payments; Dev is asked to pay $12.61 though balance is $2.61",
+   "severity": "high",
+   "expected": "Settle up starts from the current balances, which already include the recorded payment \"Dev paid Ana $10.00\". Dev owes $2.61, so the plan should be Ben pays Ana $66.46, Cleo pays Ana $57.01, Dev pays Ana $2.61 (total $126.08 = Ana's balance).",
+   "actual": "Balances page shows Dev owes $2.61, but Settle up asks Dev to pay Ana $12.61. The settle plan totals $136.08, $10 more than Ana is owed, so it ignores the recorded payment.",
+   "evidence": [
+    "Ben pays Ana $66.46",
+    "Cleo pays Ana $57.01",
+    "Dev pays Ana $12.61"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/balances"
+    },
+    {
+     "do": "open",
+     "route": "#/settle"
+    }
+   ],
+   "afterCall": 8
+  },
+  {
+   "title": "Settle up still asks people to pay after they have paid and are even, Ben pays again",
+   "severity": "high",
+   "expected": "Settle up starts from the current balances. After Ben, Cleo and Dev have paid Ana everything they owe, everyone is even and Settle up should show nothing to pay.",
+   "actual": "Balances shows Ben is even and Cleo is even, but Settle up still says Ben pays Ana $66.46, Cleo pays Ana $57.01 and Dev pays Ana $12.61 (Dev is also short by the $10 recorded payment).",
+   "evidence": [
+    "Ben pays Ana $66.46",
+    "Cleo pays Ana $57.01",
+    "Dev pays Ana $12.61"
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/balances"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "From",
+      "nth": 0
+     },
+     "value": "Ben"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "To",
+      "nth": 0
+     },
+     "value": "Ana"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount paid",
+      "nth": 0
+     },
+     "value": "66.46"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Record payment",
+      "nth": 0
+     }
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "From",
+      "nth": 0
+     },
+     "value": "Cleo"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "To",
+      "nth": 0
+     },
+     "value": "Ana"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount paid",
+      "nth": 0
+     },
+     "value": "57.01"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Record payment",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/settle"
+    }
+   ],
+   "afterCall": 22
+  },
+  {
+   "title": "People: a second person named \"ana\" is accepted although \"Ana\" already exists",
+   "severity": "medium",
+   "expected": "No two people have the same name, whatever the capitals or spaces at either end. Adding \"  ana  \" when \"Ana\" exists should be refused.",
+   "actual": "The name is accepted with the message \"ana added.\" and the list now shows two people, \"Ana\" and \"ana\".",
+   "evidence": [
+    "ana added.",
+    "heading \"Ana\"",
+    "heading \"ana\"",
+    "button \"Remove ana\""
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "  ana  "
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 25
+  },
+  {
+   "title": "Summary: category percentages for one month are taken from all months, not the month shown",
+   "severity": "medium",
+   "expected": "Percentages are of the spending shown. For 2026-08 (total $240.65) Food should be 36%, Fun 31%, Other 7%, Travel 25%.",
+   "actual": "With the month set to 2026-08 the total is $240.65, but the percentages are still the all-months ones: Food 18%, Fun 16%, Other 4%, Travel 13% (they add to only 51%).",
+   "evidence": [
+    "The group spent $240.65",
+    "Food: $86.45, 18%",
+    "Fun: $75.00, 16%",
+    "Travel: $61.20, 13%"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "  ana  "
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "ABCDEFGHIJKLMNOPQRSTU"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Remove Dev",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Eve"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Remove Eve",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Remove ana",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/summary"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Month",
+      "nth": 0
+     },
+     "value": "2026-07"
+    },
+    {
+     "do": "open",
+     "route": "#/summary"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Month",
+      "nth": 0
+     },
+     "value": "2026-08"
+    }
+   ],
+   "afterCall": 29
+  },
+  {
+   "title": "Expenses list: Person filter leaves out expenses the person paid (Dev, who paid Canoe rental)",
+   "severity": "high",
+   "expected": "Choosing a person shows every expense they paid or share. Dev paid Canoe rental ($75.00), so it should be listed when Person is Dev, and the count and total should include it.",
+   "actual": "With Person = Dev the list shows 3 expenses and total $344.45. Canoe rental, which Dev paid, is missing.",
+   "evidence": [
+    "3 expenses",
+    "Total $344.45",
+    "heading \"Firewood\"",
+    "heading \"Groceries\""
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Dev"
+    }
+   ],
+   "afterCall": 33
+  },
+  {
+   "title": "Expenses list: total above the list is not updated when both Category and Person filters are set",
+   "severity": "medium",
+   "expected": "The total above the list is for the expenses shown. With Person = Cleo and Category = Travel, one expense is shown (Gas), so the total should be $61.20.",
+   "actual": "The list shows 1 expense (Gas, $61.20) but the total says $405.65, which is the total for Cleo's expenses with the category filter not applied.",
+   "evidence": [
+    "1 expense",
+    "Total $405.65",
+    "heading \"Gas\"",
+    "$61.20, 2026-08-08, Travel, paid by Cleo"
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Cleo"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Category",
+      "nth": 0
+     },
+     "value": "Travel"
+    }
+   ],
+   "afterCall": 34
+  }
+ ],
+ "app": "fairshare",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "repeat": 2,
+ "build": "planted",
+ "mission": "balances",
+ "startedAt": "2027-01-01T07:16:49.001Z",
+ "commit": "f1eb57308cd6f607fbd6ac78820976c3ff528ae4",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "Summary: I tested balances against my own recalculation, recording and deleting payments (limits, same-person, over-owed), settle-up, adding and removing people (name length, duplicates, removal with expenses), the summary by month, the Person and Category filters, and reload persistence. I filed six bugs: settle-up ignores recorded payments (two reports), a duplicate name differing only by case, summary percentages using all months, the Person filter dropping expenses the person paid, and a stale total with both filters. Not reached: editing and deleting expenses, undo, exact and shares splits, the date and currency rules, and deleting payments on the settle-up page.",
+ "turns": 48,
+ "durationMs": 78862,
+ "tokens": {
+  "input": 28506,
+  "cached": 597956,
+  "output": 14982
+ },
+ "listPriceUsd": 0.01916376,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "settle-skips-payments"
+  },
+  {
+   "kind": "caught",
+   "bug": "settle-skips-payments"
+  },
+  {
+   "kind": "caught",
+   "bug": "name-twice-case"
+  },
+  {
+   "kind": "caught",
+   "bug": "percent-of-everything"
+  },
+  {
+   "kind": "caught",
+   "bug": "person-filter-payer"
+  },
+  {
+   "kind": "caught",
+   "bug": "list-total-category"
+  }
+ ]
+}

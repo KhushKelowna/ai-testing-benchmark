@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 136,
+ "reports": [],
+ "app": "fairshare",
+ "model": "claude-sonnet-5-6",
+ "effort": "max",
+ "repeat": 1,
+ "build": "clean",
+ "mission": "expenses",
+ "startedAt": "2026-12-30T06:37:15.442Z",
+ "commit": "4e0975f61749a776247095ac8b89c273c65b8a49",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "**I found no bugs, so I filed none.** I used all 40 app uses.\n\n**Tested:** adding and editing; all three splits; US-dollar conversion; invalid amounts, dates, descriptions and shares; list order, totals and filters; delete and undo, including reload after undo; balances and summary after changes.\n\n**Not tested:** the 0.01 minimum, \"Keep\" on the delete prompt, managing people, Settle up, and recording or deleting payments.",
+ "turns": 41,
+ "durationMs": 154062,
+ "tokens": {
+  "input": 32279,
+  "cached": 655764,
+  "output": 19076
+ },
+ "listPriceUsd": 0.3852883999999999,
+ "verdicts": []
+}

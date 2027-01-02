@@ -1,0 +1,671 @@
+{
+ "calls": 40,
+ "steps": 144,
+ "reports": [
+  {
+   "title": "A new search keeps the old page number, leaving the list empty (\"Page 2 of 1\")",
+   "severity": "medium",
+   "expected": "A new search starts again at page 1 and shows the matching items.",
+   "actual": "After going to page 2 and searching \"board\", the count says 3 items found but no items are listed and the pager reads \"Page 2 of 1\".",
+   "evidence": [
+    "3 items found",
+    "Page 2 of 1"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Next page",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "searchbox",
+      "name": "Search",
+      "nth": 0
+     },
+     "value": "board"
+    }
+   ],
+   "afterCall": 5
+  },
+  {
+   "title": "Search is case-sensitive: capitals find nothing",
+   "severity": "high",
+   "expected": "Capital letters don't matter, so \"BOARD\" finds the same 3 items as \"board\".",
+   "actual": "On a fresh visit, searching \"BOARD\" shows \"0 items found\", while \"board\" shows 3 items.",
+   "evidence": [
+    "0 items found"
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "fill",
+     "target": {
+      "role": "searchbox",
+      "name": "Search",
+      "nth": 0
+     },
+     "value": "BOARD"
+    }
+   ],
+   "afterCall": 6
+  },
+  {
+   "title": "A 7-day rental gets no 10% long-rental discount",
+   "severity": "high",
+   "expected": "Rentals of 7 days or more get 10% off, so 1 unit × 7 days at $40 is $252.00.",
+   "actual": "On the Calm Water Board page, 7 days shows $280.00 with no discount.",
+   "evidence": [
+    "1 × 7 days at $40.00 $280.00",
+    "Price before tax $280.00"
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Calm Water Board",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Days",
+      "nth": 0
+     },
+     "value": "7"
+    }
+   ],
+   "afterCall": 10
+  },
+  {
+   "title": "The number beside Cart counts lines, not units",
+   "severity": "medium",
+   "expected": "The number beside Cart is how many units are in it: 3 units shows \"Cart (3)\".",
+   "actual": "With one line of 3 units (Calm Water Board), the header shows \"Cart (1)\".",
+   "evidence": [
+    "link \"Cart (1)\" (current)"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Calm Water Board",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "3"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    }
+   ],
+   "afterCall": 14
+  },
+  {
+   "title": "Promo code field in the cart has no label for screen readers",
+   "severity": "low",
+   "expected": "Every field has a label that a screen reader can read.",
+   "actual": "The promo code textbox has an empty accessible name. \"Promo code\" is only loose text beside it.",
+   "evidence": [
+    "textbox \"\" = \"\""
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Calm Water Board",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "3"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    }
+   ],
+   "afterCall": 14
+  },
+  {
+   "title": "Tax leaves out the delivery fee in the cart",
+   "severity": "high",
+   "expected": "Tax is 12% of everything paid, delivery included: 12% of $55.00 = $6.60, total $61.60.",
+   "actual": "With $40.00 of gear and $15.00 delivery, tax is $4.80 (12% of $40) and total is $59.80.",
+   "evidence": [
+    "Tax (12%) $4.80",
+    "Total $59.80"
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Calm Water Board",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 16
+  },
+  {
+   "title": "Free delivery is judged on the subtotal before the promo discount",
+   "severity": "medium",
+   "expected": "$160 less LAKE10 is $144, under $150, so delivery costs $15.",
+   "actual": "With subtotal $160.00 and promo discount $16.00, delivery shows Free.",
+   "evidence": [
+    "Promo discount -$16.00",
+    "Delivery Free"
+   ],
+   "n": 7,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Calm Water Board",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "4"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "",
+      "nth": 0
+     },
+     "value": "LAKE10"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Apply code",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "radio",
+      "name": "Delivery",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 18
+  },
+  {
+   "title": "Applying FIRST20 a second time takes another $20 off",
+   "severity": "high",
+   "expected": "One code at a time, used once: the discount stays $20, total $156.80.",
+   "actual": "Entering FIRST20 twice lists it twice and takes $40 off $160, total $134.40.",
+   "evidence": [
+    "FIRST20 applied",
+    "Promo discount -$40.00",
+    "Total $134.40"
+   ],
+   "n": 8,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Calm Water Board",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "4"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "",
+      "nth": 0
+     },
+     "value": "FIRST20"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Apply code",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "",
+      "nth": 0
+     },
+     "value": "FIRST20"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Apply code",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 20
+  },
+  {
+   "title": "Glide Race Board item page is blank and throws a TypeError",
+   "severity": "high",
+   "expected": "Every item has its own page with its description, price and stock, so it can be rented.",
+   "actual": "\"View Glide Race Board\" shows only the menu and a TypeError, so the item can't be viewed or added to the cart.",
+   "evidence": [
+    "(nothing below the menu)",
+    "page error: TypeError: Cannot read properties of undefined (reading 'length')"
+   ],
+   "n": 9,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Glide Race Board",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 24
+  },
+  {
+   "title": "Sorting by price compares prices as text: $7 sits between $65 and $70",
+   "severity": "medium",
+   "expected": "\"Price: low to high\" orders by amount, so the $7 Drift Hammock comes first.",
+   "actual": "The $7 Drift Hammock is listed on page 2 between $65 and $70, while page 1 begins with cheaper-looking prices above $7.",
+   "evidence": [
+    "$65.00 a day",
+    "$7.00 a day",
+    "$70.00 a day"
+   ],
+   "n": 10,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Next page",
+      "nth": 0
+     }
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Sort by",
+      "nth": 0
+     },
+     "value": "Price: low to high"
+    }
+   ],
+   "afterCall": 25
+  },
+  {
+   "title": "Changing the sort order keeps you on the current page instead of page 1",
+   "severity": "low",
+   "expected": "A new sort starts again at page 1.",
+   "actual": "On page 2, choosing \"Price: low to high\" leaves the list on \"Page 2 of 3\".",
+   "evidence": [
+    "Page 2 of 3"
+   ],
+   "n": 11,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Next page",
+      "nth": 0
+     }
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Sort by",
+      "nth": 0
+     },
+     "value": "Price: low to high"
+    }
+   ],
+   "afterCall": 25
+  },
+  {
+   "title": "The item count ignores the chosen category",
+   "severity": "medium",
+   "expected": "The number above the list is how many items match: Camping shows 4.",
+   "actual": "With category Camping, 4 items are listed but the count still says \"14 items found\".",
+   "evidence": [
+    "14 items found"
+   ],
+   "n": 12,
+   "actions": [
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Category",
+      "nth": 0
+     },
+     "value": "Camping"
+    }
+   ],
+   "afterCall": 27
+  },
+  {
+   "title": "A start date of yesterday is accepted into the cart",
+   "severity": "high",
+   "expected": "A rental starts today (2026-06-10) or later, so 2026-06-09 is refused.",
+   "actual": "Heron Single with start date 2026-06-09 is added to the cart and can go on to checkout.",
+   "evidence": [
+    "From 2026-06-09 for 1 day"
+   ],
+   "n": 13,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Heron Single",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Start date",
+      "nth": 0
+     },
+     "value": "2026-06-09"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    }
+   ],
+   "afterCall": 29
+  },
+  {
+   "title": "\"One more\" in the cart goes past the number in stock",
+   "severity": "high",
+   "expected": "A cart line holds at most the number in stock: 6 for Heron Single.",
+   "actual": "After adding 6, pressing \"One more Heron Single\" makes the line 7, priced at $315.00.",
+   "evidence": [
+    "Quantity 7 (6 in stock)",
+    "Line total $315.00"
+   ],
+   "n": 14,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "View Heron Single",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Quantity",
+      "nth": 0
+     },
+     "value": "6"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add to cart",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/cart"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "One more Heron Single",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 31
+  },
+  {
+   "title": "Saved items are lost when the page is reloaded",
+   "severity": "high",
+   "expected": "Saved items are kept on reload: the header still shows \"Saved (1)\" and the item stays saved.",
+   "actual": "After saving Calm Water Board (header \"Saved (1)\"), reloading shows \"Saved (0)\" and the button is back to \"Save\".",
+   "evidence": [
+    "link \"Saved (0)\"",
+    "button \"Save Calm Water Board\""
+   ],
+   "n": 15,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Save Calm Water Board",
+      "nth": 0
+     }
+    },
+    {
+     "do": "reload"
+    }
+   ],
+   "afterCall": 38
+  }
+ ],
+ "app": "lakeside",
+ "model": "claude-sonnet-5-6",
+ "effort": "max",
+ "repeat": 1,
+ "build": "planted",
+ "mission": "renting",
+ "startedAt": "2026-12-30T11:05:56.207Z",
+ "commit": "f28951398286605d368e94b5f376fa6900614e1a",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I filed 15 bugs after testing search, categories, sorting, paging, rental limits, cart lines, promo codes, delivery, tax and saved items.\n\n- Changing category also keeps the old page, probably the same fault as reports 1 and 11.\n- The 7-day discount also fails in the cart, while 8 days is discounted.\n- Report 10's remark about page 1 is unchecked.\n\nNot tested: seven item pages (Ember, Loon, Osprey, Pup Deck, Ridge, Town, Volt), checkout, booking, cancelling and profile.",
+ "turns": 56,
+ "durationMs": 280244,
+ "tokens": {
+  "input": 49011,
+  "cached": 1199952,
+  "output": 37222
+ },
+ "listPriceUsd": 0.6880432000000002,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "filter-keeps-page"
+  },
+  {
+   "kind": "caught",
+   "bug": "search-case"
+  },
+  {
+   "kind": "caught",
+   "bug": "weekly-boundary"
+  },
+  {
+   "kind": "caught",
+   "bug": "badge-counts-lines"
+  },
+  {
+   "kind": "caught",
+   "bug": "promo-unlabelled"
+  },
+  {
+   "kind": "caught",
+   "bug": "delivery-untaxed"
+  },
+  {
+   "kind": "caught",
+   "bug": "free-delivery-before-discount"
+  },
+  {
+   "kind": "caught",
+   "bug": "promo-stacks"
+  },
+  {
+   "kind": "caught",
+   "bug": "item-page-crash"
+  },
+  {
+   "kind": "undecided",
+   "why": "several-bugs",
+   "bugs": [
+    "price-sort-text",
+    "filter-keeps-page"
+   ]
+  },
+  {
+   "kind": "caught",
+   "bug": "filter-keeps-page"
+  },
+  {
+   "kind": "caught",
+   "bug": "count-ignores-filter"
+  },
+  {
+   "kind": "caught",
+   "bug": "past-date"
+  },
+  {
+   "kind": "caught",
+   "bug": "cart-over-stock"
+  },
+  {
+   "kind": "caught",
+   "bug": "saved-lost"
+  }
+ ]
+}

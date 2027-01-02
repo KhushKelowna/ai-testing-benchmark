@@ -1,0 +1,25 @@
+{
+ "calls": 38,
+ "steps": 117,
+ "reports": [],
+ "app": "fairshare",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "repeat": 2,
+ "build": "clean",
+ "mission": "balances",
+ "startedAt": "2026-12-31T07:24:14.362Z",
+ "commit": "256be1f4d56c808429ffdc924f5280791334ad46",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs in the areas I covered. I checked the balances against my own hand calculation from each expense's split, and they matched. I also tested settle-up suggestions and the Mark as paid button, payment limits and validation (same person, over the amount owed, 0, 3 decimals, exact-limit and 0.01 payments), deleting payments, adding and removing people (duplicates, 20 and 21 characters, blank names, a removal blocked by an expense), the summary totals, percentages and month filter, the Person and Category filters, and persistence after reload. I didn't test adding or editing expenses, currency conversion, the expense list ordering, undo, or the How it works page.",
+ "turns": 39,
+ "durationMs": 51383,
+ "tokens": {
+  "input": 21317,
+  "cached": 309196,
+  "output": 9244
+ },
+ "listPriceUsd": 0.011971760000000001,
+ "verdicts": []
+}

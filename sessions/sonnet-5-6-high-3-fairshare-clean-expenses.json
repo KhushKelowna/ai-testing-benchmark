@@ -1,0 +1,25 @@
+{
+ "calls": 39,
+ "steps": 138,
+ "reports": [],
+ "app": "fairshare",
+ "model": "claude-sonnet-5-6",
+ "effort": "high",
+ "repeat": 3,
+ "build": "clean",
+ "mission": "expenses",
+ "startedAt": "2027-01-01T12:29:53.680Z",
+ "commit": "1bcb059b967cac6300a0173550fc076f3261636d",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs, so I filed none.\n\n**Tested:** adding; all three splits with leftover cents; US dollar conversion; amount, date and share limits; editing; delete, Keep and Undo; list order and totals; category and person filters; balances summing to zero.\n\n**Not tried:** Settle up, recording or deleting payments, Summary, People, a description-less submit with truly empty text (only spaces), and whether Undo survives a reload. Saved expenses weren't rechecked thoroughly after reloading.",
+ "turns": 40,
+ "durationMs": 84539,
+ "tokens": {
+  "input": 23912,
+  "cached": 411219,
+  "output": 8596
+ },
+ "listPriceUsd": 0.22260189999999996,
+ "verdicts": []
+}

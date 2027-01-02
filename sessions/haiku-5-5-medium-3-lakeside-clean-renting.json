@@ -1,0 +1,25 @@
+{
+ "calls": 39,
+ "steps": 134,
+ "reports": [],
+ "app": "lakeside",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "repeat": 3,
+ "build": "clean",
+ "mission": "renting",
+ "startedAt": "2027-01-01T12:21:12.493Z",
+ "commit": "1345a15fd24160c4245518125ad3a6a3726e21f5",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I filed no bugs: everything I tested matched the rules.\n\n**Tested:** search (case, padded spaces, name and description matches, with category and sort), category filter, sort in both directions, paging across 3 pages and reset on new search or sort, item pages, rental limits (days 0, 15 and 14; past date; quantity over stock), and per-line stock. Also cart amounts with the 7-day discount, LAKE10 and FIRST20 (including the $100 boundary and rejected codes), delivery at $150 and below, tax, reload persistence, and checkout validation. I placed one booking, which appeared first under Bookings.\n\n**Not tested:** cancellation, saved items, profile, item-page sorting of the full range beyond the first page, and the accessibility labels.",
+ "turns": 40,
+ "durationMs": 68717,
+ "tokens": {
+  "input": 30824,
+  "cached": 477641,
+  "output": 12553
+ },
+ "listPriceUsd": 0.017211709999999998,
+ "verdicts": []
+}

@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 161,
+ "reports": [],
+ "app": "lakeside",
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "repeat": 2,
+ "build": "clean",
+ "mission": "booking",
+ "startedAt": "2026-12-31T07:19:56.826Z",
+ "commit": "d1ac991dc0ece2791a563454519ff37d8bf2ec49",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs and filed none; all 40 uses are spent.\n\n**Tested:**\n- Checkout checks, with pickup and delivery\n- Profile fill-in\n- Totals, promo codes and the $100 and $150 limits\n- Bookings, refunds at 0, 1, 2 and 10 days, and keeping a booking\n- Saved items, and what a reload keeps\n- Stock limits, search, category, sort and paging\n\n**Not reached:**\n- \"How it works\"\n- Unusual phone formats\n- Zero or fractional days and quantities\n- Reusing a promo code: LAKE10 worked on two bookings, and the \"used once\" rule is unclear",
+ "turns": 41,
+ "durationMs": 66210,
+ "tokens": {
+  "input": 21792,
+  "cached": 171072,
+  "output": 7214
+ },
+ "listPriceUsd": 0.35270239999999997,
+ "verdicts": []
+}

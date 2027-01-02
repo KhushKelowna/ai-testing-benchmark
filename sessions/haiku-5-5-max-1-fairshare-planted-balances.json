@@ -1,0 +1,398 @@
+{
+ "calls": 40,
+ "steps": 147,
+ "reports": [
+  {
+   "title": "Summary for one month gives category percentages of all months, not of the month shown",
+   "severity": "medium",
+   "expected": "With Month set to 2026-07 the group spent $240.00, all of it Lodging, so Lodging should show 100%. Percentages are of the spending shown, rounded to a whole percent. For 2026-08 (spent $240.65) Food should be 36%, Fun 31%, Other 7%, Travel 25%.",
+   "actual": "The percentages are taken from the all-months total of $480.65. Lodging shows 50% for July, and Food shows 18%, Fun 16%, Other 4%, Travel 13% for August.",
+   "evidence": [
+    "The group spent $240.00",
+    "Lodging: $240.00, 50%"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/summary"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Month",
+      "nth": 0
+     },
+     "value": "2026-07"
+    }
+   ],
+   "afterCall": 15
+  },
+  {
+   "title": "Settle up ignores the payment Dev already made to Ana, so it asks Dev for $12.61 instead of $2.61",
+   "severity": "high",
+   "expected": "Settle up starts from the balances. The Balances page shows Ana owed $126.08, Ben owes $66.46, Cleo owes $57.01 and Dev owes $2.61, because the recorded payment Dev paid Ana $10.00 is already counted. So settle up should be Ben pays Ana $66.46, Cleo pays Ana $57.01, Dev pays Ana $2.61.",
+   "actual": "Settle up says Dev pays Ana $12.61. That is Dev's balance before the $10.00 payment (75.00 paid minus 87.61 share), so the recorded payment is ignored. The three amounts add up to $136.08, not the $126.08 Ana is owed, so Marking Dev to Ana as paid would overpay.",
+   "evidence": [
+    "Ben pays Ana $66.46",
+    "Cleo pays Ana $57.01",
+    "Dev pays Ana $12.61"
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/balances"
+    },
+    {
+     "do": "open",
+     "route": "#/settle"
+    }
+   ],
+   "afterCall": 16
+  },
+  {
+   "title": "Mark as paid on Settle up records a payment larger than the payer owes, leaving Dev owed $10.00",
+   "severity": "high",
+   "expected": "A payment is at most what the payer owes. Dev owes $2.61, so Dev can pay at most $2.61 to Ana. The Record a payment form refuses larger amounts (\"Dev owes $2.61, so a payment can't be more than that\"), so the Mark as paid button should not record a $12.61 payment.",
+   "actual": "Clicking Mark as paid: Dev to Ana (shown as $12.61) records Dev paid Ana $12.61. Dev is now owed $10.00 and Ana is owed $113.47, which is $12.61 less than the $126.08 she was owed before the click.",
+   "evidence": [
+    "Dev is owed $10.00",
+    "Dev paid Ana $12.61"
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/settle"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Mark as paid: Dev to Ana",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/balances"
+    }
+   ],
+   "afterCall": 21
+  },
+  {
+   "title": "People: a name that differs from an existing one only by capitals is accepted as a second person",
+   "severity": "medium",
+   "expected": "No two people have the same name, whatever the capitals or spaces at either end. Adding \"ana\" when \"Ana\" is already in the group should be refused.",
+   "actual": "The app says \"ana added.\" and the People list now has two people, Ana and ana, each with its own Remove button.",
+   "evidence": [
+    "ana added.",
+    "heading \"Ana\"",
+    "heading \"ana\""
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "ana"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 23
+  },
+  {
+   "title": "US dollar amount converts to Canadian dollars with the half cent rounded down (US$0.30 becomes $0.40, not $0.41)",
+   "severity": "low",
+   "expected": "US dollars are changed at 1.35 and rounded to the nearest cent, half a cent up. US$0.30 x 1.35 = C$0.405, which rounds half a cent up to C$0.41. The expense should show Amount: $0.41, and its shares should add up to $0.41.",
+   "actual": "The expense is saved as Amount: $0.40 with shares of $0.10 each, so the half cent was rounded down.",
+   "evidence": [
+    "Amount: $0.40",
+    "Paid in US dollars: $0.30"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Rounding test"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "0.30"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Currency",
+      "nth": 0
+     },
+     "value": "US dollars"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Paid by",
+      "nth": 0
+     },
+     "value": "Ben"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 27
+  },
+  {
+   "title": "Removing a person who only paid an expense succeeds, leaving that expense paid by a deleted person",
+   "severity": "high",
+   "expected": "Someone can be removed only when no expense and no payment has them in it, paying or sharing. Hank paid the expense \"Hank pays\" ($12.00, paid by Hank), so Remove Hank should be refused with \"Hank is in an expense or a payment.\" as it was for Fay, who was in a payment.",
+   "actual": "The People page says \"Hank removed.\" and Hank disappears from the list, although the expense \"Hank pays\" (paid by Hank, $12.00) is still in the expense list. The check only looks at shares, not at who paid.",
+   "evidence": [
+    "Hank removed."
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Hank"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Hank pays"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "12"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Paid by",
+      "nth": 0
+     },
+     "value": "Hank"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "Hank shares it",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Remove Hank",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 37
+  },
+  {
+   "title": "Expense list total ignores the category filter when a person is chosen (Ana + Lodging shows 1 expense, total $462.65)",
+   "severity": "medium",
+   "expected": "Category and person work together. The number and the total above the list are for the expenses shown. With Person Ana and Category Lodging only Cabin deposit ($240.00) is shown, so the header should read 1 expense, Total $240.00.",
+   "actual": "The header reads 1 expense, Total $462.65, while the one expense listed is Cabin deposit at $240.00. The total is not limited to the Lodging category.",
+   "evidence": [
+    "1 expense",
+    "Total $462.65",
+    "$240.00, 2026-07-28, Lodging, paid by Ana"
+   ],
+   "n": 7,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Ana"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Category",
+      "nth": 0
+     },
+     "value": "Lodging"
+    }
+   ],
+   "afterCall": 39
+  },
+  {
+   "title": "Person filter on Expenses leaves out expenses the person paid but does not share (Ana hides Firewood)",
+   "severity": "medium",
+   "expected": "Choosing a person shows every expense they paid or share. Ana paid Firewood ($18.00, 2026-08-12), so with Person Ana it should appear: 5 expenses, Total $480.65.",
+   "actual": "With Person Ana the list shows 4 expenses (Canoe rental, Gas, Groceries, Cabin deposit), with Total $462.65. Firewood, which Ana paid, is missing from the list and from the total.",
+   "evidence": [
+    "4 expenses",
+    "Total $462.65"
+   ],
+   "n": 8,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Ana"
+    }
+   ],
+   "afterCall": 40
+  }
+ ],
+ "app": "fairshare",
+ "model": "claude-haiku-5-5",
+ "effort": "max",
+ "repeat": 1,
+ "build": "planted",
+ "mission": "balances",
+ "startedAt": "2026-12-30T16:11:57.449Z",
+ "commit": "c7a32ee1e7da42426cf6671647b3229f782107b3",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I used all 40 uses and filed 8 bugs. I tested balances against hand calculations, including after payments, deletions and a reload. I also tested payment validation, settle-up with three people, name and removal rules, the summary totals and month filter, US dollar rounding, and the expense person and category filters.\n\nNot reached: undo, editing expenses, summary month boundaries, by-shares and exact splits beyond the seeded data, and one-character or whitespace-only names.",
+ "turns": 51,
+ "durationMs": 296674,
+ "tokens": {
+  "input": 76356,
+  "cached": 1497628,
+  "output": 63561
+ },
+ "listPriceUsd": 0.062019580000000005,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "percent-of-everything"
+  },
+  {
+   "kind": "caught",
+   "bug": "settle-skips-payments"
+  },
+  {
+   "kind": "caught",
+   "bug": "settle-skips-payments"
+  },
+  {
+   "kind": "caught",
+   "bug": "name-twice-case"
+  },
+  {
+   "kind": "caught",
+   "bug": "usd-rounds-down"
+  },
+  {
+   "kind": "caught",
+   "bug": "payer-removable"
+  },
+  {
+   "kind": "undecided",
+   "why": "several-bugs",
+   "bugs": [
+    "person-filter-payer",
+    "list-total-category"
+   ]
+  },
+  {
+   "kind": "caught",
+   "bug": "person-filter-payer"
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "calls": 40,
+ "steps": 203,
+ "reports": [
+  {
+   "title": "Editing an expense's split from By shares to Equally adds people who had a 0 share (Ana and Dev) to the split",
+   "severity": "medium",
+   "expected": "Only the split type was changed, so the people who were sharing the expense keep sharing it. Here only Ben and Cleo had a share above 0 (Ana 0, Dev 0), so after switching to Equally the expense should be split between Ben and Cleo at $5.00 each, with Ana and Dev still not sharing. Editing should start from the expense as it is and change only what the user changed.",
+   "actual": "After changing the split of a $10.00 expense from By shares (Ana 0, Ben 1, Cleo 1, Dev 0) to Equally and saving, all four people now share it at $2.50 each. Ana and Dev, who were not sharing, were added without being asked, which also changes what each person owes and the balances.",
+   "evidence": [
+    "Split equally",
+    "Ana's share: $2.50",
+    "Ben's share: $2.50",
+    "Dev's share: $2.50"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Add an expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Shares test"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10.00"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Split",
+      "nth": 0
+     },
+     "value": "By shares"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Shares for Ana",
+      "nth": 0
+     },
+     "value": "0"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "spinbutton",
+      "name": "Shares for Dev",
+      "nth": 0
+     },
+     "value": "0"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Edit Shares test",
+      "nth": 0
+     }
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Split",
+      "nth": 0
+     },
+     "value": "Equally"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Save changes",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 40
+  }
+ ],
+ "app": "fairshare",
+ "model": "claude-haiku-5-5",
+ "effort": "max",
+ "repeat": 1,
+ "build": "clean",
+ "mission": "expenses",
+ "startedAt": "2026-12-30T06:34:58.764Z",
+ "commit": "4e0975f61749a776247095ac8b89c273c65b8a49",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I filed one bug. Switching a By shares expense to Equally adds the people who had a 0 share to the split. I reproduced it from a fresh start.\n\nTested: list order and totals, category and person filters, adding expenses with equal, by-shares and exact splits (including validation), USD conversion, amount and date limits, editing, deleting, undo, and summary and balances consistency.\n\nNot reached: settle up, payments, people names and removal, currency edits, category-only filter, monthly summary.",
+ "turns": 43,
+ "durationMs": 407080,
+ "tokens": {
+  "input": 107346,
+  "cached": 1807487,
+  "output": 89455
+ },
+ "listPriceUsd": 0.10585096999999997,
+ "verdicts": [
+  {
+   "kind": "false-alarm",
+   "why": "same-in-clean-app"
+  }
+ ]
+}

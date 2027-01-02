@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 149,
+ "reports": [],
+ "app": "fairshare",
+ "model": "claude-haiku-5-5",
+ "effort": "max",
+ "repeat": 2,
+ "build": "clean",
+ "mission": "balances",
+ "startedAt": "2026-12-31T07:24:14.362Z",
+ "commit": "256be1f4d56c808429ffdc924f5280791334ad46",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I tested the mission area and found no rule violations, so I filed no bugs.\n\n**Tested:** balances against my hand calculations (seeded data plus new equal, exact, share and US-dollar expenses); payment limits, minimum, same-person rule and deletion; Settle up plans, including ties, and Mark as paid; people rules (duplicates, length, blank names, removal blocked by expense, sharer, payer or receiver); summary totals, percentages and month filter; Person and Category filter; reload persistence.\n\n**Not reached:** editing or deleting expenses, and Undo's effect on balances and summary; exact and by-shares validation; other payment decimal patterns.",
+ "turns": 41,
+ "durationMs": 289086,
+ "tokens": {
+  "input": 75880,
+  "cached": 978230,
+  "output": 64282
+ },
+ "listPriceUsd": 0.05709209999999999,
+ "verdicts": []
+}

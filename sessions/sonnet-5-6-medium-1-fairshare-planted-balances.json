@@ -1,0 +1,322 @@
+{
+ "calls": 37,
+ "steps": 97,
+ "reports": [
+  {
+   "title": "Settle up ignores recorded payments: Dev told to pay $12.61 while owing only $2.61",
+   "severity": "high",
+   "expected": "Settle up starts from the balances (Dev owes $2.61, after the recorded $10.00 payment to Ana), so Dev pays Ana $2.61.",
+   "actual": "Settle up says Dev pays Ana $12.61, as if the $10.00 payment had not been made.",
+   "evidence": [
+    "Dev pays Ana $12.61"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Settle up",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 13
+  },
+  {
+   "title": "People page accepts a duplicate name that differs only by capitals/spaces",
+   "severity": "medium",
+   "expected": "\"  ana \" is rejected because Ana already exists (names compared ignoring capitals and end spaces).",
+   "actual": "A second person \"ana\" is added next to \"Ana\".",
+   "evidence": [
+    "ana added.",
+    "Remove ana"
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "People",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "  ana "
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 23
+  },
+  {
+   "title": "US dollar conversion rounds half a cent down: US$10.10 saved as $13.63",
+   "severity": "medium",
+   "expected": "10.10 × 1.35 = 13.635, which rounds half up to $13.64.",
+   "actual": "The expense is kept as $13.63, so shares and balances are a cent short.",
+   "evidence": [
+    "Amount: $13.63",
+    "Paid in US dollars: $10.10"
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Add an expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Ice"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10.10"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Currency",
+      "nth": 0
+     },
+     "value": "US dollars"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 28
+  },
+  {
+   "title": "A person who paid an expense (but doesn't share it) can be removed",
+   "severity": "high",
+   "expected": "Eve paid the \"Ice\" expense, so removing her is refused.",
+   "actual": "Eve is removed, yet Balances still shows her as owed $10.00, and she can't be picked for payments.",
+   "evidence": [
+    "Eve is owed $10.00"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "People",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "Eve"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Add an expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Description",
+      "nth": 0
+     },
+     "value": "Ice"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Amount",
+      "nth": 0
+     },
+     "value": "10"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Paid by",
+      "nth": 0
+     },
+     "value": "Eve"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "checkbox",
+      "name": "Eve shares it",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add expense",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "People",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Remove Eve",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Balances",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 30
+  },
+  {
+   "title": "Undo after delete restores the expense with category Other instead of its own",
+   "severity": "medium",
+   "expected": "Undo puts back Cabin deposit exactly as it was, with category Lodging.",
+   "actual": "The restored Cabin deposit has category Other, which also shifts the summary's category totals.",
+   "evidence": [
+    "Category: Other"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Delete Cabin deposit",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Yes, delete Cabin deposit",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Undo",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Open Cabin deposit",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 36
+  }
+ ],
+ "app": "fairshare",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "repeat": 1,
+ "build": "planted",
+ "mission": "balances",
+ "startedAt": "2026-12-30T16:13:15.680Z",
+ "commit": "c7a32ee1e7da42426cf6671647b3229f782107b3",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I filed five bugs:\n1. Settle up ignores payments.\n2. Duplicate names are accepted.\n3. A payer not sharing can be removed.\n4. US$10.10 rounds down.\n5. Undo changes the category to Other.\n\nTested: balances, payment limits, month summary, adding/removing people, delete/undo.\n\nNot tried: removing someone who appears only in payments, paying yourself, editing expenses, shares/exact splits, and list filters.",
+ "turns": 44,
+ "durationMs": 62895,
+ "tokens": {
+  "input": 18098,
+  "cached": 272381,
+  "output": 7254
+ },
+ "listPriceUsd": 0.1720701,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "settle-skips-payments"
+  },
+  {
+   "kind": "caught",
+   "bug": "name-twice-case"
+  },
+  {
+   "kind": "caught",
+   "bug": "usd-rounds-down"
+  },
+  {
+   "kind": "false-alarm",
+   "why": "same-in-clean-app"
+  },
+  {
+   "kind": "caught",
+   "bug": "undo-loses-category"
+  }
+ ]
+}

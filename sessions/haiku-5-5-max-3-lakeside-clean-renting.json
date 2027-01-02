@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 117,
+ "reports": [],
+ "app": "lakeside",
+ "model": "claude-haiku-5-5",
+ "effort": "max",
+ "repeat": 3,
+ "build": "clean",
+ "mission": "renting",
+ "startedAt": "2027-01-01T12:21:12.493Z",
+ "commit": "1345a15fd24160c4245518125ad3a6a3726e21f5",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I tested the mission areas and found no rule breaks, so I filed no bugs. Search, category and sort counts, the three sorts, 6-per-page paging and resets after category and search changes all matched the rules. Rental dates, day and quantity limits, the 7-day discount and per-line stock held, and every cart amount matched my own calculation. Checkout validation, booking and the Bookings order also worked.\n\nNot reached: cancellations and refunds, reload persistence, saved items, profile autofill, promo reuse, sort reset from page 2, and most item pages.",
+ "turns": 42,
+ "durationMs": 310679,
+ "tokens": {
+  "input": 78837,
+  "cached": 1002024,
+  "output": 67978
+ },
+ "listPriceUsd": 0.059768440000000006,
+ "verdicts": []
+}

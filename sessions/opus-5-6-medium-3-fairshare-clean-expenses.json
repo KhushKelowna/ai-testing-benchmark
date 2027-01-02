@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 158,
+ "reports": [],
+ "app": "fairshare",
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "repeat": 3,
+ "build": "clean",
+ "mission": "expenses",
+ "startedAt": "2027-01-01T12:31:19.549Z",
+ "commit": "1bcb059b967cac6300a0173550fc076f3261636d",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs and filed none. All 40 app uses are spent.\n\n**Tested:**\n- list order, filters and totals\n- adding, with most limits and error messages\n- US dollar rounding\n- all three splits, including leftover cents\n- editing\n- delete, keep and undo\n- saving after reload\n\nBalances, the summary and the settle-up suggestions matched my own sums.\n\n**Not tested:**\n- recording, limiting or deleting payments, and \"Mark as paid\"\n- adding, renaming or removing people\n- fractional shares\n- amounts with more than two decimals\n- the July summary",
+ "turns": 41,
+ "durationMs": 71975,
+ "tokens": {
+  "input": 21778,
+  "cached": 140406,
+  "output": 8101
+ },
+ "listPriceUsd": 0.36422920000000003,
+ "verdicts": []
+}

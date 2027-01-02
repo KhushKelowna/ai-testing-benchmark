@@ -1,0 +1,25 @@
+{
+ "calls": 38,
+ "steps": 146,
+ "reports": [],
+ "app": "shiftboard",
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "repeat": 1,
+ "build": "clean",
+ "mission": "shifts",
+ "startedAt": "2026-12-30T06:46:29.348Z",
+ "commit": "69bd5de84cd776a0dd260ec83388947fe9bf7544",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "No bugs found. I tested with the budget I had.\n\n**Tested:** Hours and pay for several people, including overtime (Pia at 57.5 paid hours, 17.5 overtime, $1,656.25), night pay (22:00–06:00 and partial-night shifts), and the 5-hour break threshold. Also: shift length limits (1h and 13h rejected, 2h, 12h and overnight accepted), overlap and touching-shift rules, Copy last week (exclusions for a day off and conflicts were correct), publish and changed status, role filter counts, the person page, and time-off booking and cancelling (day counts, weekends, conflicts with shifts).\n\n**Not reached:** swaps, removing shifts, the exact 40-hour overtime boundary, the 5h01m break edge, and checks of the \"How it works\" page.",
+ "turns": 44,
+ "durationMs": 97515,
+ "tokens": {
+  "input": 45092,
+  "cached": 912703,
+  "output": 17846
+ },
+ "listPriceUsd": 0.027061230000000002,
+ "verdicts": []
+}

@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 142,
+ "reports": [],
+ "app": "lakeside",
+ "model": "claude-opus-5-6",
+ "effort": "low",
+ "repeat": 3,
+ "build": "clean",
+ "mission": "renting",
+ "startedAt": "2027-01-01T12:23:35.486Z",
+ "commit": "1345a15fd24160c4245518125ad3a6a3726e21f5",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs and filed none; all 40 app uses are spent.\n\n**Tested:** search, categories, sorting, paging, six item pages, rental date/day/quantity limits, weekly discount, line merging, promo codes, delivery thresholds, tax and totals. I also covered checkout validation, booking, cancelling and refunds, saved items, profile autofill and reloading.\n\n**Not tested:** the other eight item pages, searches with no matches, unsaving, removing items until the cart is empty, pickup checkout without an address, 0-day rentals, and reusing a promo code after booking.",
+ "turns": 41,
+ "durationMs": 57525,
+ "tokens": {
+  "input": 25028,
+  "cached": 169953,
+  "output": 6474
+ },
+ "listPriceUsd": 0.36359060000000004,
+ "verdicts": []
+}

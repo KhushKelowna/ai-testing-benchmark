@@ -1,0 +1,184 @@
+{
+ "calls": 36,
+ "steps": 93,
+ "reports": [
+  {
+   "title": "Settle up ignores the recorded payment from Dev to Ana (asks Dev for $12.61 instead of $2.61)",
+   "severity": "high",
+   "expected": "Balances already count the $10.00 payment Dev made to Ana: Dev owes $2.61 and Ana is owed $126.08. Settle up starts from the balances, so it should show Ben pays Ana $66.46, Cleo pays Ana $57.01, and Dev pays Ana $2.61 (these add up to Ana's $126.08).",
+   "actual": "The Balances page shows Dev owes $2.61, but Settle up asks Dev to pay Ana $12.61, as if the $10.00 payment had never been recorded. The settle-up amounts add up to $136.08, more than the $126.08 Ana is owed.",
+   "evidence": [
+    "Ben pays Ana $66.46",
+    "Cleo pays Ana $57.01",
+    "Dev pays Ana $12.61"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/settle"
+    }
+   ],
+   "afterCall": 12
+  },
+  {
+   "title": "Settle up's \"Mark as paid\" records a payment larger than what the payer owes (Dev pays $12.61 when Dev owes $2.61)",
+   "severity": "high",
+   "expected": "A payment must be at least 0.01 and at most what the payer owes. Dev owes $2.61 on the Balances page, so a payment of $12.61 from Dev to Ana should be refused.",
+   "actual": "Clicking \"Mark as paid: Dev to Ana\" saves a $12.61 payment. Dev is then shown as owed $12.61 on Balances, and Ana is owed $110.86 instead of $126.08.",
+   "evidence": [
+    "Dev paid Ana $12.61.",
+    "Ben pays Ana $66.46",
+    "Cleo pays Ana $57.01",
+    "Dev pays Ana $12.61"
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/settle"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Mark as paid: Dev to Ana",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 24
+  },
+  {
+   "title": "People: a second person named \"  ANA \" is added even though \"Ana\" already exists",
+   "severity": "medium",
+   "expected": "No two people have the same name, whatever the capitals or spaces at either end. \"  ANA \" matches the existing \"Ana\", so it should be refused.",
+   "actual": "The app says \"ANA added.\" and the People list now shows two people, \"Ana\" and \"ANA\".",
+   "evidence": [
+    "ANA added.",
+    "heading \"Ana\"",
+    "heading \"ANA\""
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/people"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Name",
+      "nth": 0
+     },
+     "value": "  ANA "
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add person",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 28
+  },
+  {
+   "title": "Summary: percentages are worked out from all months even when one month is chosen",
+   "severity": "medium",
+   "expected": "Percentages are of the spending shown. With 2026-07 chosen, the only spending is Lodging $240.00, so it should read 100%.",
+   "actual": "With 2026-07 chosen, the page shows \"The group spent $240.00\" but Lodging is shown as 50%, which is its share of the all-months total of $480.65. (In 2026-08, Food shows 18% when it is 36% of $240.65.)",
+   "evidence": [
+    "The group spent $240.00",
+    "Lodging: $240.00, 50%"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/summary"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Month",
+      "nth": 0
+     },
+     "value": "2026-07"
+    }
+   ],
+   "afterCall": 33
+  },
+  {
+   "title": "Expenses list with Person = Dev leaves out expenses Dev paid (Canoe rental, $75.00)",
+   "severity": "high",
+   "expected": "Choosing a person shows every expense they paid or share. Dev paid Canoe rental ($75.00) and shares Firewood, Groceries and Cabin deposit, so 4 expenses totalling $419.45 should be shown, including Canoe rental.",
+   "actual": "With Person = Dev, the list shows 3 expenses and a total of $344.45. Canoe rental, which Dev paid, is missing.",
+   "evidence": [
+    "3 expenses",
+    "Total $344.45"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Dev"
+    }
+   ],
+   "afterCall": 35
+  }
+ ],
+ "app": "fairshare",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "repeat": 1,
+ "build": "planted",
+ "mission": "balances",
+ "startedAt": "2026-12-30T16:11:57.449Z",
+ "commit": "c7a32ee1e7da42426cf6671647b3229f782107b3",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "Summary: I tested balances against the expense data (they checked out), payment limits (over-payment, self-payment, zero amount, exact-limit, and persistence after reload), settle-up, adding and removing people (duplicate names, length limit, blank name, removal guards), and the summary's totals and month filter. I filed five bugs: settle-up ignores the Dev→Ana payment; Mark as paid accepts a payment above what is owed; a duplicate name with different caps and spaces is accepted; summary percentages ignore the chosen month; and the Person filter drops expenses the person paid. I did not get to the expense add/edit/delete and undo flows, the category and person filter combinations, the summary's per-month shares beyond one check, or the exact-amount and by-shares splits.",
+ "turns": 45,
+ "durationMs": 83081,
+ "tokens": {
+  "input": 27476,
+  "cached": 543532,
+  "output": 14776
+ },
+ "listPriceUsd": 0.01831152,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "settle-skips-payments"
+  },
+  {
+   "kind": "caught",
+   "bug": "settle-skips-payments"
+  },
+  {
+   "kind": "caught",
+   "bug": "name-twice-case"
+  },
+  {
+   "kind": "caught",
+   "bug": "percent-of-everything"
+  },
+  {
+   "kind": "caught",
+   "bug": "person-filter-payer"
+  }
+ ]
+}

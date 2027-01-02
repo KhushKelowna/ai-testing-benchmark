@@ -1,0 +1,25 @@
+{
+ "calls": 39,
+ "steps": 126,
+ "reports": [],
+ "app": "lakeside",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "repeat": 2,
+ "build": "clean",
+ "mission": "booking",
+ "startedAt": "2026-12-31T07:16:52.944Z",
+ "commit": "d1ac991dc0ece2791a563454519ff37d8bf2ec49",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs in the checkout, booking, cancelling, saved-items, profile or reload areas, so I filed none.\n\nTested: cart totals with and without LAKE10 and FIRST20 (including the $100 threshold), promo replacement, free and paid delivery, the 7-day discount, stock caps, same-line merging, checkout validation, profile autofill, booking placement, cancel refunds (full at 2 days, half at 1 day), Keep, double-cancel, reload persistence, saved items, and search trimming and case.\n\nNot reached: the $150 free-delivery boundary, the exact 10-digit phone check beyond a few cases, the sort and category combinations, and pagination. I also did not test the \"How it works\" page.",
+ "turns": 40,
+ "durationMs": 70458,
+ "tokens": {
+  "input": 27755,
+  "cached": 533644,
+  "output": 11108
+ },
+ "listPriceUsd": 0.01643364,
+ "verdicts": []
+}

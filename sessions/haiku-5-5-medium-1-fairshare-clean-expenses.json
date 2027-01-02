@@ -1,0 +1,25 @@
+{
+ "calls": 39,
+ "steps": 139,
+ "reports": [],
+ "app": "fairshare",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "repeat": 1,
+ "build": "clean",
+ "mission": "expenses",
+ "startedAt": "2026-12-30T06:34:58.764Z",
+ "commit": "4e0975f61749a776247095ac8b89c273c65b8a49",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs in the expense list, splitting, editing, or delete/undo. I tested the list order and totals, equal, by-shares and exact splits (including the penny and half-cent cases), USD conversion, the amount, date, sharer and share limits, edits, deleting with Keep and Undo, and the Category/Person filter. I also checked that data survives a reload.\n\nNot tested: the Balances, Settle up, Summary and People pages, and the date-ordering effect of editing an expense's date. I ran out of uses (one left).",
+ "turns": 40,
+ "durationMs": 77075,
+ "tokens": {
+  "input": 27957,
+  "cached": 589339,
+  "output": 11517
+ },
+ "listPriceUsd": 0.017235289999999997,
+ "verdicts": []
+}

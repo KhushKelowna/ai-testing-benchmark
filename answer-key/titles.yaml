@@ -1,0 +1,36 @@
+# Which planted bug a report's title names (REQ-RESULT-006). Used only for reports that replay could not credit, and
+# never for the official count. The Lakeside patterns come from ai-exploratory-tester; the rest were written by Claude
+# after reading every such report.
+- { app: lakeside, bug: keep-cancels, pattern: 'keep.*cancels the booking' }
+- { app: lakeside, bug: cart-over-stock, pattern: '(above|past|over|more than).*stock' }
+- { app: lakeside, bug: price-sort-text, pattern: 'pric.*(sort|low to high)|sort(s|ing)? .*price' }
+- { app: lakeside, bug: address-optional, pattern: 'address' }
+- { app: lakeside, bug: past-date, pattern: 'start(ing| date)?.*(past|before today|yesterday)' }
+- { app: lakeside, bug: late-refund-full, pattern: 'full refund' }
+- { app: lakeside, bug: badge-counts-lines, pattern: 'counts lines' }
+- { app: lakeside, bug: cart-not-cleared, pattern: "cart.*(not|isn't) (emptied|cleared)" }
+- { app: lakeside, bug: email-no-domain, pattern: 'email.*domain' }
+- { app: lakeside, bug: free-delivery-before-discount, pattern: 'free delivery' }
+- { app: lakeside, bug: count-ignores-filter, pattern: 'count.*(categor|filter)' }
+- { app: lakeside, bug: weekly-boundary, pattern: '7\+? days|7-day|weekly' }
+- { app: lakeside, bug: promo-unlabelled, pattern: 'promo code (text )?(field|box).*label' }
+- { app: lakeside, bug: saved-lost, pattern: 'saved items.*(lost|gone)' }
+- { app: lakeside, bug: delivery-untaxed, pattern: 'tax.*delivery|delivery.*tax' }
+- { app: lakeside, bug: promo-stacks, pattern: 'same promo code' }
+- { app: lakeside, bug: search-case, pattern: 'search.*capital' }
+- { app: lakeside, bug: filter-keeps-page, pattern: 'keeps? the (current|old|same) page|does(n.t| not) go back to page 1' }
+- { app: fairshare, bug: list-total-category, pattern: 'total.*(filter|categor|not shown)' }
+- { app: fairshare, bug: person-filter-payer, pattern: 'person filter.*(hides|leaves out).*paid' }
+- { app: fairshare, bug: top-amount-refused, pattern: '10,?000' }
+- { app: fairshare, bug: percent-of-everything, pattern: 'percentages? .*all months' }
+- { app: fairshare, bug: payer-removable, pattern: 'paid an expense.*can be removed' }
+- { app: shiftboard, bug: night-until-midnight, pattern: 'night (hours|extra).*midnight' }
+- { app: shiftboard, bug: break-at-five, pattern: 'exactly 5 hours.*break' }
+- { app: shiftboard, bug: swap-when-busy, pattern: 'swap.*(overlap|double booking|two shifts)' }
+- { app: shiftboard, bug: timeoff-cancel-keeps, pattern: "cancel.*time off.*(not|n't) give.*back" }
+- { app: fairshare, bug: same-day-order, pattern: 'same[- ]date expenses' }
+- { app: fairshare, bug: odd-cents, pattern: 'equal split.*leftover cents?' }
+- { app: shiftboard, bug: start-as-text, pattern: 'not listed in order of start' }
+- { app: shiftboard, bug: timeoff-last-day, pattern: "onto the person's day off" }
+- { app: shiftboard, bug: swap-when-busy, pattern: 'swap.*double-books' }
+- { app: lakeside, bug: filter-keeps-page, pattern: '(not|n.t) (return|reset) the list to page 1' }

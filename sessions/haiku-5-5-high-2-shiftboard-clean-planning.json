@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 149,
+ "reports": [],
+ "app": "shiftboard",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "repeat": 2,
+ "build": "clean",
+ "mission": "planning",
+ "startedAt": "2026-12-31T07:33:27.736Z",
+ "commit": "71360e6f99446ae26daa295544ee00e95d1b2988",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no rule breaks, so I filed no bugs. I ran out of the 40 uses before finishing.\n\n**Tested:** time-off booking (weekends, weekday ranges, balance limits, overlaps, shift-day clashes, cancellation returning days, reversed ranges); publishing and the \"changed\" status; copy last week (day-off and double-booking skips, overnight shifts); each person's page (today onward, drafts hidden); swaps (offer, accept, day-off and clash blocks, offers cleared by edits); add/edit blocked on a day off.\n\n**Not tested:** Hours and pay, role filter, removing a shift taking back its offer, and whether a copy into a published week marks it changed.",
+ "turns": 44,
+ "durationMs": 123181,
+ "tokens": {
+  "input": 44663,
+  "cached": 883700,
+  "output": 24217
+ },
+ "listPriceUsd": 0.0298701,
+ "verdicts": []
+}

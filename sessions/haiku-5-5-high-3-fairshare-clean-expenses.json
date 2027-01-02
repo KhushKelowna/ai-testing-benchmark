@@ -1,0 +1,25 @@
+{
+ "calls": 39,
+ "steps": 150,
+ "reports": [],
+ "app": "fairshare",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "repeat": 3,
+ "build": "clean",
+ "mission": "expenses",
+ "startedAt": "2027-01-01T12:28:34.699Z",
+ "commit": "1bcb059b967cac6300a0173550fc076f3261636d",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "No bugs found. I tested the expense list (ordering, totals, category and person filters), adding expenses, and all three split modes. I also tested USD conversion rounding, the amount, share and date limits, editing, deleting and undo, and the Undo-clears-on-navigation rule. Everything matched the rules.\n\nNot tested: the balances, settle-up, summary and people pages, reloading the page to confirm saves persist, and the \"Keep\" button on the delete prompt. I also didn't fully verify the Person filter's totals against each expense's sharers, as I only checked a few expenses' sharers directly.",
+ "turns": 40,
+ "durationMs": 73055,
+ "tokens": {
+  "input": 32010,
+  "cached": 547579,
+  "output": 14061
+ },
+ "listPriceUsd": 0.018901889999999998,
+ "verdicts": []
+}

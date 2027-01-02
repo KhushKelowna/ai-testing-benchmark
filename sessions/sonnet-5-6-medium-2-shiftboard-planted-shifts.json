@@ -1,0 +1,478 @@
+{
+ "calls": 28,
+ "steps": 123,
+ "reports": [
+  {
+   "title": "Rota lists a day's shifts out of start-time order (10:00 before 9:00)",
+   "severity": "medium",
+   "expected": "The shifts of a day are in order of their start, so 9:00 comes before 10:00.",
+   "actual": "On Monday 2026-09-14 the 10:00 shift is listed above the 9:00 shift. Thursday (22:00 above 8:00) and Friday (16:00 above 9:00) are the same.",
+   "evidence": [
+    "2026-09-14, 10:00 to 18:00, Noor, Bar",
+    "2026-09-14, 9:00 to 17:00, Mia, Floor"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    }
+   ],
+   "afterCall": 1
+  },
+  {
+   "title": "Night extra misses hours after midnight: Noor's 22:00–6:00 shift counts only 2 night hours",
+   "severity": "high",
+   "expected": "Every hour from 22:00 to 6:00 earns $3 extra. Noor's Thursday 22:00–6:00 shift gives 8 night hours, $24.00 extra, pay $530.25.",
+   "actual": "Only 2 night hours are counted ($6.00), pay $512.25.",
+   "evidence": [
+    "Noor's night hours: 2 hours",
+    "Noor's pay: $506.25 basic + $0.00 overtime + $6.00 night = $512.25"
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/hours"
+    }
+   ],
+   "afterCall": 4
+  },
+  {
+   "title": "Overnight shift longer than 12 hours is accepted (20:00 to 9:00, 13 hours)",
+   "severity": "high",
+   "expected": "A shift lasts 2 to 12 hours, overnight ones too, so a 13-hour shift is refused.",
+   "actual": "The shift is saved and shown on the rota.",
+   "evidence": [
+    "Saved Pia, 2026-09-28 at 20:00.",
+    "2026-09-28, 20:00 to 9:00 the next day, Pia, Bar"
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Pia"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Day",
+      "nth": 0
+     },
+     "value": "2026-09-28"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Start",
+      "nth": 0
+     },
+     "value": "20:00"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "End",
+      "nth": 0
+     },
+     "value": "09:00"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add shift",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 7
+  },
+  {
+   "title": "Overlap with the previous day's overnight shift is not detected",
+   "severity": "high",
+   "expected": "Noor works Thursday 22:00 to Friday 6:00, so a Friday 5:00–9:00 shift for Noor is refused.",
+   "actual": "The Friday 5:00 shift is saved, putting Noor in two shifts at once.",
+   "evidence": [
+    "Saved Noor, 2026-09-18 at 5:00.",
+    "2026-09-17, 22:00 to 6:00 the next day, Noor, Bar",
+    "2026-09-18, 5:00 to 9:00, Noor, Bar"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Noor"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Day",
+      "nth": 0
+     },
+     "value": "2026-09-18"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Start",
+      "nth": 0
+     },
+     "value": "05:00"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "End",
+      "nth": 0
+     },
+     "value": "09:00"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add shift",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 9
+  },
+  {
+   "title": "Edit form shows role Bar instead of the shift's role, and saving changes it",
+   "severity": "high",
+   "expected": "Editing starts from the shift as it is: Pia's Thursday shift stays Kitchen when saved without changes.",
+   "actual": "The form preselects Bar, and saving without changes turns the Kitchen shift into a Bar shift.",
+   "evidence": [
+    "Saved Pia, 2026-09-17 at 8:00.",
+    "2026-09-17, 8:00 to 14:00, Pia, Bar"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Edit Pia, 2026-09-17 at 8:00",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Save shift",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 12
+  },
+  {
+   "title": "A shift of exactly 5 hours has a 30-minute break deducted",
+   "severity": "medium",
+   "expected": "A shift of 5 hours or less has no break: Pia's paid hours are 5.5 + 5 = 10.5, pay $262.50.",
+   "actual": "After adding a 9:00–14:00 shift, Pia has 10 paid hours and $250.00.",
+   "evidence": [
+    "Pia's paid hours: 10 hours",
+    "Pia's pay: $250.00 basic + $0.00 overtime + $0.00 night = $250.00"
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Pia"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Day",
+      "nth": 0
+     },
+     "value": "2026-09-19"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Start",
+      "nth": 0
+     },
+     "value": "09:00"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "End",
+      "nth": 0
+     },
+     "value": "14:00"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add shift",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/hours"
+    }
+   ],
+   "afterCall": 14
+  },
+  {
+   "title": "Overtime is worked out from hours including unpaid breaks, overstating overtime and pay",
+   "severity": "high",
+   "expected": "Overtime is paid hours after the first 40: Mia has 45.5 paid hours, so 5.5 overtime; $800.00 basic + $165.00 = $965.00.",
+   "actual": "8 overtime hours and pay of $990.00 (48 hours before breaks, minus 40).",
+   "evidence": [
+    "Mia's paid hours: 45.5 hours",
+    "Mia's overtime: 8 hours",
+    "Mia's pay: $750.00 basic + $240.00 overtime + $0.00 night = $990.00"
+   ],
+   "n": 7,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Day",
+      "nth": 0
+     },
+     "value": "2026-09-19"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Start",
+      "nth": 0
+     },
+     "value": "08:00"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "End",
+      "nth": 0
+     },
+     "value": "20:00"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add shift",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/add"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Day",
+      "nth": 0
+     },
+     "value": "2026-09-20"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "Start",
+      "nth": 0
+     },
+     "value": "08:00"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "textbox",
+      "name": "End",
+      "nth": 0
+     },
+     "value": "20:00"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Add shift",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/hours"
+    }
+   ],
+   "afterCall": 16
+  },
+  {
+   "title": "Removing a shift from a published week doesn't mark it as changed",
+   "severity": "medium",
+   "expected": "Removing a shift in a published week marks it \"Changed since it was published\".",
+   "actual": "After removing Omar's Tuesday shift the status still says Published.",
+   "evidence": [
+    "Removed Omar, 2026-09-15 at 17:00.",
+    "Status: Published"
+   ],
+   "n": 8,
+   "actions": [
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Show role",
+      "nth": 0
+     },
+     "value": "Bar"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Remove Omar, 2026-09-15 at 17:00",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 21
+  },
+  {
+   "title": "Day shift counts ignore the role filter",
+   "severity": "low",
+   "expected": "The number beside a day is how many shifts are shown: with Bar chosen, Wednesday shows 0.",
+   "actual": "Wednesday says 1 shift (and Monday 2) though fewer are listed.",
+   "evidence": [
+    "heading \"Wednesday 2026-09-16 (1 shift)\""
+   ],
+   "n": 9,
+   "actions": [
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Show role",
+      "nth": 0
+     },
+     "value": "Bar"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Remove Omar, 2026-09-15 at 17:00",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 21
+  }
+ ],
+ "app": "shiftboard",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "repeat": 2,
+ "build": "planted",
+ "mission": "shifts",
+ "startedAt": "2027-01-01T07:33:32.547Z",
+ "commit": "f4a27b6daae47871277a11390f4d959dedf11631",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I filed nine bugs: shift order, night hours, over-12-hour overnight shifts, overnight overlaps, edit role reset, the five-hour break, overtime, removal not marking a week changed, and filtered counts.\n\nAlso tested adding, editing, removing, length limits, time-off blocking, offers withdrawn by edits and removals, and reload after removal. Not tested: Copy last week, publishing, accepting swaps, booking time off, People pages and week navigation.",
+ "turns": 38,
+ "durationMs": 77011,
+ "tokens": {
+  "input": 28733,
+  "cached": 380905,
+  "output": 9757
+ },
+ "listPriceUsd": 0.25049649999999996,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "start-as-text"
+  },
+  {
+   "kind": "caught",
+   "bug": "night-until-midnight"
+  },
+  {
+   "kind": "caught",
+   "bug": "overnight-length"
+  },
+  {
+   "kind": "caught",
+   "bug": "overnight-overlap"
+  },
+  {
+   "kind": "caught",
+   "bug": "edit-loses-role"
+  },
+  {
+   "kind": "caught",
+   "bug": "break-at-five"
+  },
+  {
+   "kind": "caught",
+   "bug": "overtime-before-breaks"
+  },
+  {
+   "kind": "caught",
+   "bug": "remove-not-changed"
+  },
+  {
+   "kind": "caught",
+   "bug": "count-all-roles"
+  }
+ ]
+}

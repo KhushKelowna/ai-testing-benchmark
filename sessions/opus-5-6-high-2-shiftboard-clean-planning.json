@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 179,
+ "reports": [],
+ "app": "shiftboard",
+ "model": "claude-opus-5-6",
+ "effort": "high",
+ "repeat": 2,
+ "build": "clean",
+ "mission": "planning",
+ "startedAt": "2026-12-31T07:37:48.719Z",
+ "commit": "71360e6f99446ae26daa295544ee00e95d1b2988",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no bugs and filed none; I used all 40 runs.\n\n**Tested, all matching the rules:**\n- **Time off:** the 10-day limit, weekends, overlaps, shift clashes, cancelling\n- **Publishing:** draft, published and changed states\n- **Copying:** days off, duplicates, overnight clashes\n- **Personal pages:** order, today's shift, hidden drafts\n- **Swaps:** accepting, day-off and overnight clashes, withdrawn offers\n- **Pay:** breaks, night extra, overtime\n\n**Not tested:** the role filter, shift length limits, and adding or editing shifts onto days off or clashing shifts. Reload was only checked for time off and copied shifts.",
+ "turns": 41,
+ "durationMs": 85706,
+ "tokens": {
+  "input": 31075,
+  "cached": 280310,
+  "output": 8952
+ },
+ "listPriceUsd": 0.48357399999999995,
+ "verdicts": []
+}

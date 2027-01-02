@@ -1,0 +1,411 @@
+{
+ "calls": 35,
+ "steps": 127,
+ "reports": [
+  {
+   "title": "Cancelling time off does not give its days back (Time off page)",
+   "severity": "high",
+   "expected": "Cancelling time off gives its days back: Pia (8 left) books 2026-09-21 to 2026-09-23 (3 days, 5 left); cancelling it should bring her back to 8 left.",
+   "actual": "After cancelling the 3-day booking, Pia still has 5 days left and the booking is gone from the list.",
+   "evidence": [
+    "Pia has 5 days left",
+    "Booked",
+    "Pia: 2026-09-24 to 2026-09-25, takes 2 days"
+   ],
+   "n": 1,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/timeoff"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Pia"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "First day",
+      "nth": 0
+     },
+     "value": "2026-09-21"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Last day",
+      "nth": 0
+     },
+     "value": "2026-09-23"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Book time off",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Cancel time off for Pia from 2026-09-21",
+      "nth": 0
+     }
+    },
+    {
+     "do": "reload"
+    }
+   ],
+   "afterCall": 9
+  },
+  {
+   "title": "Copy last week puts Pia's shift on her day off (Thu 2026-09-24)",
+   "severity": "high",
+   "expected": "Copy last week leaves out a shift when the person has that day off. Pia has 2026-09-24 and 09-25 off, so her copied 8:00-14:00 shift from 2026-09-17 should not appear on Thursday 2026-09-24.",
+   "actual": "Copy last week added Pia's 8:00 to 14:00 Kitchen shift on Thursday 2026-09-24, on a day she has booked off. The day header still reads \"Off: Pia\".",
+   "evidence": [
+    "Thursday 2026-09-24 (2 shifts)",
+    "Off: Pia",
+    "2026-09-24, 8:00 to 14:00, Pia, Kitchen"
+   ],
+   "n": 2,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Next week",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Copy last week",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 12
+  },
+  {
+   "title": "Shifts within a day are not listed in order of start (Rota page)",
+   "severity": "medium",
+   "expected": "The shifts of a day are in order of their start, so Pia's 8:00 shift should come before Noor's 22:00 shift on Thursday.",
+   "actual": "Thursday 2026-09-24 lists Noor's 22:00 shift before Pia's 8:00 shift. The same happens on other days, e.g. Monday 2026-09-14 lists Noor 10:00 before Mia 9:00.",
+   "evidence": [
+    "Thursday 2026-09-24 (2 shifts)",
+    "2026-09-24, 22:00 to 6:00 the next day, Noor, Bar",
+    "2026-09-24, 8:00 to 14:00, Pia, Kitchen"
+   ],
+   "n": 3,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Next week",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Copy last week",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 12
+  },
+  {
+   "title": "Removing a shift from a published week does not mark the week as changed",
+   "severity": "high",
+   "expected": "After publishing, removing a shift marks the week as changed since it was published (like copying does).",
+   "actual": "Week 2026-09-21 was published, then Omar's 11:00 shift on 2026-09-22 was removed. The status still reads Published.",
+   "evidence": [
+    "Removed Omar, 2026-09-22 at 11:00.",
+    "Week of 2026-09-21 to 2026-09-27",
+    "Status: Published"
+   ],
+   "n": 4,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Next week",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Publish week",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Remove Omar, 2026-09-22 at 11:00",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 15
+  },
+  {
+   "title": "Accepting a swap lets the person take an overlapping shift",
+   "severity": "high",
+   "expected": "Accepting a swap works only if the other person wouldn't be in two shifts at once. Pia works 9:00 to 17:00 on 2026-09-18, so accepting Omar's 16:00 to 22:00 shift that day should be refused.",
+   "actual": "Pia accepted the 16:00 to 22:00 shift. She now has two overlapping shifts on Friday 2026-09-18.",
+   "evidence": [
+    "Friday 2026-09-18, 9:00 to 17:00, Floor",
+    "Friday 2026-09-18, 16:00 to 22:00, Bar"
+   ],
+   "n": 5,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "This week",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Offer Mia, 2026-09-18 at 9:00",
+      "nth": 0
+     }
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Offer to",
+      "nth": 0
+     },
+     "value": "Pia"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Offer shift",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Swaps (1)",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Accept for Pia: Mia, 2026-09-18 at 9:00",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "This week",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Offer Omar, 2026-09-18 at 16:00",
+      "nth": 0
+     }
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Offer to",
+      "nth": 0
+     },
+     "value": "Pia"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Offer shift",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "link",
+      "name": "Swaps (1)",
+      "nth": 0
+     }
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Accept for Pia: Omar, 2026-09-18 at 16:00",
+      "nth": 0
+     }
+    },
+    {
+     "do": "open",
+     "route": "#/person/pia"
+    }
+   ],
+   "afterCall": 31
+  },
+  {
+   "title": "Time off counts weekend days against the allowance",
+   "severity": "high",
+   "expected": "Only Monday to Friday count. Noor's leave from 2026-09-28 (Mon) to 2026-10-09 (Fri) is 10 weekdays, so it fits her 10 days and should be booked.",
+   "actual": "The form says the range takes 12 days and refuses it, because it counts every calendar day including the weekends.",
+   "evidence": [
+    "date \"First day\" = \"2026-09-28\"",
+    "date \"Last day\" = \"2026-10-09\"",
+    "That takes 12 days, and Noor has 10 left."
+   ],
+   "n": 6,
+   "actions": [
+    {
+     "do": "open",
+     "route": "#/timeoff"
+    },
+    {
+     "do": "choose",
+     "target": {
+      "role": "combobox",
+      "name": "Person",
+      "nth": 0
+     },
+     "value": "Noor"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "First day",
+      "nth": 0
+     },
+     "value": "2026-09-28"
+    },
+    {
+     "do": "fill",
+     "target": {
+      "role": "date",
+      "name": "Last day",
+      "nth": 0
+     },
+     "value": "2026-10-09"
+    },
+    {
+     "do": "click",
+     "target": {
+      "role": "button",
+      "name": "Book time off",
+      "nth": 0
+     }
+    }
+   ],
+   "afterCall": 35
+  }
+ ],
+ "app": "shiftboard",
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "repeat": 2,
+ "build": "planted",
+ "mission": "planning",
+ "startedAt": "2027-01-01T07:48:33.729Z",
+ "commit": "fe03e9aa847c37ff4bb4cbc9964a16c14fd203dc",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "Tested: time off (booking, overlaps, day limits, cancelling), copy last week, publishing and the \"changed\" status, the person pages, and swaps (acceptance, day-off and overlap checks, offer withdrawn on removal). Filed 6 bugs: cancelling time off doesn't restore days; weekend days count against the allowance; copy puts a shift on a day off; removing a shift from a published week leaves it \"Published\"; swap acceptance allows overlapping shifts; shifts in a day aren't ordered by start.\n\nNot reached: editing a shift (and whether it withdraws an offer), the Hours and pay totals, the role filter and day counts, persistence after reload for the swap and publish states, and the overnight-shift overlap checks.",
+ "turns": 48,
+ "durationMs": 96294,
+ "tokens": {
+  "input": 37259,
+  "cached": 937921,
+  "output": 18021
+ },
+ "listPriceUsd": 0.02583291,
+ "verdicts": [
+  {
+   "kind": "caught",
+   "bug": "timeoff-cancel-keeps"
+  },
+  {
+   "kind": "caught",
+   "bug": "copy-over-timeoff"
+  },
+  {
+   "kind": "undecided",
+   "why": "several-bugs",
+   "bugs": [
+    "start-as-text",
+    "copy-over-timeoff"
+   ]
+  },
+  {
+   "kind": "caught",
+   "bug": "remove-not-changed"
+  },
+  {
+   "kind": "caught",
+   "bug": "swap-when-busy"
+  },
+  {
+   "kind": "caught",
+   "bug": "timeoff-weekend-days"
+  }
+ ]
+}

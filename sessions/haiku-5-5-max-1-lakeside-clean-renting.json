@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 111,
+ "reports": [],
+ "app": "lakeside",
+ "model": "claude-haiku-5-5",
+ "effort": "max",
+ "repeat": 1,
+ "build": "clean",
+ "mission": "renting",
+ "startedAt": "2026-12-30T06:26:06.479Z",
+ "commit": "ff661b661dca46f87923ddb913f3329fa077df66",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I found no rule breaks in what I could test, so I filed no bugs. I used all 40 uses.\n\nTested: paging, name and price sorts, search (case, spaces, descriptions) with category and sort, item pages, rental pricing, 7-day discount, stock limits, line merging, start dates, LAKE10/FIRST20 thresholds, delivery threshold, 12% tax, checkout validation, one booking, a 1-day cancellation, and reload persistence.\n\nNot reached: full-refund cancellation, the Keep option, profile autofill, name/agreement/address checks, invalid or repeated promo codes, most other item pages, and whether a category change alone resets paging.",
+ "turns": 41,
+ "durationMs": 252070,
+ "tokens": {
+  "input": 55482,
+  "cached": 983984,
+  "output": 52695
+ },
+ "listPriceUsd": 0.04727553999999999,
+ "verdicts": []
+}
