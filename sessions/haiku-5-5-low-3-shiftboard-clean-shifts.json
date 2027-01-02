@@ -1,0 +1,25 @@
+{
+ "calls": 39,
+ "steps": 152,
+ "reports": [],
+ "app": "shiftboard",
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "repeat": 3,
+ "build": "clean",
+ "mission": "shifts",
+ "startedAt": "2027-01-02T07:16:10.134Z",
+ "commit": "b633508615237f637489b477b65ebbf7803de8e4",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I've used 39 of 40 uses and found no bugs in the mission area, so I'm not filing anything.\n\n**Tested:** adding, editing and removing shifts; the 2–12 hour limit; overlap, including the minute-apart and overnight-into-next-day cases; the role filter and day counts; pay, overtime and night-hour totals on the Hours page, checked by hand; publish and changed status; person pages; and time off booking, overlap with shifts, the day limit and cancelling.\n\n**Not reached:** Copy last week, swaps (offer, accept, and taking back on edit), the Previous/Next week buttons, and the How it works page. I also didn't settle whether the person page should show a published week's edited shifts after it is marked changed, since the rules are unclear on that.",
+ "turns": 44,
+ "durationMs": 70889,
+ "tokens": {
+  "input": 47937,
+  "cached": 837247,
+  "output": 14222
+ },
+ "listPriceUsd": 0.02506407,
+ "verdicts": []
+}

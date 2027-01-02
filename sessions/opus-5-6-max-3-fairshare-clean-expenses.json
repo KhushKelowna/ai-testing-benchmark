@@ -1,0 +1,25 @@
+{
+ "calls": 40,
+ "steps": 200,
+ "reports": [],
+ "app": "fairshare",
+ "model": "claude-opus-5-6",
+ "effort": "max",
+ "repeat": 3,
+ "build": "clean",
+ "mission": "expenses",
+ "startedAt": "2027-01-02T07:16:10.134Z",
+ "commit": "b633508615237f637489b477b65ebbf7803de8e4",
+ "brief": 1,
+ "claudeCode": "2.1.358 (Claude Code)",
+ "summary": "I filed no bugs. Adding, all three splits, US dollars, amount and date limits, list order, filters, editing, deleting, undo and reload followed the rules. Balances, settling up and the summary matched my figures.\n\nOne to decide: switching an exact split to Equally while editing includes everyone, not just those already sharing. The rules don't clearly cover it, so I didn't file it.\n\nNot tested: an empty date, Mark as paid, removing someone with no expenses.",
+ "turns": 41,
+ "durationMs": 471280,
+ "tokens": {
+  "input": 71842,
+  "cached": 438853,
+  "output": 55929
+ },
+ "listPriceUsd": 1.7809265999999997,
+ "verdicts": []
+}
